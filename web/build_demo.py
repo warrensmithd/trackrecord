@@ -3,9 +3,10 @@
     python web/build_demo.py           # writes web/dist/index.html
 
 Everything the page shows is computed here by the repo's own code: tracks, each vessel's
-history squares, and the flags at every depth. In the browser, Pyodide runs the repo's
-pipeline and gate on those flags, and the model is Claude on the viewer's own account
-through the artifact's `sample` capability. The fleet is synthetic; the results table
+history squares, and the flags at every depth. In the browser, web/trackrecord.js (a port
+of pipeline.py and gate.py, checked against them by tests/test_js_parity.py) runs the
+question flow, and the model is Claude on the viewer's own account through the
+artifact's `sample` capability. The fleet is synthetic; the results table
 is the real NOAA test run.
 """
 from __future__ import annotations
@@ -30,10 +31,10 @@ SHOWCASE = [  # (vessel, one-line reason it is here)
     ("V-0037", "Shows up in two places at once"),
     ("V-0020", "No fake at all: an honest ship"),
 ]
-PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"
-SEARCH = ("Trackrecord tests whether a ship's own history catches faked AIS positions better than no history: "
-          "the same four rules run with no history up to 11 months, on a synthetic Houston fleet, and Claude explains "
-          "the flags under a gate that blocks accusations.")
+SEARCH = ("Trackrecord tests whether a ship's own history catches faked AIS signals better than no history. "
+          "Pick a synthetic ship and see a strip of its December days at five history depths, with flags, planted "
+          "fakes and false alarms, then what was normal for that ship against what it did. Ask Claude about the flags "
+          "under a gate that blocks accusations.")
 
 
 def r4(x):
@@ -66,8 +67,6 @@ def build_data() -> dict:
     show = []
     for v, why in SHOWCASE:
         g = spiked[spiked.vessel_id == v].sort_values("t")
-        past = df[(df.vessel_id == v) & (df.t < experiment.TEST_START)].sort_values("t")
-        past = past[past.t % 60 == 0]           # hourly is enough to draw its past
         own = {}
         for label, start in experiment.DEPTHS.items():
             p = profiles[label][v]
@@ -78,7 +77,7 @@ def build_data() -> dict:
         show.append({
             "vessel": v, "why": why, **info[v],
             "track": {"t": g.t.astype(int).tolist(), "lat": r4(g.lat), "lon": r4(g.lon), "sog": r4(g.sog)},
-            "past": {"t": past.t.astype(int).tolist(), "lat": r4(past.lat), "lon": r4(past.lon)},
+            "days": sorted({int(t // 1440 - experiment.TEST_START // 1440) for t in g.t}),
             "depths": own,
             "answer_key": [{"kind": x.kind, "t0": int(x.t0), "t1": int(x.t1)} for x in led.itertuples()],
         })
@@ -91,39 +90,16 @@ def build_data() -> dict:
             "test_start": experiment.TEST_START}
 
 
-PY_GLUE = '''
-import json, sys
-sys.path.insert(0, "/home/pyodide/tr")
-from trackrecord import pipeline
-from trackrecord.llm import MockLLM
-_mock = MockLLM()
-
-async def ask(question, depth, simulate, cases_json, complete):
-    cases = json.loads(cases_json)
-    used = {"mock": False}
-    async def acomplete(system, user):
-        text = await complete(system, user)
-        if text is None:
-            used["mock"] = True
-            return _mock.complete(system, user)
-        return str(text)
-    r = await pipeline.run_async(question, cases, acomplete, simulate or None)
-    out = r.to_dict()
-    out["provider"] = "mock" if used["mock"] else "claude"
-    return json.dumps(out)
-'''
-
-
 def build() -> Path:
     data = build_data()
     page = (ROOT / "web" / "index.html").read_text()
-    mods = ["__init__.py", "geo.py", "gate.py", "pipeline.py", "llm.py"]
-    src = {f"trackrecord/{m}": (ROOT / "trackrecord" / m).read_text() for m in mods}
+    from trackrecord import pipeline
+    setup = {k: getattr(pipeline, k) for k in ("PARSE_SYSTEM", "EXPLAIN_SYSTEM", "HISTORY_WORDS", "RULE_NAMES",
+                                               "MOCK_RULE_WORDS")}
     esc = lambda o: json.dumps(o, separators=(",", ":")).replace("<", "\\u003c")
     inject = (f'<script type="application/json" id="tr-data">{esc(data)}</script>\n'
-              f'<script type="application/json" id="tr-src">{esc(src)}</script>\n'
-              f'<script type="application/json" id="tr-glue">{esc(PY_GLUE)}</script>\n'
-              f'<script src="{PYODIDE}"></script>\n')
+              f'<script type="application/json" id="tr-setup">{esc(setup)}</script>\n'
+              f'<script>\n{(ROOT / "web" / "trackrecord.js").read_text()}\n</script>\n')
     page = page.replace("</title>", f'</title>\n<meta name="claude:search" content="{SEARCH}">', 1)
     page = page.replace("<!--DATA-->", inject, 1)
     out = ROOT / "web" / "dist" / "index.html"

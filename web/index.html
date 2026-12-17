@@ -7,14 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#22272c);--ink:light-dark(#0b0c0d,#eef1f3);--soft:light-dark(#4a5258,#a9b2b9);--line:light-dark(#b9c1c8,#3a4148);--red:#e8251a;--sea:light-dark(#eef1f3,#1c2024);--fleet:light-dark(#0b0c0d,#eef1f3)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#22272c);--ink:light-dark(#0b0c0d,#eef1f3);--soft:light-dark(#4a5258,#a9b2b9);--line:light-dark(#b9c1c8,#3a4148);--red:#e8251a;--day:light-dark(#c3cad0,#3b434a);--sea:light-dark(#eef1f3,#1c2024);--fleet:light-dark(#0b0c0d,#eef1f3)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.05;margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 button,select,input{font:inherit;font-size:16px;color:inherit}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .small{font-size:13px;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -28,71 +28,81 @@ header p{max-width:70ch;margin:12px 0 0}
 </style>
 <header><div class="wrap">
 <h1>Same four rules. More of a ship's past. More fakes caught.</h1>
-<p>Each rule asks one question: is this unusual <em>for this ship</em>? Pick a ship and slide its history from none to 11 months. The rules don't change. What they can see does.</p>
+<p>Each rule asks one question: is this unusual <em>for this ship</em>? Pick a ship. Each row is its December under the same rules, with more of its past behind them. Red days are flags. Dark days are the fakes we planted.</p>
 </div></header>
 
 <style>
-.tool{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;padding:24px 0}
-@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
-.mapbox{background:var(--sea);border:1px solid var(--line)}
-#map{display:block;width:100%;height:auto}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:8px 12px;border-top:1px solid var(--line)}
-.legend span::before{content:"";display:inline-block;width:14px;height:4px;margin-right:6px;vertical-align:middle;background:var(--c)}
-.depths{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--ink)}
-.depths button{min-height:44px;border:0;border-left:1px solid var(--ink);background:var(--bg);cursor:pointer;font-weight:500;padding:4px}
-.depths button:first-child{border-left:0}
-.depths button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.ships{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tool{padding:22px 0 8px}
+.ships{display:flex;flex-wrap:wrap;gap:8px}
 .ships button{min-height:44px;border:1px solid var(--line);background:var(--bg);padding:6px 12px;cursor:pointer;text-align:left}
 .ships button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .ships b{display:block;font-weight:600}
-.card{background:var(--panel);padding:16px}
-.card h2{font-size:26px}
-.verdict{font-size:20px;font-weight:600;margin:10px 0 4px}
-.verdict.hit{color:var(--red)}
-ol.flags{margin:10px 0 0;padding-left:22px}
-ol.flags li{margin:6px 0}
-ol.flags .rule{font-weight:600}
-label.key{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
-label.key input{width:20px;height:20px;accent-color:var(--red)}
+.ships .small{display:block}
+.strip{margin-top:18px;border:1px solid var(--ink)}
+.strip h2{font-size:24px;padding:14px 14px 4px}
+.strip .sub{padding:0 14px 12px}
+.grid{display:grid;grid-template-columns:7.2em repeat(28,minmax(0,1fr)) 11.5em;align-items:stretch}
+.grid > div,.grid .row > div{min-height:40px;display:flex;align-items:center}
+.grid .lab{padding:0 10px;font-weight:500;font-size:14px}
+.grid .sum{padding:0 10px;font-size:13px;line-height:1.3;flex-direction:column;align-items:flex-start!important;justify-content:center}
+.grid .d{position:relative;border-left:1px solid var(--bg)}
+.grid .d i{position:absolute;inset:9px 1px}
+.grid .d.on i{background:var(--day)}
+.grid .d.flag i{background:var(--red)}
+.grid .d.fake i{background:var(--ink)}
+.grid .d.band{background:light-dark(#eceff2,#262b30)}
+.grid .tick{min-height:22px!important;font-size:12px;color:var(--soft);overflow:visible;white-space:nowrap}
+.grid .row{display:contents;cursor:pointer}
+.grid .sel{background:light-dark(#f4f6f8,#1f2428)}
+.grid .lab.sel{font-weight:700;box-shadow:inset 4px 0 0 var(--ink)}
+.grid .rowline{grid-column:1/-1;min-height:0!important;border-top:1px solid var(--line)}
+.ok{color:var(--ink);font-weight:600}.bad{color:var(--red);font-weight:600}
+@media(max-width:700px){.grid{grid-template-columns:5.6em repeat(28,minmax(0,1fr)) 0}.grid .sum{display:none!important}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 14px;border-top:1px solid var(--line)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend span.plain::before{display:none}
 </style>
 <main class="wrap tool">
-<div>
-<div class="mapbox">
-<svg id="map" viewBox="0 0 552 600" role="img" aria-label="Map of the Houston and Galveston area drawn from where the fleet sailed, with the chosen ship's track"></svg>
-<div class="legend small" id="legend">
-<span style="--c:var(--fleet);opacity:.5">where the fleet went in 2024</span>
-<span style="--c:#7d8a96">this ship's past, within the history chosen</span>
-<span style="--c:var(--ink)">this ship in December</span>
-<span style="--c:var(--red)">flagged by the rules</span>
-</div>
-</div>
-<p class="small">A synthetic fleet of 115 ships shaped like Houston–Galveston traffic, with faked behavior planted in December. Nothing here is a real ship.</p>
-</div>
-<div>
-<div class="depths" id="depths" role="group" aria-label="How much history the rules can see"></div>
 <div class="ships" id="ships" role="group" aria-label="Ship"></div>
-<div class="card" id="card"></div>
-<label class="key"><input type="checkbox" id="key"> Show what was actually faked (the answer key)</label>
+<div class="strip">
+<h2 id="shipname"></h2>
+<div class="sub small" id="shipsub"></div>
+<div class="grid" id="grid" role="grid" aria-label="December days by history depth"></div>
+<div class="legend small">
+<span style="--c:var(--ink)">planted fake</span>
+<span style="--c:var(--red)">flagged by the rules</span>
+<span style="--c:var(--day)">ship reporting, no flag</span>
+<span class="plain">Click a row to see why.</span>
 </div>
+</div>
+<p class="small">A synthetic fleet of 115 ships shaped like Houston–Galveston traffic. Nothing here is a real ship.</p>
 </main>
 
 <style>
-.cmp{padding:4px 0 28px}
-.cmp h2{font-size:26px;margin-bottom:12px}
-#cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-@media(max-width:640px){#cmp{grid-template-columns:minmax(0,1fr)}}
-#cmp figure{margin:0;border:1px solid var(--line);background:var(--sea)}
-#cmp figcaption{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline;padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
-#cmp figcaption .verdict{margin:0;font-size:17px}
-#cmp svg{display:block;width:100%;height:auto}
-#cmp p{margin:8px 12px}
-#cmp .one{font-size:15px}
-#cmp .rule{font-weight:600}
+.why{padding:6px 0 30px}
+.why h2{font-size:26px}
+.why .lead{margin:6px 0 14px;max-width:72ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:14px}
+.card{background:var(--panel);padding:16px}
+.card h3{font-size:19px}
+.card .when{margin:2px 0 12px}
+.cmp{display:grid;gap:8px}
+.cmp .r{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.cmp .t{height:24px;background:var(--bg);position:relative}
+.cmp .t i{position:absolute;inset:0 auto 0 0;background:var(--soft)}
+.cmp .t.now i{background:var(--red)}
+.cmp .t b{position:absolute;left:8px;top:2px;font-size:13px;color:#fff;white-space:nowrap}
+.cmp .t.limit::after{content:"";position:absolute;top:-4px;bottom:-4px;left:var(--l);border-left:2px dashed var(--ink)}
+.pills{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pill{background:var(--bg);padding:8px 12px;font-size:15px}
+.pill.now{background:var(--red);color:#fff}
+.mini{display:block;width:100%;height:auto;max-height:300px;margin-top:10px;background:var(--sea);border:1px solid var(--line)}
+.none{background:var(--panel);padding:16px;max-width:72ch}
 </style>
-<section class="wrap cmp">
-<h2 id="cmptitle">Side by side</h2>
-<div id="cmp"></div>
+<section class="wrap why">
+<h2 id="whytitle"></h2>
+<p class="lead" id="whylead"></p>
+<div class="cards" id="cards"></div>
 </section>
 
 <style>
@@ -123,7 +133,7 @@ label.key input{width:20px;height:20px;accent-color:var(--red)}
 </select>
 <button id="go" type="submit">Ask</button>
 </form>
-<p class="small" id="askstatus">Uses the history chosen above. The model is Claude on your account; the code is the repo's own Python, running in your browser.</p>
+<p class="small" id="askstatus">Uses the whole synthetic fleet and the history row you chose above. The model is Claude on your account.</p>
 <div id="out" hidden>
 <span class="badge" id="badge"></span>
 <ul id="findings" class="small"></ul>
@@ -159,213 +169,129 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px}
 <script>
 {
 const D = JSON.parse(document.getElementById("tr-data").textContent);
+TR.setup(JSON.parse(document.getElementById("tr-setup").textContent));
 const DEPTHS = ["none", "1 week", "1 month", "3 months", "11 months"];
-const LABEL = {"none": "None", "1 week": "1 week", "1 month": "1 month", "3 months": "3 months", "11 months": "11 months"};
-const START = {"none": null, "1 week": D.test_start - 7 * 1440, "1 month": D.test_start - 31 * 1440,
-               "3 months": D.test_start - 92 * 1440, "11 months": 0};
+const LABEL = {"none": "No history", "1 week": "1 week", "1 month": "1 month", "3 months": "3 months", "11 months": "11 months"};
 const RULE = {impossible_track: "Impossible track", dark_gap: "Dark gap", identity_clash: "Identity clash", pattern_break: "Pattern break"};
 const KIND = {position_jump: "position jump", dark_gap: "dark gap", cloned_identity: "cloned identity",
               identity_swap: "identity swap", fabricated_loiter: "fabricated loiter"};
-const st = {v: 0, depth: "11 months", key: false};
+const TYPE = {70: "cargo ship", 80: "tanker", 52: "tug", 31: "tug", 32: "tug"};
+const st = {v: 0, depth: "11 months"};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const $ = id => document.getElementById(id);
-const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const fmt = m => { const d = new Date(Date.UTC(2024, 0, 1) + m * 60000);
-  return `${MON[d.getUTCMonth()]} ${d.getUTCDate()} ${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`; };
+const d0 = Math.floor(D.test_start / 1440), NDAYS = 28;
+const dayOf = m => Math.floor(m / 1440) - d0;
+const when = (a, b) => { const s = TR.fmt(a).replace(" UTC", ""), e = TR.fmt(b).replace(" UTC", "");
+  return s.split(" ").slice(0, 2).join(" ") === e.split(" ").slice(0, 2).join(" ") ? `${s} to ${e.split(" ")[2]} UTC` : `${s} to ${e} UTC`; };
 
+function daysOf(list) { const s = new Set(); for (const x of list) for (let d = dayOf(x.t0); d <= dayOf(x.t1); d++) if (d >= 0 && d < NDAYS) s.add(d); return s; }
+
+function drawStrip() {
+  const v = D.vessels[st.v], fake = daysOf(v.answer_key), on = new Set(v.days);
+  $("shipname").textContent = `${v.vessel}: ${v.why.charAt(0).toLowerCase() + v.why.slice(1)}`;
+  $("shipsub").textContent = `${v.type[0].toUpperCase() + v.type.slice(1)}, ${v.length_m} m. ${v.answer_key.length ? "Planted: " + v.answer_key.map(k => KIND[k.kind]).join(", ") + "." : "Nothing planted on this ship."}`;
+  const ticks = [0, 7, 14, 21, 27].map(i => `<div class="tick" style="grid-column:${i + 2}">Dec ${i + 2}</div>`).join("");
+  let html = `<div class="tick" style="grid-column:1"></div>${ticks}<div class="rowline"></div>`;
+  html += `<div class="lab">Planted</div>` + Array.from({length: NDAYS}, (_, i) => `<div class="d ${fake.has(i) ? "fake band" : ""}"><i></i></div>`).join("") + `<div class="sum small">the answer key</div><div class="rowline"></div>`;
+  for (const depth of DEPTHS) {
+    const flags = TR.episodes(v.depths[depth].flags), fd = daysOf(flags);
+    const caught = v.answer_key.filter(k => flags.some(e => e.t1 >= k.t0 - 60 && e.t0 <= k.t1 + 60)).length;
+    const fa = [...fd].filter(d => !fake.has(d)).length;
+    const sel = depth === st.depth ? " sel" : "";
+    const sum = (v.answer_key.length ? `<span class="${caught === v.answer_key.length ? "ok" : "bad"}">${caught === v.answer_key.length ? "Caught" : caught ? `Caught ${caught} of ${v.answer_key.length}` : "Missed"}</span>` : `<span class="ok">Nothing to catch</span>`)
+      + `<span class="${fa ? "bad" : ""}">${fa ? fa + " false-alarm day" + (fa > 1 ? "s" : "") : "no false alarms"}</span>`;
+    const cells = Array.from({length: NDAYS}, (_, i) => `<div class="d${fd.has(i) ? " flag" : on.has(i) ? " on" : ""}${fake.has(i) ? " band" : ""}${sel}"><i></i></div>`).join("");
+    html += `<div class="row" data-depth="${depth}" tabindex="0" role="row" aria-selected="${!!sel}"><div class="lab${sel}">${LABEL[depth]}</div>${cells}<div class="sum${sel}">${sum}</div></div><div class="rowline"></div>`;
+  }
+  $("grid").innerHTML = html;
+}
+
+// ---- why: what was normal for this ship against what it did ----
 const B = D.box, W = 552, H = 600;
-const X = lon => (lon - B.lon0) / (B.lon1 - B.lon0) * W;
-const Y = lat => (B.lat1 - lat) / (B.lat1 - B.lat0) * H;
-
-// background drawn once: the fleet's year draws the channel, the bay and the shipping lanes
+const X = lon => (lon - B.lon0) / (B.lon1 - B.lon0) * W, Y = lat => (B.lat1 - lat) / (B.lat1 - B.lat0) * H;
 const fleetSvg = (() => {
   const max = Math.log(Math.max(...D.fleet.map(f => f[2])));
   const w = D.fine / (B.lon1 - B.lon0) * W, h = D.fine / (B.lat1 - B.lat0) * H;
   return D.fleet.map(([r, c, n]) => `<rect x="${(c * w).toFixed(1)}" y="${(H - (r + 1) * h).toFixed(1)}" width="${(w + .3).toFixed(1)}" height="${(h + .3).toFixed(1)}" opacity="${(0.08 + 0.42 * Math.log(n) / max).toFixed(2)}"/>`).join("");
 })();
-
-let PLACES = [["Houston", 29.80, -95.30], ["Galveston entrance", 29.31, -94.66], ["Texas City", 29.42, -95.08],
-  ["Freeport", 28.98, -95.56], ["Gulf of Mexico", 28.2, -95.2], ["anchorage", 29.08, -94.50]]
-  .map(([n, la, lo]) => `<text class="place" x="${X(lo).toFixed(1)}" y="${Y(la).toFixed(1)}">${n}</text>`).join("");
-
-function episodes(flags) {
-  const out = [];
-  for (const e of [...flags].sort((a, b) => a.t0 - b.t0)) {
-    const last = [...out].reverse().find(x => x.rule === e.rule && x.kind === e.kind);
-    if (last && e.t0 - last.t1 <= 120) { last.t1 = Math.max(last.t1, e.t1); last.n++; continue; }
-    out.push({...e, n: 1});
-  }
-  return out;
-}
-
-function sentence(e) {
-  const f = e.facts, s = fmt(e.t0), t = fmt(e.t1);
-  let b;
-  if (e.rule === "impossible_track") b = `${s}: moved ${f.km} km in ${f.minutes} minutes, an implied ${f.implied_kn} knots. Its limit is ${f.threshold_kn} knots.`;
-  else if (e.rule === "dark_gap") b = `${s} to ${t}: silent for ${f.hours} hours while underway. Its limit is ${f.threshold_hours} hours, from a usual longest gap of ${f.usual_longest_gap_min} minutes.`;
-  else if (e.kind === "two places at once") b = `${s} to ${t}: two positions about ${f.km_apart} km apart, switching ${f.flips} times.`;
-  else if (e.rule === "identity_clash") b = `${s} to ${t}: claimed ${f.broadcast_length_m} m and type ${f.broadcast_type}; it normally claims ${f.usual.map(u => u.length_m + " m type " + u.type).join(", ")}.`;
-  else b = `${s} to ${t}: stopped for ${f.hours} hours where it has never stopped and ${f.fleet_vessels_stopped_here ? "only " + f.fleet_vessels_stopped_here + " other ship" + (f.fleet_vessels_stopped_here > 1 ? "s have" : " has") : "no other ship in the fleet has"}.`;
-  return b + (e.n > 1 ? ` Repeated ${e.n} times.` : "");
-}
-
-function line(pts, cls, extra = "") {
-  return pts.length > 1 ? `<polyline class="${cls}" ${extra} points="${pts.map(p => X(p[1]).toFixed(1) + "," + Y(p[0]).toFixed(1)).join(" ")}"/>` : "";
-}
-
-function runs(T, la, lo, keep, gap) {
-  const out = []; let cur = [];
-  for (let i = 0; i < T.length; i++) {
-    if (!keep(T[i])) { if (cur.length) out.push(cur); cur = []; continue; }
-    if (cur.length && T[i] - T[i - 1] > gap) { out.push(cur); cur = []; }
-    cur.push([la[i], lo[i], T[i]]);
-  }
-  if (cur.length) out.push(cur);
-  return out;
-}
-
-const MAPCSS = `<style>
-    .fl rect{fill:var(--fleet)} .sq rect{fill:#7d8a96;opacity:.22}
-    .past{fill:none;stroke:#7d8a96;stroke-width:1.2;opacity:.8;vector-effect:non-scaling-stroke}
-    .dec{fill:none;stroke:var(--ink);stroke-width:1.8;vector-effect:non-scaling-stroke}
-    .hit{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke} .mark circle{fill:var(--red)}
-    .mark text{fill:#fff;font-family:Inter,sans-serif;font-weight:600;text-anchor:middle}
-    .key{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3;vector-effect:non-scaling-stroke} .keyt{fill:var(--ink);font-family:Inter,sans-serif;font-weight:600}
-    .place{fill:var(--soft);font-family:Inter,sans-serif;font-weight:500}
-  </style>`;
-
-// One map. s scales markers and labels so a zoomed-in map keeps them the same size on screen.
-function mapInner(v, depth, showKey, s = 1) {
-  const dep = v.depths[depth];
-  const cw = D.cell / (B.lon1 - B.lon0) * W, ch = D.cell / (B.lat1 - B.lat0) * H;
-  const squares = dep.squares.map(k => { const r = Math.floor(k / 1000), c = k % 1000;
-    return `<rect x="${(c * cw).toFixed(1)}" y="${(H - (r + 1) * ch).toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}"/>`; }).join("");
-  const s0 = START[depth];
-  const past = s0 === null ? "" : runs(v.past.t, v.past.lat, v.past.lon, t => t >= s0, 180).map(p => line(p, "past")).join("");
+function miniMap(v, depth, e) {
   const T = v.track.t, la = v.track.lat, lo = v.track.lon;
-  const dec = runs(T, la, lo, () => true, 60).map(p => line(p, "dec")).join("");
-  const eps = episodes(dep.flags);
-  let hits = "", marks = "";
-  const placed = [];
-  eps.forEach((e, i) => {
-    const idx = T.map((t, j) => t >= e.t0 && t <= e.t1 ? j : -1).filter(j => j >= 0);
-    const pts = idx.map(j => [la[j], lo[j]]);
-    if (e.rule === "dark_gap" || pts.length < 2) {
-      const a = T.findIndex(t => t >= e.t0), b = T.findIndex(t => t >= e.t1);
-      if (a >= 0 && b >= 0) hits += line([[la[a], lo[a]], [la[b], lo[b]]], "hit", 'stroke-dasharray="6 5"');
-    } else hits += line(pts, "hit");
-    const j = idx[0] ?? T.findIndex(t => t >= e.t0);
-    if (j >= 0 && i < 9) {
-      let mx = X(lo[j]), my = Y(la[j]);
-      while (placed.some(([a, b]) => Math.hypot(a - mx, b - my) < 20 * s)) mx += 22 * s;   // don't stack markers
-      placed.push([mx, my]);
-      marks += `<g class="mark"><circle cx="${mx.toFixed(2)}" cy="${my.toFixed(2)}" r="${(10 * s).toFixed(2)}"/><text x="${mx.toFixed(2)}" y="${(my + 4 * s).toFixed(2)}" font-size="${(12 * s).toFixed(2)}">${i + 1}</text></g>`;
-    }
-  });
-  let key = "";
-  if (showKey) v.answer_key.forEach(k => {
-    const idx = T.map((t, j) => t >= k.t0 - 10 && t <= k.t1 + 10 ? j : -1).filter(j => j >= 0);
-    if (!idx.length) return;
-    const xs = idx.map(j => X(lo[j])), ys = idx.map(j => Y(la[j])), pad = 14 * s;
-    const x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad;
-    key += `<rect class="key" x="${x0.toFixed(2)}" y="${y0.toFixed(2)}" width="${(Math.max(...xs) - x0 + pad).toFixed(2)}" height="${(Math.max(...ys) - y0 + pad).toFixed(2)}"/><text class="keyt" font-size="${(12 * s).toFixed(2)}" x="${x0.toFixed(2)}" y="${(y0 - 4 * s).toFixed(2)}">faked: ${KIND[k.kind]}</text>`;
-  });
-  const places = s === 1 ? PLACES.replaceAll('class="place"', 'class="place" font-size="13"') : "";
-  return {html: `${MAPCSS}<g class="fl">${fleetSvg}</g>${places}<g class="sq">${squares}</g>${past}${dec}${hits}${marks}${key}`, eps, dep};
+  const near = T.map((t, j) => t >= e.t0 - 360 && t <= e.t1 + 360 ? j : -1).filter(j => j >= 0);
+  if (!near.length) return "";
+  const xs = near.map(j => X(lo[j])), ys = near.map(j => Y(la[j]));
+  let w = Math.max(Math.max(...xs) - Math.min(...xs), 50) * 1.4, h = Math.max(Math.max(...ys) - Math.min(...ys), 40) * 1.4;
+  if (w / h < 1.6) w = h * 1.6; else h = w / 1.6;
+  const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
+  const cw = D.cell / (B.lon1 - B.lon0) * W, ch = D.cell / (B.lat1 - B.lat0) * H;
+  const sq = v.depths[depth].squares.map(k => `<rect x="${((k % 1000) * cw).toFixed(1)}" y="${(H - (Math.floor(k / 1000) + 1) * ch).toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}"/>`).join("");
+  const pts = idx => idx.map(j => `${X(lo[j]).toFixed(2)},${Y(la[j]).toFixed(2)}`).join(" ");
+  const hit = T.map((t, j) => t >= e.t0 && t <= e.t1 ? j : -1).filter(j => j >= 0);
+  return `<svg class="mini" viewBox="${(cx - w / 2).toFixed(1)} ${(cy - h / 2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" role="img" aria-label="Map of where it happened">
+    <g fill="var(--fleet)">${fleetSvg}</g><g fill="#7d8a96" opacity=".28">${sq}</g>
+    <polyline points="${pts(near)}" fill="none" stroke="var(--ink)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <polyline points="${pts(hit)}" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    </svg><p class="small">Red: this time. Black: the rest of its track that day. Grey squares: where this ship has been in the history used, over the whole fleet's lanes.</p>`;
 }
-
-function compared(dep, depth) {
-  return dep.generic ? (depth === "none" ? "no history: a generic profile for its type, and two of the four rules can't run"
-    : `only ${dep.days} days of history, too little, so a generic profile`) : dep.note;
+function bars(rows, limit) {
+  const max = Math.max(...rows.map(r => r[1]), limit || 0) * 1.08;
+  return `<div class="cmp">${rows.map(([lab, val, txt, now]) => { const pc = Math.max(val / max * 100, 2);
+    const out = pc < 40;   // short bar: put the number beside it, in ink
+    return `<div class="r"><span>${lab}</span><div class="t${now ? " now" : ""}${limit && now ? " limit" : ""}" style="--l:${(limit / max * 100).toFixed(1)}%"><i style="width:${pc.toFixed(1)}%"></i><b style="${out ? `left:calc(${pc.toFixed(1)}% + 8px);color:var(--ink)` : ""}">${txt}</b></div></div>`; }).join("")}</div>`;
 }
-
-function truthLine(v, hit) {
-  return v.answer_key.length ? `Answer key: ${v.answer_key.map(k => KIND[k.kind]).join(", ")} planted. ${hit ? "Caught." : "Missed."}`
-    : `Answer key: nothing planted. ${hit ? "A false alarm." : "Correctly left alone."}`;
+function card(v, depth, e, generic, verdict) {
+  const f = e.facts, base = generic ? "generic for a " + v.type : "its own";
+  let body = "";
+  if (e.rule === "impossible_track")
+    body = bars([[`Top speed, ${base}`, f.own_top_kn, `${f.own_top_kn} knots`], ["This move", Math.min(f.implied_kn, f.threshold_kn * 3), `${f.implied_kn} knots`, true]], f.threshold_kn)
+      + `<p class="small">Dashed line: the limit, ${f.threshold_kn} knots. It moved ${f.km} km in ${f.minutes} minutes.</p>` + miniMap(v, depth, e);
+  else if (e.rule === "dark_gap")
+    body = bars([[`Longest usual silence, ${base}`, f.usual_longest_gap_min, `${f.usual_longest_gap_min} minutes`], ["This silence", f.hours * 60, `${f.hours} hours`, true]], f.threshold_hours * 60)
+      + `<p class="small">Dashed line: the limit, ${f.threshold_hours} hours. It went quiet while moving at ${f.speed_before_kn} knots.</p>`;
+  else if (e.kind === "two places at once")
+    body = `<div class="pills"><span class="pill now">Two positions ${f.km_apart} km apart at the same time</span><span class="pill">Switching ${f.flips} times</span></div><p class="small">This needs no history: one ID can't be in two places.</p>` + miniMap(v, depth, e);
+  else if (e.rule === "identity_clash")
+    body = `<div class="pills"><span class="pill">Always claims: ${f.usual.map(u => `${u.length_m} m ${TYPE[u.type] || "type " + u.type}`).join(" or ")}</span><span class="pill now">This time: ${f.broadcast_length_m} m ${TYPE[f.broadcast_type] || "type " + f.broadcast_type}</span></div><p class="small">${f.reports} reports with the unfamiliar identity. Without history there's nothing to compare it with.</p>`;
+  else
+    body = `<div class="pills"><span class="pill now">Stopped ${f.hours} hours</span><span class="pill">Times it stopped here before: 0</span><span class="pill">Other ships that have: ${f.fleet_vessels_stopped_here}</span></div>` + miniMap(v, depth, e);
+  const reps = e.repeats > 1 ? ` (${e.repeats} times)` : "";
+  return `<div class="card"><h3>${RULE[e.rule]}${reps} ${verdict}</h3><div class="when small">${when(e.t0, e.t1)}</div>${body}</div>`;
 }
-
-// The window for the side-by-side maps: this ship's December, with room around it.
-function zoomBox(v) {
-  const xs = v.track.lon.map(X), ys = v.track.lat.map(Y);
-  let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-  let w = Math.max(x1 - x0, 60), h = Math.max(y1 - y0, 60);
-  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-  w *= 1.3; h *= 1.3;
-  if (w / h > W / H) h = w * H / W; else w = h * W / H;
-  w = Math.min(w, W); h = Math.min(h, H);
-  const bx = Math.min(Math.max(cx - w / 2, 0), W - w), by = Math.min(Math.max(cy - h / 2, 0), H - h);
-  return {x: bx, y: by, w, h, s: w / W};
+function drawWhy() {
+  const v = D.vessels[st.v], dep = v.depths[st.depth], eps = TR.episodes(dep.flags);
+  $("whytitle").textContent = `Why, at ${st.depth === "none" ? "no history" : st.depth + " of history"}`;
+  $("whylead").textContent = dep.generic ? (st.depth === "none" ? `No history, so the rules use a generic profile for a ${v.type}. Two of the four rules can't run at all: nobody knows where it normally stops or what it normally claims to be.`
+    : `Only ${dep.days} days of history, too few to trust, so the rules fall back to a generic profile.`) : `The rules compare this December with ${dep.note}.`;
+  if (!eps.length) {
+    $("cards").innerHTML = `<div class="none">${v.answer_key.length ? `Not flagged. The planted ${esc(v.answer_key.map(k => KIND[k.kind]).join(", "))} went unnoticed at this depth. Try 11 months.` : "Not flagged, which is right: nothing was planted on this ship."}</div>`;
+    return;
+  }
+  $("cards").innerHTML = eps.slice(0, 6).map(e => {
+    const real = v.answer_key.some(k => e.t1 >= k.t0 - 60 && e.t0 <= k.t1 + 60);
+    return card(v, st.depth, e, dep.generic, `<span class="${real ? "ok" : "bad"}" style="font-size:14px">${real ? "· a planted fake" : "· false alarm"}</span>`);
+  }).join("") + (eps.length > 6 ? `<p class="small">Plus ${eps.length - 6} more.</p>` : "");
 }
+function draw() { drawStrip(); drawWhy(); }
 
-function drawCompare() {
-  const v = D.vessels[st.v], z = zoomBox(v);
-  $("cmp").innerHTML = ["none", "11 months"].map(depth => {
-    const m = mapInner(v, depth, st.key, z.s), hit = m.eps.length > 0;
-    return `<figure>
-      <figcaption><b>${depth === "none" ? "No history" : "11 months of history"}</b><span class="verdict ${hit ? "hit" : ""}">${hit ? `Flagged: ${m.eps.length} episode${m.eps.length > 1 ? "s" : ""}` : "Not flagged"}</span></figcaption>
-      <svg viewBox="${z.x.toFixed(1)} ${z.y.toFixed(1)} ${z.w.toFixed(1)} ${z.h.toFixed(1)}" role="img" aria-label="${esc(v.vessel)} with ${depth === "none" ? "no history" : "11 months of history"}">${m.html}</svg>
-      <p class="small">Compared with ${esc(compared(m.dep, depth))}.</p>
-      ${m.eps.length ? `<p class="one"><span class="rule">${RULE[m.eps[0].rule]}.</span> ${esc(sentence(m.eps[0]))}</p>` : ""}
-      ${st.key ? `<p class="small">${esc(truthLine(v, hit))}</p>` : ""}
-    </figure>`;
-  }).join("");
-  $("cmptitle").textContent = `${v.vessel}, same rules: ${v.why.charAt(0).toLowerCase() + v.why.slice(1)}`;
-}
-
-function draw() {
-  const v = D.vessels[st.v];
-  const m = mapInner(v, st.depth, st.key);
-  $("map").innerHTML = m.html;
-  const eps = m.eps, hit = eps.length > 0;
-  $("card").innerHTML = `<h2>${esc(v.vessel)}</h2>
-    <div class="small">${esc(v.type)}, ${v.length_m} m. ${esc(v.why)}.</div>
-    <div class="small" style="margin-top:6px">Compared with ${esc(compared(m.dep, st.depth))}.</div>
-    <div class="verdict ${hit ? "hit" : ""}">${hit ? `Flagged: ${eps.length} episode${eps.length > 1 ? "s" : ""}` : "Not flagged"}</div>
-    <div class="small">${st.key ? esc(truthLine(v, hit)) : "Tick the answer key below to see whether this was right."}</div>
-    <ol class="flags">${eps.slice(0, 9).map(e => `<li><span class="rule">${RULE[e.rule]}.</span> ${esc(sentence(e))}</li>`).join("")}</ol>
-    ${eps.length > 9 ? `<p class="small">Plus ${eps.length - 9} more.</p>` : ""}`;
-  drawCompare();
-}
-
-$("depths").innerHTML = DEPTHS.map(d => `<button type="button" data-d="${d}" aria-pressed="${d === st.depth}">${LABEL[d]}</button>`).join("");
 $("ships").innerHTML = D.vessels.map((v, i) => `<button type="button" data-i="${i}" aria-pressed="${i === st.v}"><b>${esc(v.vessel)}</b><span class="small">${esc(v.why)}</span></button>`).join("");
-$("depths").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
-  st.depth = b.dataset.d; for (const x of $("depths").children) x.setAttribute("aria-pressed", x === b); draw(); });
 $("ships").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
   st.v = +b.dataset.i; for (const x of $("ships").children) x.setAttribute("aria-pressed", x === b); draw(); });
-$("key").addEventListener("change", e => { st.key = e.target.checked; draw(); });
+const pick = e => { const r = e.target.closest(".row"); if (!r) return; st.depth = r.dataset.depth; draw();
+  const again = document.querySelector(`.row[data-depth="${st.depth}"]`); if (again && e.type === "keydown") again.focus(); };
+$("grid").addEventListener("click", pick);
+$("grid").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(e); } });
 draw();
 
-// real-ship results
-const rows = D.noaa.rows;
-const maxFa = Math.max(...rows.map(r => r.false_alarms));
+// ---- real-ship results ----
+const rows = D.noaa.rows, maxFa = Math.max(...rows.map(r => r.false_alarms));
 $("bars").innerHTML = `<div class="bar head"><span>History</span><span>Fakes caught</span><span>False alarms per 100 ship-days</span></div>` +
   rows.map(r => `<div class="bar"><span>${LABEL[r.depth]}</span>
     <div class="t"><i style="width:${(r.caught * 100).toFixed(0)}%"></i><em>${(r.caught * 100).toFixed(0)}%</em></div>
     <div class="t fa"><i style="width:${(r.false_alarms / maxFa * 100).toFixed(0)}%"></i><em>${r.false_alarms.toFixed(1)}</em></div></div>`).join("");
 $("commit").textContent = `Test half scored once with rules frozen at commit ${D.noaa.commit}. Cloned identities, which need no history, were caught 100% at every depth: the control held.`;
 
-// the question box: the repo's pipeline and gate in Pyodide, Claude through the sample capability
+// ---- the question box: web/trackrecord.js (checked against the repo's Python), Claude through `sample` ----
 let samplePromise = null;
 const getSample = () => samplePromise ??= (window.claude && claude.use ? claude.use("sample").catch(() => null) : Promise.resolve(null));
-let pyReady = null;
-const stage = t => { if (busy) $("askstatus").textContent = t; };
-let busy = false;
-const withTimeout = (p, ms, what) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(what)), ms))]);
-const loadPy = () => pyReady ??= (async () => {
-  if (!window.loadPyodide) throw new Error("Python didn't load: the page couldn't reach cdn.jsdelivr.net. Reload and try again.");
-  stage("Loading Python in your browser (about 6 MB, first time only)...");
-  const py = await withTimeout(loadPyodide(), 90000, "Python took more than 90 seconds to load. Reload the page and try again.");
-  stage("Starting the repo's code...");
-  const src = JSON.parse($("tr-src").textContent);
-  for (const [path, text] of Object.entries(src)) {
-    const full = "/home/pyodide/tr/" + path;
-    py.FS.mkdirTree(full.slice(0, full.lastIndexOf("/")));
-    py.FS.writeFile(full, text);
-  }
-  py.runPython(JSON.parse($("tr-glue").textContent));
-  return py;
-})();
 async function complete(system, user) {
   const sample = await getSample();
   if (!sample) return null;
@@ -379,25 +305,20 @@ const SOURCE = {model: ["Passed the gate on the first try", ""], repair: ["Gate 
                 facts: ["Gate caught it twice; sent code's own words instead", "warn"], no_query: ["Couldn't read the question", "warn"]};
 $("askform").addEventListener("submit", async e => {
   e.preventDefault();
-  const go = $("go"); go.disabled = true; busy = true;
-  $("askstatus").textContent = "Loading Python in your browser (about 6 MB, first time only)...";
+  const go = $("go"); go.disabled = true;
+  $("askstatus").textContent = "Asking Claude...";
   try {
-    const py = await loadPy().catch(err => { pyReady = null; throw err; });
-    $("askstatus").textContent = "Asking Claude...";
-    const cases = JSON.stringify(D.cases[st.depth]);
-    const out = JSON.parse(await py.globals.get("ask")($("q").value, st.depth, $("sim").value, cases, complete));
+    const out = await TR.ask($("q").value, D.cases[st.depth], complete, $("sim").value || null);
     const [label, cls] = SOURCE[out.source] || [out.source, ""];
     $("badge").textContent = label; $("badge").className = "badge " + cls;
-    const first = (out.attempts[0] || {}).violations || [];
-    $("findings").innerHTML = first.map(v => `<li>First draft: ${esc(v.detail)}</li>`).join("");
+    $("findings").innerHTML = ((out.attempts[0] || {}).violations || []).map(v => `<li>First draft: ${esc(v.detail)}</li>`).join("");
     $("answer").textContent = out.answer;
     $("out").hidden = false;
     $("askstatus").textContent = (out.provider === "mock" ? "Claude isn't available on this view, so code answered in its own words. " : "") +
-      `History used: ${LABEL[st.depth]}.` + ($("sim").value ? " The first draft was a forced mistake; the second came from Claude." : "");
+      `History used: ${LABEL[st.depth]}.` + ($("sim").value ? ` The first draft was a forced mistake; the second came from ${out.provider === "mock" ? "code" : "Claude"}.` : "");
   } catch (err) { $("askstatus").textContent = String(err.message || err); }
-  go.disabled = false; busy = false;
+  go.disabled = false;
 });
-setTimeout(() => { if (window.loadPyodide) loadPy().catch(() => { pyReady = null; }); }, 2500);
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
