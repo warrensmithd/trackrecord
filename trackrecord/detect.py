@@ -83,13 +83,16 @@ def identity_clash(g: pd.DataFrame, p: Profile):
                 i += 1
     if p.identities is not None:
         ident = list(zip(g.length.round().astype(int), g.vtype.astype(int)))
-        odd = np.array([x not in p.identities for x in ident])
-        if odd.sum() >= SWAP_MIN_ROWS:
-            idx = np.flatnonzero(odd)
-            seen = sorted(p.identities)
-            out.append(_ev(p.vessel_id, "identity_clash", "unfamiliar identity", t[idx[0]], t[idx[-1]],
-                           broadcast_length_m=int(ident[idx[0]][0]), broadcast_type=int(ident[idx[0]][1]),
-                           usual=[{"length_m": a, "type": b} for a, b in seen], reports=int(odd.sum()), baseline=p.note))
+        odd = np.flatnonzero([x not in p.identities for x in ident])
+        seen = sorted(p.identities)
+        # one event per run of unfamiliar reports; a pause of 6 hours or more starts a new run
+        runs = np.split(odd, np.flatnonzero(np.diff(t[odd]) > 360) + 1) if len(odd) else []
+        for run in runs:
+            if len(run) >= SWAP_MIN_ROWS:
+                out.append(_ev(p.vessel_id, "identity_clash", "unfamiliar identity", t[run[0]], t[run[-1]],
+                               broadcast_length_m=int(ident[run[0]][0]), broadcast_type=int(ident[run[0]][1]),
+                               usual=[{"length_m": a, "type": b} for a, b in seen], reports=int(len(run)),
+                               baseline=p.note))
     return out
 
 
