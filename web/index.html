@@ -28,7 +28,7 @@ header p{max-width:70ch;margin:12px 0 0}
 </style>
 <header><div class="wrap">
 <h1>Same four rules. More of a ship's past. More fakes caught.</h1>
-<p>Each rule asks one question: is this unusual <em>for this ship</em>? Pick a ship. Each row is its December under the same rules, with more of its past behind them. Red days are flags. Dark days are the fakes we planted.</p>
+<p>We planted five kinds of fake in a synthetic fleet's December, then ran four simple rules over it five times, each time letting them see more of each ship's past. Pick a ship: first see what was faked, then whether the rules noticed.</p>
 </div></header>
 
 <style>
@@ -41,7 +41,7 @@ header p{max-width:70ch;margin:12px 0 0}
 .strip{margin-top:18px;border:1px solid var(--ink)}
 .strip h2{font-size:24px;padding:14px 14px 4px}
 .strip .sub{padding:0 14px 12px}
-.grid{display:grid;grid-template-columns:7.2em repeat(28,minmax(0,1fr)) 11.5em;align-items:stretch}
+.grid{display:grid;grid-template-columns:8.4em repeat(28,minmax(0,1fr)) 11.5em;align-items:stretch}
 .grid > div,.grid .row > div{min-height:40px;display:flex;align-items:center}
 .grid .lab{padding:0 10px;font-weight:500;font-size:14px}
 .grid .sum{padding:0 10px;font-size:13px;line-height:1.3;flex-direction:column;align-items:flex-start!important;justify-content:center}
@@ -64,14 +64,32 @@ header p{max-width:70ch;margin:12px 0 0}
 </style>
 <main class="wrap tool">
 <div class="ships" id="ships" role="group" aria-label="Ship"></div>
+<style>
+.scen{margin-top:18px}
+.scen h2{font-size:26px}
+.scen .sub{margin:4px 0 12px;max-width:80ch}
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.maps{grid-template-columns:minmax(0,1fr)}}
+.maps figure{margin:0;border:1px solid var(--line);background:var(--sea)}
+.maps figcaption{padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--line);font-weight:600}
+.maps figcaption span{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.maps svg{display:block;width:100%;height:auto}
+.maps .lbl{font-family:Inter,sans-serif;font-weight:600;paint-order:stroke;stroke:var(--sea);stroke-linejoin:round}
+</style>
+<section class="scen">
+<h2 id="scentitle"></h2>
+<p class="sub" id="scensub"></p>
+<div class="maps" id="maps"></div>
+</section>
 <div class="strip">
 <h2 id="shipname"></h2>
-<div class="sub small" id="shipsub"></div>
+<div class="sub" id="shipsub"></div>
+<div class="small" style="padding:0 14px 8px">Each square is one December day. Each row reruns the same rules with more of the ship's past available before Dec 2. You want red under black, and nowhere else.</div>
 <div class="grid" id="grid" role="grid" aria-label="December days by history depth"></div>
 <div class="legend small">
-<span style="--c:var(--ink)">planted fake</span>
-<span style="--c:var(--red)">flagged by the rules</span>
-<span style="--c:var(--day)">ship reporting, no flag</span>
+<span style="--c:var(--ink)">day we faked</span>
+<span style="--c:var(--red)">day the rules flagged</span>
+<span style="--c:var(--day)">ship reporting, nothing flagged</span>
 <span class="plain">Click a row to see why.</span>
 </div>
 </div>
@@ -186,13 +204,32 @@ const when = (a, b) => { const s = TR.fmt(a).replace(" UTC", ""), e = TR.fmt(b).
 
 function daysOf(list) { const s = new Set(); for (const x of list) for (let d = dayOf(x.t0); d <= dayOf(x.t1); d++) if (d >= 0 && d < NDAYS) s.add(d); return s; }
 
+function outcome(v, depth) {
+  const flags = TR.episodes(v.depths[depth].flags), fake = daysOf(v.answer_key), fd = daysOf(flags);
+  const caught = v.answer_key.filter(k => flags.some(e => e.t1 >= k.t0 - 60 && e.t0 <= k.t1 + 60)).length;
+  return {caught, all: v.answer_key.length, fa: [...fd].filter(d => !fake.has(d)).length};
+}
+const list = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+function verdictSentence(v) {
+  const o = Object.fromEntries(DEPTHS.map(d => [d, outcome(v, d)])), name = d => d === "none" ? "no history" : d;
+  if (!v.answer_key.length) {
+    const fa = DEPTHS.filter(d => o[d].fa), clean = DEPTHS.filter(d => !o[d].fa);
+    return fa.length ? `Nothing was faked on this ship, so every red square is a false alarm. With ${list(fa.map(name))}, the rules raised ${list(fa.map(d => o[d].fa))} false-alarm days. With ${list(clean.map(name))}, none.`
+                     : "Nothing was faked on this ship, and the rules left it alone at every depth.";
+  }
+  const miss = DEPTHS.filter(d => o[d].caught < o[d].all), hit = DEPTHS.filter(d => o[d].caught === o[d].all);
+  const fa = hit.filter(d => o[d].fa);
+  return (miss.length ? `With ${list(miss.map(name))}, the rules missed it. ` : "") +
+    (hit.length ? `With ${list(hit.map(name))}, they caught it${fa.length ? `, with false alarms at ${list(fa.map(name))}` : ", with no false alarms"}.` : "No depth caught it.");
+}
+
 function drawStrip() {
   const v = D.vessels[st.v], fake = daysOf(v.answer_key), on = new Set(v.days);
-  $("shipname").textContent = `${v.vessel}: ${v.why.charAt(0).toLowerCase() + v.why.slice(1)}`;
-  $("shipsub").textContent = `${v.type[0].toUpperCase() + v.type.slice(1)}, ${v.length_m} m. ${v.answer_key.length ? "Planted: " + v.answer_key.map(k => KIND[k.kind]).join(", ") + "." : "Nothing planted on this ship."}`;
+  $("shipname").textContent = "Did the rules notice?";
+  $("shipsub").textContent = verdictSentence(v);
   const ticks = [0, 7, 14, 21, 27].map(i => `<div class="tick" style="grid-column:${i + 2}">Dec ${i + 2}</div>`).join("");
   let html = `<div class="tick" style="grid-column:1"></div>${ticks}<div class="rowline"></div>`;
-  html += `<div class="lab">Planted</div>` + Array.from({length: NDAYS}, (_, i) => `<div class="d ${fake.has(i) ? "fake band" : ""}"><i></i></div>`).join("") + `<div class="sum small">the answer key</div><div class="rowline"></div>`;
+  html += `<div class="lab">What we faked</div>` + Array.from({length: NDAYS}, (_, i) => `<div class="d ${fake.has(i) ? "fake band" : ""}"><i></i></div>`).join("") + `<div class="sum small">the answer key</div><div class="rowline"></div>`;
   for (const depth of DEPTHS) {
     const flags = TR.episodes(v.depths[depth].flags), fd = daysOf(flags);
     const caught = v.answer_key.filter(k => flags.some(e => e.t1 >= k.t0 - 60 && e.t0 <= k.t1 + 60)).length;
@@ -270,7 +307,97 @@ function drawWhy() {
     return card(v, st.depth, e, dep.generic, `<span class="${real ? "ok" : "bad"}" style="font-size:14px">${real ? "· a planted fake" : "· false alarm"}</span>`);
   }).join("") + (eps.length > 6 ? `<p class="small">Plus ${eps.length - 6} more.</p>` : "");
 }
-function draw() { drawStrip(); drawWhy(); }
+// ---- what was faked: the moment, zoomed in, beside this ship's normal routes ----
+const KM = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
+function segs(T, la, lo, keep, gap) {
+  const out = []; let cur = [];
+  for (let i = 0; i < T.length; i++) {
+    if (!keep(i)) { if (cur.length) out.push(cur); cur = []; continue; }
+    if (cur.length && T[i] - T[cur[cur.length - 1]] > gap) { out.push(cur); cur = []; }
+    cur.push(i);
+  }
+  if (cur.length) out.push(cur);
+  return out;
+}
+const pl = (idx, la, lo, attrs) => idx.length > 1 ? `<polyline points="${idx.map(j => X(lo[j]).toFixed(2) + "," + Y(la[j]).toFixed(2)).join(" ")}" fill="none" vector-effect="non-scaling-stroke" ${attrs}/>` : "";
+function box(pts) {
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  let w = Math.max(Math.max(...xs) - Math.min(...xs), 35) * 1.5, h = Math.max(Math.max(...ys) - Math.min(...ys), 28) * 1.5;
+  if (w / h < 1.25) w = h * 1.25; else h = w / 1.25;
+  const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
+  return {x: cx - w / 2, y: cy - h / 2, w, h, fs: w * 0.034};
+}
+function label(z, x, y, text, color = "var(--ink)", dy = -0.5) {
+  const width = text.length * z.fs * 0.56;      // rough text width, to keep labels inside the map
+  const anchor = x + z.fs * 0.6 + width > z.x + z.w ? "end" : "start", dx = anchor === "end" ? -z.fs * 0.6 : z.fs * 0.6;
+  return `<text class="lbl" x="${(x + dx).toFixed(2)}" y="${(y + z.fs * dy).toFixed(2)}" font-size="${z.fs.toFixed(2)}" stroke-width="${(z.fs * 0.3).toFixed(2)}" fill="${color}" text-anchor="${anchor}">${esc(text)}</text>`;
+}
+const dot = (z, x, y, c) => `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(z.fs * 0.32).toFixed(2)}" fill="${c}"/>`;
+function svgFor(z, inner, title) {
+  return `<svg viewBox="${z.x.toFixed(1)} ${z.y.toFixed(1)} ${z.w.toFixed(1)} ${z.h.toFixed(1)}" role="img" aria-label="${esc(title)}"><g fill="var(--fleet)" opacity=".55">${fleetSvg}</g>${inner}</svg>`;
+}
+function drawScenario() {
+  const v = D.vessels[st.v], T = v.track.t, la = v.track.lat, lo = v.track.lon, k = v.answer_key[0];
+  const P = v.past, typ = t => TYPE[t] || "type " + t;
+  const usualLen = v.length_m, usualType = typ(v.track.vt.find((_, j) => !k || T[j] < k.t0 || T[j] > k.t1) ?? 80);
+  $("scentitle").textContent = `${v.vessel}: ${v.why.charAt(0).toLowerCase() + v.why.slice(1)}`;
+  const pad = k && k.kind === "identity_swap" ? 2160 : 360;      // a swap often happens at anchor: show the route around it
+  const t0 = k ? k.t0 - pad : T[0], t1 = k ? k.t1 + pad : T[T.length - 1];
+  const win = j => T[j] >= t0 && T[j] <= t1;
+  const isClone = j => k && k.kind === "cloned_identity" && T[j] % 10 === 5;
+  const inKey = j => k && T[j] >= k.t0 && T[j] <= k.t1;
+  const pts = T.map((_, j) => j).filter(win).map(j => [X(lo[j]), Y(la[j])]);
+  const z = box(pts.length ? pts : [[W / 2, H / 2]]);
+  const pastLines = segs(P.t, P.lat, P.lon, () => true, 90).map(idx => pl(idx, P.lat, P.lon, 'stroke="#5f6b76" stroke-width="1.4" opacity=".75"')).join("");
+  const normal = svgFor(z, pastLines, "Its usual routes");
+  const ink = 'stroke="var(--ink)" stroke-width="2.2"', red = 'stroke="var(--red)" stroke-width="4" stroke-linecap="round"';
+  let inner = "", lab = "", sub = "";
+  if (!k) {
+    inner = segs(T, la, lo, () => true, 60).map(i => pl(i, la, lo, ink)).join("");
+    sub = "Nothing was faked on this ship. Its December follows its usual routes.";
+  } else if (k.kind === "identity_swap") {
+    inner = segs(T, la, lo, j => win(j) && !inKey(j), 60).map(i => pl(i, la, lo, ink)).join("") + segs(T, la, lo, j => inKey(j), 60).map(i => pl(i, la, lo, red)).join("");
+    const a = T.findIndex(t => t >= k.t0), b = T.findIndex(t => t > k.t1), m = Math.floor((a + (b < 0 ? T.length : b)) / 2), before = T.findIndex(t => t >= t0);
+    const same = KM(la[m], lo[m], la[before], lo[before]) < 3;
+    lab = dot(z, X(lo[a]), Y(la[a]), "var(--red)")
+        + label(z, X(lo[m]), Y(la[m]), `${TR.fmt(k.t0).split(" ").slice(0, 2).join(" ")}: claims ${v.track.len[a]} m ${typ(v.track.vt[a])}`, "var(--red)", same ? 1.6 : -0.5)
+        + label(z, X(lo[before]), Y(la[before]), `Usually claims ${usualLen} m ${usualType}`, "var(--ink)", -0.5);
+    sub = `Same ship, same route. For a day it broadcast a different size and type. Only its history says what it normally claims to be.`;
+  } else if (k.kind === "fabricated_loiter") {
+    inner = segs(T, la, lo, j => win(j) && !inKey(j), 60).map(i => pl(i, la, lo, ink)).join("") + segs(T, la, lo, j => inKey(j), 60).map(i => pl(i, la, lo, red)).join("");
+    const key = T.map((_, j) => j).filter(inKey), far = key.reduce((best, j) => KM(la[key[0]], lo[key[0]], la[j], lo[j]) > KM(la[key[0]], lo[key[0]], la[best], lo[best]) ? j : best, key[0]);
+    lab = dot(z, X(lo[far]), Y(la[far]), "var(--red)") + label(z, X(lo[far]), Y(la[far]), `parked ${((k.t1 - k.t0) / 60).toFixed(0)} h where it has never stopped`, "var(--red)");
+    sub = "Its real track was replaced by a believable one that drifts off and parks somewhere new. Compare with where it normally goes.";
+  } else if (k.kind === "dark_gap") {
+    inner = segs(T, la, lo, win, 60).map(i => pl(i, la, lo, ink)).join("");
+    const a = T.findLastIndex(t => t <= k.t0), b = T.findIndex(t => t > k.t0);
+    if (a >= 0 && b >= 0) {
+      inner += `<line x1="${X(lo[a]).toFixed(2)}" y1="${Y(la[a]).toFixed(2)}" x2="${X(lo[b]).toFixed(2)}" y2="${Y(la[b]).toFixed(2)}" stroke="var(--red)" stroke-width="3" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/>`;
+      lab = dot(z, X(lo[a]), Y(la[a]), "var(--red)") + dot(z, X(lo[b]), Y(la[b]), "var(--red)")
+          + label(z, (X(lo[a]) + X(lo[b])) / 2, (Y(la[a]) + Y(la[b])) / 2, `silent ${((T[b] - T[a]) / 60).toFixed(1)} hours`, "var(--red)");
+    }
+    sub = "A solid track, then nothing while it was underway, then the track again somewhere else. Its own history says how long it usually goes quiet.";
+  } else if (k.kind === "position_jump") {
+    inner = segs(T, la, lo, j => win(j) && !inKey(j), 60).map(i => pl(i, la, lo, ink)).join("");
+    const a = T.findLastIndex(t => t < k.t0), b = T.findIndex(t => t > k.t1), key = T.map((_, j) => j).filter(inKey);
+    const path = [a, ...key, b].filter(j => j >= 0);
+    inner += pl(path, la, lo, 'stroke="var(--red)" stroke-width="2.5" stroke-dasharray="6 5"') + key.map(j => dot(z, X(lo[j]), Y(la[j]), "var(--red)")).join("");
+    const j = key[Math.floor(key.length / 2)];
+    lab = label(z, X(lo[j]), Y(la[j]), `reported ${KM(la[a], lo[a], la[j], lo[j]).toFixed(0)} km away, then back`, "var(--red)");
+    sub = "For under an hour it reported itself far off its route, then snapped back. No real ship moves that fast.";
+  } else if (k.kind === "cloned_identity") {
+    inner = segs(T, la, lo, j => win(j) && !isClone(j), 60).map(i => pl(i, la, lo, ink)).join("") + segs(T, la, lo, j => win(j) && isClone(j), 60).map(i => pl(i, la, lo, red)).join("");
+    const c = T.findIndex((t, j) => isClone(j)), r = T.findIndex((t, j) => t > T[c] && !isClone(j));
+    if (c >= 0) lab = label(z, X(lo[c]), Y(la[c]), `same ID, same time, ${KM(la[c], lo[c], la[r], lo[r]).toFixed(0)} km away`, "var(--red)") + dot(z, X(lo[c]), Y(la[c]), "var(--red)") + (r >= 0 ? dot(z, X(lo[r]), Y(la[r]), "var(--ink)") + label(z, X(lo[r]), Y(la[r]), "its real position") : "");
+    sub = "A second transmitter broadcast this ship's ID somewhere else at the same time. This one needs no history: one ID can't be in two places.";
+  }
+  $("scensub").textContent = sub;
+  const when = k ? TR.fmt(k.t0).split(" ").slice(0, 2).join(" ") : "December";
+  $("maps").innerHTML = `<figure><figcaption>Normal for ${esc(v.vessel)}<span>Its routes in the 11 months before December</span></figcaption>${normal}</figure>
+    <figure><figcaption>${k ? `${esc(when)}: the fake` : "This December"}<span>${k ? "Red is what we faked" : "Its track this month"}</span></figcaption>${svgFor(z, inner + lab, "The faked behavior")}</figure>`;
+}
+
+function draw() { drawScenario(); drawStrip(); drawWhy(); }
 
 $("ships").innerHTML = D.vessels.map((v, i) => `<button type="button" data-i="${i}" aria-pressed="${i === st.v}"><b>${esc(v.vessel)}</b><span class="small">${esc(v.why)}</span></button>`).join("");
 $("ships").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;

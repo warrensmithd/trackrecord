@@ -66,7 +66,9 @@ def build_data() -> dict:
 
     show = []
     for v, why in SHOWCASE:
-        g = spiked[spiked.vessel_id == v].sort_values("t")
+        g = spiked[spiked.vessel_id == v].sort_values("t", kind="stable")
+        past = df[(df.vessel_id == v) & (df.t < experiment.TEST_START)].sort_values("t")
+        past = past[past.t % 30 == 0]           # every half hour is enough to draw its usual routes
         own = {}
         for label, start in experiment.DEPTHS.items():
             p = profiles[label][v]
@@ -76,7 +78,9 @@ def build_data() -> dict:
         led = ledger[ledger.vessel_id == v]
         show.append({
             "vessel": v, "why": why, **info[v],
-            "track": {"t": g.t.astype(int).tolist(), "lat": r4(g.lat), "lon": r4(g.lon), "sog": r4(g.sog)},
+            "track": {"t": g.t.astype(int).tolist(), "lat": r4(g.lat), "lon": r4(g.lon), "sog": r4(g.sog),
+                      "len": g.length.round().astype(int).tolist(), "vt": g.vtype.astype(int).tolist()},
+            "past": {"t": past.t.astype(int).tolist(), "lat": r4(past.lat), "lon": r4(past.lon)},
             "days": sorted({int(t // 1440 - experiment.TEST_START // 1440) for t in g.t}),
             "depths": own,
             "answer_key": [{"kind": x.kind, "t0": int(x.t0), "t1": int(x.t1)} for x in led.itertuples()],
