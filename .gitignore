@@ -7,3 +7,4 @@ data/noaa-days/
 data/private/
 *.part
 .DS_Store
+web/dist/

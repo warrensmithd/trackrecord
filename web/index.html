@@ -166,8 +166,8 @@ const fleetSvg = (() => {
   return D.fleet.map(([r, c, n]) => `<rect x="${(c * w).toFixed(1)}" y="${(H - (r + 1) * h).toFixed(1)}" width="${(w + .3).toFixed(1)}" height="${(h + .3).toFixed(1)}" opacity="${(0.08 + 0.42 * Math.log(n) / max).toFixed(2)}"/>`).join("");
 })();
 
-const PLACES = [["Houston", 29.76, -95.36], ["Galveston entrance", 29.33, -94.66], ["Texas City", 29.40, -95.12],
-  ["Freeport", 28.97, -95.56], ["Gulf of Mexico", 28.2, -95.2], ["offshore anchorage", 29.07, -94.50]]
+const PLACES = [["Houston", 29.80, -95.30], ["Galveston entrance", 29.31, -94.66], ["Texas City", 29.42, -95.08],
+  ["Freeport", 28.98, -95.56], ["Gulf of Mexico", 28.2, -95.2], ["anchorage", 29.08, -94.50]]
   .map(([n, la, lo]) => `<text class="place" x="${X(lo).toFixed(1)}" y="${Y(la).toFixed(1)}">${n}</text>`).join("");
 
 function episodes(flags) {
