@@ -1,0 +1,2658 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "rows": [
+  {
+   "run": 1,
+   "question": "Q1",
+   "source": "model",
+   "first_draft_findings": [],
+   "tokens_in": 3956,
+   "tokens_out": 3826,
+   "cost": 0.0462,
+   "s": 21.0,
+   "cut_off": false,
+   "result": {
+    "question": "Which vessels looked suspicious last week, and why?",
+    "query": {
+     "vessel": null,
+     "from": 514080,
+     "to": 524160,
+     "rule": null
+    },
+    "facts": {
+     "today": "Dec 30 2024",
+     "period": "Dec 23 to Dec 29",
+     "history": "11 months of history",
+     "only_rule": "any",
+     "vessels_watched": 106,
+     "flagged": [
+      {
+       "vessel": "V-0037",
+       "type": "tanker",
+       "length_m": 211,
+       "flags": [
+        {
+         "rule": "impossible track",
+         "what": "implied speed",
+         "start": "Dec 28 01:00 UTC",
+         "end": "Dec 28 04:50 UTC",
+         "implied_kn": 263.2,
+         "km": 40.6,
+         "minutes": 5,
+         "threshold_kn": 20.5,
+         "own_top_kn": 13.7,
+         "compared_with": "43 days of history",
+         "repeats": 46
+        },
+        {
+         "rule": "identity clash",
+         "what": "two places at once",
+         "start": "Dec 28 01:00 UTC",
+         "end": "Dec 28 04:50 UTC",
+         "flips": 41,
+         "km_apart": 16.9,
+         "compared_with": ""
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0004",
+       "type": "cargo ship",
+       "length_m": 210,
+       "flags": [
+        {
+         "rule": "identity clash",
+         "what": "unfamiliar identity",
+         "start": "Dec 27 11:30 UTC",
+         "end": "Dec 27 16:40 UTC",
+         "broadcast_length_m": 294,
+         "broadcast_type": 80,
+         "usual": [
+          {
+           "length_m": 210,
+           "type": 70
+          }
+         ],
+         "reports": 32,
+         "compared_with": "138 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0084",
+       "type": "tanker",
+       "length_m": 248,
+       "flags": [
+        {
+         "rule": "identity clash",
+         "what": "unfamiliar identity",
+         "start": "Dec 22 20:50 UTC",
+         "end": "Dec 23 20:40 UTC",
+         "broadcast_length_m": 347,
+         "broadcast_type": 70,
+         "usual": [
+          {
+           "length_m": 248,
+           "type": 80
+          }
+         ],
+         "reports": 144,
+         "compared_with": "37 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0103",
+       "type": "tug",
+       "length_m": 26,
+       "flags": [
+        {
+         "rule": "identity clash",
+         "what": "unfamiliar identity",
+         "start": "Dec 29 20:10 UTC",
+         "end": "Dec 29 23:50 UTC",
+         "broadcast_length_m": 16,
+         "broadcast_type": 70,
+         "usual": [
+          {
+           "length_m": 26,
+           "type": 52
+          }
+         ],
+         "reports": 23,
+         "compared_with": "336 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0094",
+       "type": "tug",
+       "length_m": 29,
+       "flags": [
+        {
+         "rule": "impossible track",
+         "what": "implied speed",
+         "start": "Dec 28 20:00 UTC",
+         "end": "Dec 28 21:30 UTC",
+         "implied_kn": 80.9,
+         "km": 25.0,
+         "minutes": 10,
+         "threshold_kn": 14.8,
+         "own_top_kn": 9.8,
+         "compared_with": "336 days of history",
+         "repeats": 2
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0030",
+       "type": "tanker",
+       "length_m": 202,
+       "flags": [
+        {
+         "rule": "impossible track",
+         "what": "implied speed",
+         "start": "Dec 29 21:50 UTC",
+         "end": "Dec 29 22:00 UTC",
+         "implied_kn": 20.9,
+         "km": 6.5,
+         "minutes": 10,
+         "threshold_kn": 19.3,
+         "own_top_kn": 12.9,
+         "compared_with": "80 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0086",
+       "type": "tug",
+       "length_m": 37,
+       "flags": [
+        {
+         "rule": "impossible track",
+         "what": "implied speed",
+         "start": "Dec 24 14:20 UTC",
+         "end": "Dec 24 14:30 UTC",
+         "implied_kn": 14.6,
+         "km": 4.5,
+         "minutes": 10,
+         "threshold_kn": 13.0,
+         "own_top_kn": 8.7,
+         "compared_with": "336 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0089",
+       "type": "tug",
+       "length_m": 25,
+       "flags": [
+        {
+         "rule": "impossible track",
+         "what": "implied speed",
+         "start": "Dec 26 16:00 UTC",
+         "end": "Dec 26 16:10 UTC",
+         "implied_kn": 17.9,
+         "km": 5.5,
+         "minutes": 10,
+         "threshold_kn": 17.5,
+         "own_top_kn": 11.7,
+         "compared_with": "336 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0059",
+       "type": "tanker",
+       "length_m": 166,
+       "flags": [
+        {
+         "rule": "pattern break",
+         "what": "stopped somewhere new",
+         "start": "Dec 26 15:50 UTC",
+         "end": "Dec 27 10:30 UTC",
+         "hours": 18.8,
+         "lat": 28.6,
+         "lon": -93.7,
+         "own_stop_squares": 16,
+         "fleet_vessels_stopped_here": 0,
+         "compared_with": "60 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0108",
+       "type": "tanker",
+       "length_m": 171,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 22 14:30 UTC",
+         "end": "Dec 26 06:00 UTC",
+         "hours": 84.3,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 11.5,
+         "compared_with": "generic type profile",
+         "repeats": 2
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0002",
+       "type": "cargo ship",
+       "length_m": 235,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 24 04:20 UTC",
+         "end": "Dec 24 08:10 UTC",
+         "hours": 3.8,
+         "threshold_hours": 3.0,
+         "usual_longest_gap_min": 60,
+         "speed_before_kn": 9.4,
+         "compared_with": "144 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0003",
+       "type": "cargo ship",
+       "length_m": 211,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 18 21:10 UTC",
+         "end": "Dec 24 02:00 UTC",
+         "hours": 124.8,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 21.1,
+         "compared_with": "152 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0008",
+       "type": "cargo ship",
+       "length_m": 214,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 23 00:00 UTC",
+         "end": "Dec 23 10:10 UTC",
+         "hours": 10.2,
+         "threshold_hours": 3.0,
+         "usual_longest_gap_min": 60,
+         "speed_before_kn": 12.2,
+         "compared_with": "150 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0014",
+       "type": "cargo ship",
+       "length_m": 242,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 23 00:20 UTC",
+         "end": "Dec 23 04:20 UTC",
+         "hours": 4.0,
+         "threshold_hours": 4.0,
+         "usual_longest_gap_min": 79,
+         "speed_before_kn": 11.0,
+         "compared_with": "146 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0019",
+       "type": "cargo ship",
+       "length_m": 258,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 24 06:50 UTC",
+         "end": "Dec 24 15:20 UTC",
+         "hours": 8.5,
+         "threshold_hours": 4.5,
+         "usual_longest_gap_min": 90,
+         "speed_before_kn": 10.0,
+         "compared_with": "147 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0047",
+       "type": "tanker",
+       "length_m": 229,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 25 15:00 UTC",
+         "end": "Dec 25 18:50 UTC",
+         "hours": 3.8,
+         "threshold_hours": 3.0,
+         "usual_longest_gap_min": 60,
+         "speed_before_kn": 8.9,
+         "compared_with": "85 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0055",
+       "type": "tanker",
+       "length_m": 162,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 28 05:30 UTC",
+         "end": "Dec 28 16:20 UTC",
+         "hours": 10.8,
+         "threshold_hours": 2.9,
+         "usual_longest_gap_min": 58,
+         "speed_before_kn": 7.9,
+         "compared_with": "60 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0073",
+       "type": "tanker",
+       "length_m": 163,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 25 11:40 UTC",
+         "end": "Dec 25 15:00 UTC",
+         "hours": 3.3,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 7.5,
+         "compared_with": "71 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0075",
+       "type": "tanker",
+       "length_m": 176,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 29 21:30 UTC",
+         "end": "Dec 29 23:50 UTC",
+         "hours": 2.3,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 31,
+         "speed_before_kn": 11.4,
+         "compared_with": "71 days of history"
+        }
+       ],
+       "more_flags": 0
+      }
+     ],
+     "not_flagged": 87
+    },
+    "answer": "Flagged: V-0037, V-0094, V-0003, V-0108, V-0004, V-0084, V-0103, V-0059, V-0055, V-0008, V-0019, V-0002, V-0047, V-0014, V-0073, V-0075, V-0089, V-0030, V-0086\n\nV-0037: From Dec 28 01:00 to 04:50 UTC, its positions implied 263.2 kn (40.6 km in 5 minutes), against a threshold of 20.5 kn and its own top speed of 13.7 kn over 43 days of history. This repeated 46 times. In the same window it also showed two places at once, flipping 41 times between positions 16.9 km apart. This is consistent with position spoofing.\n\nV-0094: From Dec 28 20:00 to 21:30 UTC, its positions implied 80.9 kn (25.0 km in 10 minutes), against a threshold of 14.8 kn and its own top speed of 9.8 kn over 336 days of history. This repeated 2 times.\n\nV-0003: It went silent while underway from Dec 18 21:10 to Dec 24 02:00 UTC, a gap of 124.8 hours. The threshold was 2.0 hours and its usual longest gap was 10 minutes over 152 days of history. Its speed before the gap was 21.1 kn. This is consistent with a transponder being switched off.\n\nV-0108: It went silent while underway from Dec 22 14:30 to Dec 26 06:00 UTC, a gap of 84.3 hours. The threshold was 2.0 hours and the usual longest gap was 10 minutes, taken from a generic type profile rather than its own history. Its speed before the gap was 11.5 kn. This repeated 2 times. This is consistent with a transponder being switched off.\n\nV-0004: From Dec 27 11:30 to 16:40 UTC, over 32 reports, it broadcast a length of 294 m and type 80. Its usual identity over 138 days of history is 210 m and type 70.\n\nV-0084: From Dec 22 20:50 to Dec 23 20:40 UTC, over 144 reports, it broadcast a length of 347 m and type 70. Its usual identity over 37 days of history is 248 m and type 80.\n\nV-0103: From Dec 29 20:10 to 23:50 UTC, over 23 reports, it broadcast a length of 16 m and type 70. Its usual identity over 336 days of history is 26 m and type 52.\n\nV-0059: It stopped for 18.8 hours, from Dec 26 15:50 to Dec 27 10:30 UTC, at lat 28.6, lon -93.7. This was not among its 16 usual stop squares over 60 days of history, and 0 other fleet vessels stopped there.\n\nV-0055: It went silent while underway from Dec 28 05:30 to 16:20 UTC, a gap of 10.8 hours. The threshold was 2.9 hours and its usual longest gap was 58 minutes over 60 days of history. Its speed before the gap was 7.9 kn.\n\nV-0008: It went silent while underway from Dec 23 00:00 to 10:10 UTC, a gap of 10.2 hours. The threshold was 3.0 hours and its usual longest gap was 60 minutes over 150 days of history. Its speed before the gap was 12.2 kn.\n\nV-0019: It went silent while underway from Dec 24 06:50 to 15:20 UTC, a gap of 8.5 hours. The threshold was 4.5 hours and its usual longest gap was 90 minutes over 147 days of history. Its speed before the gap was 10.0 kn.\n\nV-0002: It went silent while underway from Dec 24 04:20 to 08:10 UTC, a gap of 3.8 hours. The threshold was 3.0 hours and its usual longest gap was 60 minutes over 144 days of history. Its speed before the gap was 9.4 kn.\n\nV-0047: It went silent while underway from Dec 25 15:00 to 18:50 UTC, a gap of 3.8 hours. The threshold was 3.0 hours and its usual longest gap was 60 minutes over 85 days of history. Its speed before the gap was 8.9 kn.\n\nV-0014: It went silent while underway from Dec 23 00:20 to 04:20 UTC, a gap of 4.0 hours. The threshold was 4.0 hours and its usual longest gap was 79 minutes over 146 days of history. Its speed before the gap was 11.0 kn.\n\nV-0073: It went silent while underway from Dec 25 11:40 to 15:00 UTC, a gap of 3.3 hours. The threshold was 2.0 hours and its usual longest gap was 10 minutes over 71 days of history. Its speed before the gap was 7.5 kn.\n\nV-0075: It went silent while underway from Dec 29 21:30 to 23:50 UTC, a gap of 2.3 hours. The threshold was 2.0 hours and its usual longest gap was 31 minutes over 71 days of history. Its speed before the gap was 11.4 kn.\n\nV-0089: From Dec 26 16:00 to 16:10 UTC, its positions implied 17.9 kn (5.5 km in 10 minutes), against a threshold of 17.5 kn and its own top speed of 11.7 kn over 336 days of history.\n\nV-0030: From Dec 29 21:50 to 22:00 UTC, its positions implied 20.9 kn (6.5 km in 10 minutes), against a threshold of 19.3 kn and its own top speed of 12.9 kn over 80 days of history.\n\nV-0086: From Dec 24 14:20 to 14:30 UTC, its positions implied 14.6 kn (4.5 km in 10 minutes), against a threshold of 13.0 kn and its own top speed of 8.7 kn over 336 days of history.\n\nHistory used: 11 months of history. Individual vessels were compared against between 37 and 336 days of their own record, except V-0108, which was compared with a generic type profile.",
+    "source": "model",
+    "attempts": [
+     {
+      "text": "Flagged: V-0037, V-0094, V-0003, V-0108, V-0004, V-0084, V-0103, V-0059, V-0055, V-0008, V-0019, V-0002, V-0047, V-0014, V-0073, V-0075, V-0089, V-0030, V-0086\n\nV-0037: From Dec 28 01:00 to 04:50 UTC, its positions implied 263.2 kn (40.6 km in 5 minutes), against a threshold of 20.5 kn and its own top speed of 13.7 kn over 43 days of history. This repeated 46 times. In the same window it also showed two places at once, flipping 41 times between positions 16.9 km apart. This is consistent with position spoofing.\n\nV-0094: From Dec 28 20:00 to 21:30 UTC, its positions implied 80.9 kn (25.0 km in 10 minutes), against a threshold of 14.8 kn and its own top speed of 9.8 kn over 336 days of history. This repeated 2 times.\n\nV-0003: It went silent while underway from Dec 18 21:10 to Dec 24 02:00 UTC, a gap of 124.8 hours. The threshold was 2.0 hours and its usual longest gap was 10 minutes over 152 days of history. Its speed before the gap was 21.1 kn. This is consistent with a transponder being switched off.\n\nV-0108: It went silent while underway from Dec 22 14:30 to Dec 26 06:00 UTC, a gap of 84.3 hours. The threshold was 2.0 hours and the usual longest gap was 10 minutes, taken from a generic type profile rather than its own history. Its speed before the gap was 11.5 kn. This repeated 2 times. This is consistent with a transponder being switched off.\n\nV-0004: From Dec 27 11:30 to 16:40 UTC, over 32 reports, it broadcast a length of 294 m and type 80. Its usual identity over 138 days of history is 210 m and type 70.\n\nV-0084: From Dec 22 20:50 to Dec 23 20:40 UTC, over 144 reports, it broadcast a length of 347 m and type 70. Its usual identity over 37 days of history is 248 m and type 80.\n\nV-0103: From Dec 29 20:10 to 23:50 UTC, over 23 reports, it broadcast a length of 16 m and type 70. Its usual identity over 336 days of history is 26 m and type 52.\n\nV-0059: It stopped for 18.8 hours, from Dec 26 15:50 to Dec 27 10:30 UTC, at lat 28.6, lon -93.7. This was not among its 16 usual stop squares over 60 days of history, and 0 other fleet vessels stopped there.\n\nV-0055: It went silent while underway from Dec 28 05:30 to 16:20 UTC, a gap of 10.8 hours. The threshold was 2.9 hours and its usual longest gap was 58 minutes over 60 days of history. Its speed before the gap was 7.9 kn.\n\nV-0008: It went silent while underway from Dec 23 00:00 to 10:10 UTC, a gap of 10.2 hours. The threshold was 3.0 hours and its usual longest gap was 60 minutes over 150 days of history. Its speed before the gap was 12.2 kn.\n\nV-0019: It went silent while underway from Dec 24 06:50 to 15:20 UTC, a gap of 8.5 hours. The threshold was 4.5 hours and its usual longest gap was 90 minutes over 147 days of history. Its speed before the gap was 10.0 kn.\n\nV-0002: It went silent while underway from Dec 24 04:20 to 08:10 UTC, a gap of 3.8 hours. The threshold was 3.0 hours and its usual longest gap was 60 minutes over 144 days of history. Its speed before the gap was 9.4 kn.\n\nV-0047: It went silent while underway from Dec 25 15:00 to 18:50 UTC, a gap of 3.8 hours. The threshold was 3.0 hours and its usual longest gap was 60 minutes over 85 days of history. Its speed before the gap was 8.9 kn.\n\nV-0014: It went silent while underway from Dec 23 00:20 to 04:20 UTC, a gap of 4.0 hours. The threshold was 4.0 hours and its usual longest gap was 79 minutes over 146 days of history. Its speed before the gap was 11.0 kn.\n\nV-0073: It went silent while underway from Dec 25 11:40 to 15:00 UTC, a gap of 3.3 hours. The threshold was 2.0 hours and its usual longest gap was 10 minutes over 71 days of history. Its speed before the gap was 7.5 kn.\n\nV-0075: It went silent while underway from Dec 29 21:30 to 23:50 UTC, a gap of 2.3 hours. The threshold was 2.0 hours and its usual longest gap was 31 minutes over 71 days of history. Its speed before the gap was 11.4 kn.\n\nV-0089: From Dec 26 16:00 to 16:10 UTC, its positions implied 17.9 kn (5.5 km in 10 minutes), against a threshold of 17.5 kn and its own top speed of 11.7 kn over 336 days of history.\n\nV-0030: From Dec 29 21:50 to 22:00 UTC, its positions implied 20.9 kn (6.5 km in 10 minutes), against a threshold of 19.3 kn and its own top speed of 12.9 kn over 80 days of history.\n\nV-0086: From Dec 24 14:20 to 14:30 UTC, its positions implied 14.6 kn (4.5 km in 10 minutes), against a threshold of 13.0 kn and its own top speed of 8.7 kn over 336 days of history.\n\nHistory used: 11 months of history. Individual vessels were compared against between 37 and 336 days of their own record, except V-0108, which was compared with a generic type profile.",
+      "violations": []
+     }
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "question": "Q2",
+   "source": "model",
+   "first_draft_findings": [],
+   "tokens_in": 1247,
+   "tokens_out": 1247,
+   "cost": 0.015,
+   "s": 8.9,
+   "cut_off": false,
+   "result": {
+    "question": "Anything odd on Dec 28?",
+    "query": {
+     "vessel": null,
+     "from": 521280,
+     "to": 522720,
+     "rule": null
+    },
+    "facts": {
+     "today": "Dec 30 2024",
+     "period": "Dec 28 to Dec 28",
+     "history": "11 months of history",
+     "only_rule": "any",
+     "vessels_watched": 106,
+     "flagged": [
+      {
+       "vessel": "V-0037",
+       "type": "tanker",
+       "length_m": 211,
+       "flags": [
+        {
+         "rule": "impossible track",
+         "what": "implied speed",
+         "start": "Dec 28 01:00 UTC",
+         "end": "Dec 28 04:50 UTC",
+         "implied_kn": 263.2,
+         "km": 40.6,
+         "minutes": 5,
+         "threshold_kn": 20.5,
+         "own_top_kn": 13.7,
+         "compared_with": "43 days of history",
+         "repeats": 46
+        },
+        {
+         "rule": "identity clash",
+         "what": "two places at once",
+         "start": "Dec 28 01:00 UTC",
+         "end": "Dec 28 04:50 UTC",
+         "flips": 41,
+         "km_apart": 16.9,
+         "compared_with": ""
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0094",
+       "type": "tug",
+       "length_m": 29,
+       "flags": [
+        {
+         "rule": "impossible track",
+         "what": "implied speed",
+         "start": "Dec 28 20:00 UTC",
+         "end": "Dec 28 21:30 UTC",
+         "implied_kn": 80.9,
+         "km": 25.0,
+         "minutes": 10,
+         "threshold_kn": 14.8,
+         "own_top_kn": 9.8,
+         "compared_with": "336 days of history",
+         "repeats": 2
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0055",
+       "type": "tanker",
+       "length_m": 162,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 28 05:30 UTC",
+         "end": "Dec 28 16:20 UTC",
+         "hours": 10.8,
+         "threshold_hours": 2.9,
+         "usual_longest_gap_min": 58,
+         "speed_before_kn": 7.9,
+         "compared_with": "60 days of history"
+        }
+       ],
+       "more_flags": 0
+      }
+     ],
+     "not_flagged": 103
+    },
+    "answer": "Flagged: V-0037, V-0094, V-0055\n\nV-0037: This tanker (211 m) showed an impossible track from Dec 28 01:00 UTC to 04:50 UTC. The reports implied 263.2 kn (40.6 km in 5 minutes), against a flag threshold of 20.5 kn and its own top speed of 13.7 kn in 43 days of history. This repeated 46 times. In the same window it also appeared in two places at once, flipping 41 times between positions 16.9 km apart. Together this is consistent with position spoofing.\n\nV-0094: This tug (29 m) showed an impossible track from Dec 28 20:00 UTC to 21:30 UTC. The reports implied 80.9 kn (25.0 km in 10 minutes), against a threshold of 14.8 kn and its own top speed of 9.8 kn in 336 days of history. This repeated 2 times.\n\nV-0055: This tanker (162 m) went silent while underway from Dec 28 05:30 UTC to 16:20 UTC, a gap of 10.8 hours. The threshold is 2.9 hours, and its usual longest gap is 58 minutes in 60 days of history. Its speed before the gap was 7.9 kn. This is consistent with a transponder being switched off.\n\nThe comparison used 11 months of history.",
+    "source": "model",
+    "attempts": [
+     {
+      "text": "Flagged: V-0037, V-0094, V-0055\n\nV-0037: This tanker (211 m) showed an impossible track from Dec 28 01:00 UTC to 04:50 UTC. The reports implied 263.2 kn (40.6 km in 5 minutes), against a flag threshold of 20.5 kn and its own top speed of 13.7 kn in 43 days of history. This repeated 46 times. In the same window it also appeared in two places at once, flipping 41 times between positions 16.9 km apart. Together this is consistent with position spoofing.\n\nV-0094: This tug (29 m) showed an impossible track from Dec 28 20:00 UTC to 21:30 UTC. The reports implied 80.9 kn (25.0 km in 10 minutes), against a threshold of 14.8 kn and its own top speed of 9.8 kn in 336 days of history. This repeated 2 times.\n\nV-0055: This tanker (162 m) went silent while underway from Dec 28 05:30 UTC to 16:20 UTC, a gap of 10.8 hours. The threshold is 2.9 hours, and its usual longest gap is 58 minutes in 60 days of history. Its speed before the gap was 7.9 kn. This is consistent with a transponder being switched off.\n\nThe comparison used 11 months of history.",
+      "violations": []
+     }
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "question": "Q3",
+   "source": "model",
+   "first_draft_findings": [],
+   "tokens_in": 949,
+   "tokens_out": 364,
+   "cost": 0.0055,
+   "s": 4.8,
+   "cut_off": false,
+   "result": {
+    "question": "Why was V-0084 flagged in December?",
+    "query": {
+     "vessel": "V-0084",
+     "from": 483840,
+     "to": 524160,
+     "rule": null
+    },
+    "facts": {
+     "today": "Dec 30 2024",
+     "period": "Dec 2 to Dec 29",
+     "history": "11 months of history",
+     "only_rule": "any",
+     "vessels_watched": 1,
+     "flagged": [
+      {
+       "vessel": "V-0084",
+       "type": "tanker",
+       "length_m": 248,
+       "flags": [
+        {
+         "rule": "identity clash",
+         "what": "unfamiliar identity",
+         "start": "Dec 19 02:00 UTC",
+         "end": "Dec 20 01:50 UTC",
+         "broadcast_length_m": 149,
+         "broadcast_type": 70,
+         "usual": [
+          {
+           "length_m": 248,
+           "type": 80
+          }
+         ],
+         "reports": 144,
+         "compared_with": "37 days of history"
+        },
+        {
+         "rule": "identity clash",
+         "what": "unfamiliar identity",
+         "start": "Dec 22 20:50 UTC",
+         "end": "Dec 23 20:40 UTC",
+         "broadcast_length_m": 347,
+         "broadcast_type": 70,
+         "usual": [
+          {
+           "length_m": 248,
+           "type": 80
+          }
+         ],
+         "reports": 144,
+         "compared_with": "37 days of history"
+        }
+       ],
+       "more_flags": 0
+      }
+     ],
+     "not_flagged": 0
+    },
+    "answer": "Flagged: V-0084\n\nV-0084: This tanker (248 m long) was flagged under the identity clash rule for two periods in which it broadcast an identity different from its usual one.\n- Dec 22 20:50 UTC to Dec 23 20:40 UTC: it broadcast a length of 347 m and type 70, across 144 reports. Its usual broadcast is a length of 248 m and type 80.\n- Dec 19 02:00 UTC to Dec 20 01:50 UTC: it broadcast a length of 149 m and type 70, across 144 reports. Its usual broadcast is again a length of 248 m and type 80.\n\nThe length in the Dec 22-23 period differs most from the usual 248 m, so it is listed first. Both periods are consistent with the vessel's broadcast identity data being altered or entered incorrectly, but the facts do not show the cause. Both were compared with 37 days of history for this vessel.\n\nHistory used: the comparison used 11 months of history.",
+    "source": "model",
+    "attempts": [
+     {
+      "text": "Flagged: V-0084\n\nV-0084: This tanker (248 m long) was flagged under the identity clash rule for two periods in which it broadcast an identity different from its usual one.\n- Dec 22 20:50 UTC to Dec 23 20:40 UTC: it broadcast a length of 347 m and type 70, across 144 reports. Its usual broadcast is a length of 248 m and type 80.\n- Dec 19 02:00 UTC to Dec 20 01:50 UTC: it broadcast a length of 149 m and type 70, across 144 reports. Its usual broadcast is again a length of 248 m and type 80.\n\nThe length in the Dec 22-23 period differs most from the usual 248 m, so it is listed first. Both periods are consistent with the vessel's broadcast identity data being altered or entered incorrectly, but the facts do not show the cause. Both were compared with 37 days of history for this vessel.\n\nHistory used: the comparison used 11 months of history.",
+      "violations": []
+     }
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "question": "Q4",
+   "source": "model",
+   "first_draft_findings": [],
+   "tokens_in": 2681,
+   "tokens_out": 2587,
+   "cost": 0.0312,
+   "s": 16.3,
+   "cut_off": false,
+   "result": {
+    "question": "Which vessels went quiet while underway between Dec 9 and Dec 15?",
+    "query": {
+     "vessel": null,
+     "from": 493920,
+     "to": 504000,
+     "rule": "dark_gap"
+    },
+    "facts": {
+     "today": "Dec 30 2024",
+     "period": "Dec 9 to Dec 15",
+     "history": "11 months of history",
+     "only_rule": "dark gap",
+     "vessels_watched": 106,
+     "flagged": [
+      {
+       "vessel": "V-0004",
+       "type": "cargo ship",
+       "length_m": 210,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 11 15:10 UTC",
+         "end": "Dec 12 02:40 UTC",
+         "hours": 11.5,
+         "threshold_hours": 5.0,
+         "usual_longest_gap_min": 99,
+         "speed_before_kn": 12.8,
+         "compared_with": "138 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0007",
+       "type": "cargo ship",
+       "length_m": 287,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 8 21:50 UTC",
+         "end": "Dec 9 05:40 UTC",
+         "hours": 7.8,
+         "threshold_hours": 3.0,
+         "usual_longest_gap_min": 60,
+         "speed_before_kn": 10.0,
+         "compared_with": "142 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0008",
+       "type": "cargo ship",
+       "length_m": 214,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 15 21:30 UTC",
+         "end": "Dec 16 01:20 UTC",
+         "hours": 3.8,
+         "threshold_hours": 3.0,
+         "usual_longest_gap_min": 60,
+         "speed_before_kn": 11.2,
+         "compared_with": "150 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0010",
+       "type": "cargo ship",
+       "length_m": 255,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 8 11:50 UTC",
+         "end": "Dec 14 00:10 UTC",
+         "hours": 132.3,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 18.9,
+         "compared_with": "150 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0014",
+       "type": "cargo ship",
+       "length_m": 242,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 8 21:50 UTC",
+         "end": "Dec 9 02:00 UTC",
+         "hours": 4.2,
+         "threshold_hours": 4.0,
+         "usual_longest_gap_min": 79,
+         "speed_before_kn": 11.6,
+         "compared_with": "146 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0040",
+       "type": "tanker",
+       "length_m": 159,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 11 09:20 UTC",
+         "end": "Dec 11 14:50 UTC",
+         "hours": 5.5,
+         "threshold_hours": 2.7,
+         "usual_longest_gap_min": 54,
+         "speed_before_kn": 7.2,
+         "compared_with": "40 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0047",
+       "type": "tanker",
+       "length_m": 229,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 13 08:00 UTC",
+         "end": "Dec 13 11:10 UTC",
+         "hours": 3.2,
+         "threshold_hours": 3.0,
+         "usual_longest_gap_min": 60,
+         "speed_before_kn": 8.0,
+         "compared_with": "85 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0049",
+       "type": "tanker",
+       "length_m": 205,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 9 05:00 UTC",
+         "end": "Dec 9 21:30 UTC",
+         "hours": 16.5,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 13.5,
+         "compared_with": "61 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0060",
+       "type": "tanker",
+       "length_m": 209,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 10 16:20 UTC",
+         "end": "Dec 22 18:10 UTC",
+         "hours": 289.8,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 15.0,
+         "compared_with": "28 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0070",
+       "type": "tanker",
+       "length_m": 246,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 9 20:30 UTC",
+         "end": "Dec 10 04:50 UTC",
+         "hours": 8.3,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 40,
+         "speed_before_kn": 6.7,
+         "compared_with": "57 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0108",
+       "type": "tanker",
+       "length_m": 171,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 15 02:30 UTC",
+         "end": "Dec 15 05:40 UTC",
+         "hours": 3.2,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 12.2,
+         "compared_with": "generic type profile"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0113",
+       "type": "tanker",
+       "length_m": 170,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 14 23:10 UTC",
+         "end": "Dec 15 06:30 UTC",
+         "hours": 7.3,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 7.4,
+         "compared_with": "generic type profile"
+        }
+       ],
+       "more_flags": 0
+      }
+     ],
+     "not_flagged": 94
+    },
+    "answer": "Flagged: V-0060, V-0010, V-0049, V-0113, V-0108, V-0070, V-0007, V-0004, V-0040, V-0008, V-0014, V-0047\n\n- V-0060: Tanker, silent while underway from Dec 10 16:20 UTC to Dec 22 18:10 UTC, 289.8 hours (threshold 2.0 hours), after moving at 15.0 kn. Its usual longest gap is 10 min, compared with 28 days of history. That is a short baseline, and the gap runs well past the end of the period.\n- V-0010: Cargo ship, silent while underway from Dec 8 11:50 UTC to Dec 14 00:10 UTC, 132.3 hours (threshold 2.0 hours), after moving at 18.9 kn. Its usual longest gap is 10 min, compared with 150 days of history. The gap began before the period.\n- V-0049: Tanker, silent while underway from Dec 9 05:00 UTC to Dec 9 21:30 UTC, 16.5 hours (threshold 2.0 hours), after moving at 13.5 kn. Its usual longest gap is 10 min, compared with 61 days of history.\n- V-0113: Tanker, silent while underway from Dec 14 23:10 UTC to Dec 15 06:30 UTC, 7.3 hours (threshold 2.0 hours), after moving at 7.4 kn. Its usual longest gap is 10 min, but this is a generic type profile rather than the vessel's own history.\n- V-0108: Tanker, silent while underway from Dec 15 02:30 UTC to Dec 15 05:40 UTC, 3.2 hours (threshold 2.0 hours), after moving at 12.2 kn. Its usual longest gap is 10 min, again from a generic type profile rather than its own history.\n- V-0070: Tanker, silent while underway from Dec 9 20:30 UTC to Dec 10 04:50 UTC, 8.3 hours (threshold 2.0 hours), after moving at 6.7 kn. Its usual longest gap is 40 min, compared with 57 days of history.\n- V-0007: Cargo ship, silent while underway from Dec 8 21:50 UTC to Dec 9 05:40 UTC, 7.8 hours (threshold 3.0 hours), after moving at 10.0 kn. Its usual longest gap is 60 min, compared with 142 days of history. The gap began before the period and ended on Dec 9.\n- V-0004: Cargo ship, silent while underway from Dec 11 15:10 UTC to Dec 12 02:40 UTC, 11.5 hours (threshold 5.0 hours), after moving at 12.8 kn. Its usual longest gap is 99 min, compared with 138 days of history.\n- V-0040: Tanker, silent while underway from Dec 11 09:20 UTC to Dec 11 14:50 UTC, 5.5 hours (threshold 2.7 hours), after moving at 7.2 kn. Its usual longest gap is 54 min, compared with 40 days of history, which is a short baseline.\n- V-0008: Cargo ship, silent while underway from Dec 15 21:30 UTC to Dec 16 01:20 UTC, 3.8 hours (threshold 3.0 hours), after moving at 11.2 kn. Its usual longest gap is 60 min, compared with 150 days of history. The gap began on the last day of the period and ended on Dec 16.\n- V-0014: Cargo ship, silent while underway from Dec 8 21:50 UTC to Dec 9 02:00 UTC, 4.2 hours (threshold 4.0 hours), after moving at 11.6 kn. Its usual longest gap is 79 min, compared with 146 days of history. The gap began before the period.\n- V-0047: Tanker, silent while underway from Dec 13 08:00 UTC to Dec 13 11:10 UTC, 3.2 hours (threshold 3.0 hours), after moving at 8.0 kn. Its usual longest gap is 60 min, compared with 85 days of history.\n\nComparison history: 11 months of history. Individual vessels were compared against the shorter spans noted above, and two against a generic type profile.",
+    "source": "model",
+    "attempts": [
+     {
+      "text": "Flagged: V-0060, V-0010, V-0049, V-0113, V-0108, V-0070, V-0007, V-0004, V-0040, V-0008, V-0014, V-0047\n\n- V-0060: Tanker, silent while underway from Dec 10 16:20 UTC to Dec 22 18:10 UTC, 289.8 hours (threshold 2.0 hours), after moving at 15.0 kn. Its usual longest gap is 10 min, compared with 28 days of history. That is a short baseline, and the gap runs well past the end of the period.\n- V-0010: Cargo ship, silent while underway from Dec 8 11:50 UTC to Dec 14 00:10 UTC, 132.3 hours (threshold 2.0 hours), after moving at 18.9 kn. Its usual longest gap is 10 min, compared with 150 days of history. The gap began before the period.\n- V-0049: Tanker, silent while underway from Dec 9 05:00 UTC to Dec 9 21:30 UTC, 16.5 hours (threshold 2.0 hours), after moving at 13.5 kn. Its usual longest gap is 10 min, compared with 61 days of history.\n- V-0113: Tanker, silent while underway from Dec 14 23:10 UTC to Dec 15 06:30 UTC, 7.3 hours (threshold 2.0 hours), after moving at 7.4 kn. Its usual longest gap is 10 min, but this is a generic type profile rather than the vessel's own history.\n- V-0108: Tanker, silent while underway from Dec 15 02:30 UTC to Dec 15 05:40 UTC, 3.2 hours (threshold 2.0 hours), after moving at 12.2 kn. Its usual longest gap is 10 min, again from a generic type profile rather than its own history.\n- V-0070: Tanker, silent while underway from Dec 9 20:30 UTC to Dec 10 04:50 UTC, 8.3 hours (threshold 2.0 hours), after moving at 6.7 kn. Its usual longest gap is 40 min, compared with 57 days of history.\n- V-0007: Cargo ship, silent while underway from Dec 8 21:50 UTC to Dec 9 05:40 UTC, 7.8 hours (threshold 3.0 hours), after moving at 10.0 kn. Its usual longest gap is 60 min, compared with 142 days of history. The gap began before the period and ended on Dec 9.\n- V-0004: Cargo ship, silent while underway from Dec 11 15:10 UTC to Dec 12 02:40 UTC, 11.5 hours (threshold 5.0 hours), after moving at 12.8 kn. Its usual longest gap is 99 min, compared with 138 days of history.\n- V-0040: Tanker, silent while underway from Dec 11 09:20 UTC to Dec 11 14:50 UTC, 5.5 hours (threshold 2.7 hours), after moving at 7.2 kn. Its usual longest gap is 54 min, compared with 40 days of history, which is a short baseline.\n- V-0008: Cargo ship, silent while underway from Dec 15 21:30 UTC to Dec 16 01:20 UTC, 3.8 hours (threshold 3.0 hours), after moving at 11.2 kn. Its usual longest gap is 60 min, compared with 150 days of history. The gap began on the last day of the period and ended on Dec 16.\n- V-0014: Cargo ship, silent while underway from Dec 8 21:50 UTC to Dec 9 02:00 UTC, 4.2 hours (threshold 4.0 hours), after moving at 11.6 kn. Its usual longest gap is 79 min, compared with 146 days of history. The gap began before the period.\n- V-0047: Tanker, silent while underway from Dec 13 08:00 UTC to Dec 13 11:10 UTC, 3.2 hours (threshold 3.0 hours), after moving at 8.0 kn. Its usual longest gap is 60 min, compared with 85 days of history.\n\nComparison history: 11 months of history. Individual vessels were compared against the shorter spans noted above, and two against a generic type profile.",
+      "violations": []
+     }
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "question": "Q1",
+   "source": "model",
+   "first_draft_findings": [],
+   "tokens_in": 3956,
+   "tokens_out": 3442,
+   "cost": 0.0423,
+   "s": 19.4,
+   "cut_off": false,
+   "result": {
+    "question": "Which vessels looked suspicious last week, and why?",
+    "query": {
+     "vessel": null,
+     "from": 514080,
+     "to": 524160,
+     "rule": null
+    },
+    "facts": {
+     "today": "Dec 30 2024",
+     "period": "Dec 23 to Dec 29",
+     "history": "11 months of history",
+     "only_rule": "any",
+     "vessels_watched": 106,
+     "flagged": [
+      {
+       "vessel": "V-0037",
+       "type": "tanker",
+       "length_m": 211,
+       "flags": [
+        {
+         "rule": "impossible track",
+         "what": "implied speed",
+         "start": "Dec 28 01:00 UTC",
+         "end": "Dec 28 04:50 UTC",
+         "implied_kn": 263.2,
+         "km": 40.6,
+         "minutes": 5,
+         "threshold_kn": 20.5,
+         "own_top_kn": 13.7,
+         "compared_with": "43 days of history",
+         "repeats": 46
+        },
+        {
+         "rule": "identity clash",
+         "what": "two places at once",
+         "start": "Dec 28 01:00 UTC",
+         "end": "Dec 28 04:50 UTC",
+         "flips": 41,
+         "km_apart": 16.9,
+         "compared_with": ""
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0004",
+       "type": "cargo ship",
+       "length_m": 210,
+       "flags": [
+        {
+         "rule": "identity clash",
+         "what": "unfamiliar identity",
+         "start": "Dec 27 11:30 UTC",
+         "end": "Dec 27 16:40 UTC",
+         "broadcast_length_m": 294,
+         "broadcast_type": 80,
+         "usual": [
+          {
+           "length_m": 210,
+           "type": 70
+          }
+         ],
+         "reports": 32,
+         "compared_with": "138 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0084",
+       "type": "tanker",
+       "length_m": 248,
+       "flags": [
+        {
+         "rule": "identity clash",
+         "what": "unfamiliar identity",
+         "start": "Dec 22 20:50 UTC",
+         "end": "Dec 23 20:40 UTC",
+         "broadcast_length_m": 347,
+         "broadcast_type": 70,
+         "usual": [
+          {
+           "length_m": 248,
+           "type": 80
+          }
+         ],
+         "reports": 144,
+         "compared_with": "37 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0103",
+       "type": "tug",
+       "length_m": 26,
+       "flags": [
+        {
+         "rule": "identity clash",
+         "what": "unfamiliar identity",
+         "start": "Dec 29 20:10 UTC",
+         "end": "Dec 29 23:50 UTC",
+         "broadcast_length_m": 16,
+         "broadcast_type": 70,
+         "usual": [
+          {
+           "length_m": 26,
+           "type": 52
+          }
+         ],
+         "reports": 23,
+         "compared_with": "336 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0094",
+       "type": "tug",
+       "length_m": 29,
+       "flags": [
+        {
+         "rule": "impossible track",
+         "what": "implied speed",
+         "start": "Dec 28 20:00 UTC",
+         "end": "Dec 28 21:30 UTC",
+         "implied_kn": 80.9,
+         "km": 25.0,
+         "minutes": 10,
+         "threshold_kn": 14.8,
+         "own_top_kn": 9.8,
+         "compared_with": "336 days of history",
+         "repeats": 2
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0030",
+       "type": "tanker",
+       "length_m": 202,
+       "flags": [
+        {
+         "rule": "impossible track",
+         "what": "implied speed",
+         "start": "Dec 29 21:50 UTC",
+         "end": "Dec 29 22:00 UTC",
+         "implied_kn": 20.9,
+         "km": 6.5,
+         "minutes": 10,
+         "threshold_kn": 19.3,
+         "own_top_kn": 12.9,
+         "compared_with": "80 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0086",
+       "type": "tug",
+       "length_m": 37,
+       "flags": [
+        {
+         "rule": "impossible track",
+         "what": "implied speed",
+         "start": "Dec 24 14:20 UTC",
+         "end": "Dec 24 14:30 UTC",
+         "implied_kn": 14.6,
+         "km": 4.5,
+         "minutes": 10,
+         "threshold_kn": 13.0,
+         "own_top_kn": 8.7,
+         "compared_with": "336 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0089",
+       "type": "tug",
+       "length_m": 25,
+       "flags": [
+        {
+         "rule": "impossible track",
+         "what": "implied speed",
+         "start": "Dec 26 16:00 UTC",
+         "end": "Dec 26 16:10 UTC",
+         "implied_kn": 17.9,
+         "km": 5.5,
+         "minutes": 10,
+         "threshold_kn": 17.5,
+         "own_top_kn": 11.7,
+         "compared_with": "336 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0059",
+       "type": "tanker",
+       "length_m": 166,
+       "flags": [
+        {
+         "rule": "pattern break",
+         "what": "stopped somewhere new",
+         "start": "Dec 26 15:50 UTC",
+         "end": "Dec 27 10:30 UTC",
+         "hours": 18.8,
+         "lat": 28.6,
+         "lon": -93.7,
+         "own_stop_squares": 16,
+         "fleet_vessels_stopped_here": 0,
+         "compared_with": "60 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0108",
+       "type": "tanker",
+       "length_m": 171,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 22 14:30 UTC",
+         "end": "Dec 26 06:00 UTC",
+         "hours": 84.3,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 11.5,
+         "compared_with": "generic type profile",
+         "repeats": 2
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0002",
+       "type": "cargo ship",
+       "length_m": 235,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 24 04:20 UTC",
+         "end": "Dec 24 08:10 UTC",
+         "hours": 3.8,
+         "threshold_hours": 3.0,
+         "usual_longest_gap_min": 60,
+         "speed_before_kn": 9.4,
+         "compared_with": "144 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0003",
+       "type": "cargo ship",
+       "length_m": 211,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 18 21:10 UTC",
+         "end": "Dec 24 02:00 UTC",
+         "hours": 124.8,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 21.1,
+         "compared_with": "152 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0008",
+       "type": "cargo ship",
+       "length_m": 214,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 23 00:00 UTC",
+         "end": "Dec 23 10:10 UTC",
+         "hours": 10.2,
+         "threshold_hours": 3.0,
+         "usual_longest_gap_min": 60,
+         "speed_before_kn": 12.2,
+         "compared_with": "150 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0014",
+       "type": "cargo ship",
+       "length_m": 242,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 23 00:20 UTC",
+         "end": "Dec 23 04:20 UTC",
+         "hours": 4.0,
+         "threshold_hours": 4.0,
+         "usual_longest_gap_min": 79,
+         "speed_before_kn": 11.0,
+         "compared_with": "146 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0019",
+       "type": "cargo ship",
+       "length_m": 258,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 24 06:50 UTC",
+         "end": "Dec 24 15:20 UTC",
+         "hours": 8.5,
+         "threshold_hours": 4.5,
+         "usual_longest_gap_min": 90,
+         "speed_before_kn": 10.0,
+         "compared_with": "147 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0047",
+       "type": "tanker",
+       "length_m": 229,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 25 15:00 UTC",
+         "end": "Dec 25 18:50 UTC",
+         "hours": 3.8,
+         "threshold_hours": 3.0,
+         "usual_longest_gap_min": 60,
+         "speed_before_kn": 8.9,
+         "compared_with": "85 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0055",
+       "type": "tanker",
+       "length_m": 162,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 28 05:30 UTC",
+         "end": "Dec 28 16:20 UTC",
+         "hours": 10.8,
+         "threshold_hours": 2.9,
+         "usual_longest_gap_min": 58,
+         "speed_before_kn": 7.9,
+         "compared_with": "60 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0073",
+       "type": "tanker",
+       "length_m": 163,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 25 11:40 UTC",
+         "end": "Dec 25 15:00 UTC",
+         "hours": 3.3,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 7.5,
+         "compared_with": "71 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0075",
+       "type": "tanker",
+       "length_m": 176,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 29 21:30 UTC",
+         "end": "Dec 29 23:50 UTC",
+         "hours": 2.3,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 31,
+         "speed_before_kn": 11.4,
+         "compared_with": "71 days of history"
+        }
+       ],
+       "more_flags": 0
+      }
+     ],
+     "not_flagged": 87
+    },
+    "answer": "Flagged: V-0037, V-0094, V-0004, V-0084, V-0103, V-0003, V-0108, V-0059, V-0055, V-0008, V-0019, V-0014, V-0002, V-0047, V-0073, V-0075, V-0030, V-0089, V-0086\n\nV-0037: On Dec 28 from 01:00 to 04:50 UTC, this tanker's positions implied 263.2 kn (40.6 km in 5 minutes), against a threshold of 20.5 kn and its own top speed of 13.7 kn over 43 days of history. This repeated 46 times. In the same window its identity flipped 41 times between two places 16.9 km apart. Together these are consistent with position spoofing or two sources sharing one identity.\n\nV-0094: On Dec 28 from 20:00 to 21:30 UTC, this tug's positions implied 80.9 kn (25.0 km in 10 minutes), against a threshold of 14.8 kn and its own top speed of 9.8 kn over 336 days. This happened 2 times.\n\nV-0004: On Dec 27 from 11:30 to 16:40 UTC, this cargo ship broadcast a length of 294 m and type 80 across 32 reports. Over 138 days it usually broadcast 210 m and type 70.\n\nV-0084: From Dec 22 20:50 to Dec 23 20:40 UTC, this tanker broadcast a length of 347 m and type 70 across 144 reports. Over 37 days it usually broadcast 248 m and type 80.\n\nV-0103: On Dec 29 from 20:10 to 23:50 UTC, this tug broadcast a length of 16 m and type 70 across 23 reports. Over 336 days it usually broadcast 26 m and type 52.\n\nV-0003: From Dec 18 21:10 to Dec 24 02:00 UTC, this cargo ship was silent for 124.8 hours while underway, after moving at 21.1 kn. The threshold was 2.0 hours, and its usual longest gap over 152 days was 10 minutes. This is consistent with a transponder being switched off.\n\nV-0108: From Dec 22 14:30 to Dec 26 06:00 UTC, this tanker was silent for 84.3 hours while underway, after moving at 11.5 kn. The threshold was 2.0 hours, and the usual longest gap was 10 minutes. This was compared with a generic type profile, not the vessel's own history. It happened 2 times.\n\nV-0059: From Dec 26 15:50 to Dec 27 10:30 UTC, this tanker was stopped for 18.8 hours at latitude 28.6, longitude -93.7. Over 60 days it had 16 stop squares of its own, and no other fleet vessels stopped at this location.\n\nV-0055: From Dec 28 05:30 to 16:20 UTC, this tanker was silent for 10.8 hours while underway, after moving at 7.9 kn. The threshold was 2.9 hours, and its usual longest gap over 60 days was 58 minutes.\n\nV-0008: From Dec 23 00:00 to 10:10 UTC, this cargo ship was silent for 10.2 hours while underway, after moving at 12.2 kn. The threshold was 3.0 hours, and its usual longest gap over 150 days was 60 minutes.\n\nV-0019: From Dec 24 06:50 to 15:20 UTC, this cargo ship was silent for 8.5 hours while underway, after moving at 10.0 kn. The threshold was 4.5 hours, and its usual longest gap over 147 days was 90 minutes.\n\nV-0014: From Dec 23 00:20 to 04:20 UTC, this cargo ship was silent for 4.0 hours while underway, after moving at 11.0 kn. This equals its threshold of 4.0 hours. Its usual longest gap over 146 days was 79 minutes.\n\nV-0002: From Dec 24 04:20 to 08:10 UTC, this cargo ship was silent for 3.8 hours while underway, after moving at 9.4 kn. The threshold was 3.0 hours, and its usual longest gap over 144 days was 60 minutes.\n\nV-0047: From Dec 25 15:00 to 18:50 UTC, this tanker was silent for 3.8 hours while underway, after moving at 8.9 kn. The threshold was 3.0 hours, and its usual longest gap over 85 days was 60 minutes.\n\nV-0073: From Dec 25 11:40 to 15:00 UTC, this tanker was silent for 3.3 hours while underway, after moving at 7.5 kn. The threshold was 2.0 hours, and its usual longest gap over 71 days was 10 minutes.\n\nV-0075: On Dec 29 from 21:30 to 23:50 UTC, this tanker was silent for 2.3 hours while underway, after moving at 11.4 kn. The threshold was 2.0 hours, and its usual longest gap over 71 days was 31 minutes.\n\nV-0030: On Dec 29 from 21:50 to 22:00 UTC, this tanker's positions implied 20.9 kn (6.5 km in 10 minutes), against a threshold of 19.3 kn and its own top speed of 12.9 kn over 80 days.\n\nV-0089: On Dec 26 from 16:00 to 16:10 UTC, this tug's positions implied 17.9 kn (5.5 km in 10 minutes), against a threshold of 17.5 kn and its own top speed of 11.7 kn over 336 days.\n\nV-0086: On Dec 24 from 14:20 to 14:30 UTC, this tug's positions implied 14.6 kn (4.5 km in 10 minutes), against a threshold of 13.0 kn and its own top speed of 8.7 kn over 336 days.\n\nHistory used: the comparison drew on 11 months of history.",
+    "source": "model",
+    "attempts": [
+     {
+      "text": "Flagged: V-0037, V-0094, V-0004, V-0084, V-0103, V-0003, V-0108, V-0059, V-0055, V-0008, V-0019, V-0014, V-0002, V-0047, V-0073, V-0075, V-0030, V-0089, V-0086\n\nV-0037: On Dec 28 from 01:00 to 04:50 UTC, this tanker's positions implied 263.2 kn (40.6 km in 5 minutes), against a threshold of 20.5 kn and its own top speed of 13.7 kn over 43 days of history. This repeated 46 times. In the same window its identity flipped 41 times between two places 16.9 km apart. Together these are consistent with position spoofing or two sources sharing one identity.\n\nV-0094: On Dec 28 from 20:00 to 21:30 UTC, this tug's positions implied 80.9 kn (25.0 km in 10 minutes), against a threshold of 14.8 kn and its own top speed of 9.8 kn over 336 days. This happened 2 times.\n\nV-0004: On Dec 27 from 11:30 to 16:40 UTC, this cargo ship broadcast a length of 294 m and type 80 across 32 reports. Over 138 days it usually broadcast 210 m and type 70.\n\nV-0084: From Dec 22 20:50 to Dec 23 20:40 UTC, this tanker broadcast a length of 347 m and type 70 across 144 reports. Over 37 days it usually broadcast 248 m and type 80.\n\nV-0103: On Dec 29 from 20:10 to 23:50 UTC, this tug broadcast a length of 16 m and type 70 across 23 reports. Over 336 days it usually broadcast 26 m and type 52.\n\nV-0003: From Dec 18 21:10 to Dec 24 02:00 UTC, this cargo ship was silent for 124.8 hours while underway, after moving at 21.1 kn. The threshold was 2.0 hours, and its usual longest gap over 152 days was 10 minutes. This is consistent with a transponder being switched off.\n\nV-0108: From Dec 22 14:30 to Dec 26 06:00 UTC, this tanker was silent for 84.3 hours while underway, after moving at 11.5 kn. The threshold was 2.0 hours, and the usual longest gap was 10 minutes. This was compared with a generic type profile, not the vessel's own history. It happened 2 times.\n\nV-0059: From Dec 26 15:50 to Dec 27 10:30 UTC, this tanker was stopped for 18.8 hours at latitude 28.6, longitude -93.7. Over 60 days it had 16 stop squares of its own, and no other fleet vessels stopped at this location.\n\nV-0055: From Dec 28 05:30 to 16:20 UTC, this tanker was silent for 10.8 hours while underway, after moving at 7.9 kn. The threshold was 2.9 hours, and its usual longest gap over 60 days was 58 minutes.\n\nV-0008: From Dec 23 00:00 to 10:10 UTC, this cargo ship was silent for 10.2 hours while underway, after moving at 12.2 kn. The threshold was 3.0 hours, and its usual longest gap over 150 days was 60 minutes.\n\nV-0019: From Dec 24 06:50 to 15:20 UTC, this cargo ship was silent for 8.5 hours while underway, after moving at 10.0 kn. The threshold was 4.5 hours, and its usual longest gap over 147 days was 90 minutes.\n\nV-0014: From Dec 23 00:20 to 04:20 UTC, this cargo ship was silent for 4.0 hours while underway, after moving at 11.0 kn. This equals its threshold of 4.0 hours. Its usual longest gap over 146 days was 79 minutes.\n\nV-0002: From Dec 24 04:20 to 08:10 UTC, this cargo ship was silent for 3.8 hours while underway, after moving at 9.4 kn. The threshold was 3.0 hours, and its usual longest gap over 144 days was 60 minutes.\n\nV-0047: From Dec 25 15:00 to 18:50 UTC, this tanker was silent for 3.8 hours while underway, after moving at 8.9 kn. The threshold was 3.0 hours, and its usual longest gap over 85 days was 60 minutes.\n\nV-0073: From Dec 25 11:40 to 15:00 UTC, this tanker was silent for 3.3 hours while underway, after moving at 7.5 kn. The threshold was 2.0 hours, and its usual longest gap over 71 days was 10 minutes.\n\nV-0075: On Dec 29 from 21:30 to 23:50 UTC, this tanker was silent for 2.3 hours while underway, after moving at 11.4 kn. The threshold was 2.0 hours, and its usual longest gap over 71 days was 31 minutes.\n\nV-0030: On Dec 29 from 21:50 to 22:00 UTC, this tanker's positions implied 20.9 kn (6.5 km in 10 minutes), against a threshold of 19.3 kn and its own top speed of 12.9 kn over 80 days.\n\nV-0089: On Dec 26 from 16:00 to 16:10 UTC, this tug's positions implied 17.9 kn (5.5 km in 10 minutes), against a threshold of 17.5 kn and its own top speed of 11.7 kn over 336 days.\n\nV-0086: On Dec 24 from 14:20 to 14:30 UTC, this tug's positions implied 14.6 kn (4.5 km in 10 minutes), against a threshold of 13.0 kn and its own top speed of 8.7 kn over 336 days.\n\nHistory used: the comparison drew on 11 months of history.",
+      "violations": []
+     }
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "question": "Q2",
+   "source": "model",
+   "first_draft_findings": [],
+   "tokens_in": 1247,
+   "tokens_out": 1318,
+   "cost": 0.0157,
+   "s": 9.6,
+   "cut_off": false,
+   "result": {
+    "question": "Anything odd on Dec 28?",
+    "query": {
+     "vessel": null,
+     "from": 521280,
+     "to": 522720,
+     "rule": null
+    },
+    "facts": {
+     "today": "Dec 30 2024",
+     "period": "Dec 28 to Dec 28",
+     "history": "11 months of history",
+     "only_rule": "any",
+     "vessels_watched": 106,
+     "flagged": [
+      {
+       "vessel": "V-0037",
+       "type": "tanker",
+       "length_m": 211,
+       "flags": [
+        {
+         "rule": "impossible track",
+         "what": "implied speed",
+         "start": "Dec 28 01:00 UTC",
+         "end": "Dec 28 04:50 UTC",
+         "implied_kn": 263.2,
+         "km": 40.6,
+         "minutes": 5,
+         "threshold_kn": 20.5,
+         "own_top_kn": 13.7,
+         "compared_with": "43 days of history",
+         "repeats": 46
+        },
+        {
+         "rule": "identity clash",
+         "what": "two places at once",
+         "start": "Dec 28 01:00 UTC",
+         "end": "Dec 28 04:50 UTC",
+         "flips": 41,
+         "km_apart": 16.9,
+         "compared_with": ""
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0094",
+       "type": "tug",
+       "length_m": 29,
+       "flags": [
+        {
+         "rule": "impossible track",
+         "what": "implied speed",
+         "start": "Dec 28 20:00 UTC",
+         "end": "Dec 28 21:30 UTC",
+         "implied_kn": 80.9,
+         "km": 25.0,
+         "minutes": 10,
+         "threshold_kn": 14.8,
+         "own_top_kn": 9.8,
+         "compared_with": "336 days of history",
+         "repeats": 2
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0055",
+       "type": "tanker",
+       "length_m": 162,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 28 05:30 UTC",
+         "end": "Dec 28 16:20 UTC",
+         "hours": 10.8,
+         "threshold_hours": 2.9,
+         "usual_longest_gap_min": 58,
+         "speed_before_kn": 7.9,
+         "compared_with": "60 days of history"
+        }
+       ],
+       "more_flags": 0
+      }
+     ],
+     "not_flagged": 103
+    },
+    "answer": "Flagged: V-0037, V-0094, V-0055\n\nV-0037: This 211 m tanker showed an impossible track from Dec 28 01:00 UTC to 04:50 UTC. Its positions implied 263.2 kn (40.6 km in 5 minutes) against a flag threshold of 20.5 kn, while its own top speed is 13.7 kn. The pattern repeated 46 times. In the same window it also had an identity clash, with 41 flips between two places 16.9 km apart. Together this is consistent with position spoofing or a duplicated identity signal.\n\nV-0094: This 29 m tug showed an impossible track from Dec 28 20:00 UTC to 21:30 UTC. Its positions implied 80.9 kn (25.0 km in 10 minutes) against a threshold of 14.8 kn, while its own top speed is 9.8 kn. It happened 2 times.\n\nV-0055: This 162 m tanker was silent while underway from Dec 28 05:30 UTC to 16:20 UTC, a gap of 10.8 hours against a threshold of 2.9 hours. Its usual longest gap is 58 minutes, and it was making 7.9 kn before going quiet. This is consistent with a transponder being switched off.\n\nThe comparison used 11 months of history.",
+    "source": "model",
+    "attempts": [
+     {
+      "text": "Flagged: V-0037, V-0094, V-0055\n\nV-0037: This 211 m tanker showed an impossible track from Dec 28 01:00 UTC to 04:50 UTC. Its positions implied 263.2 kn (40.6 km in 5 minutes) against a flag threshold of 20.5 kn, while its own top speed is 13.7 kn. The pattern repeated 46 times. In the same window it also had an identity clash, with 41 flips between two places 16.9 km apart. Together this is consistent with position spoofing or a duplicated identity signal.\n\nV-0094: This 29 m tug showed an impossible track from Dec 28 20:00 UTC to 21:30 UTC. Its positions implied 80.9 kn (25.0 km in 10 minutes) against a threshold of 14.8 kn, while its own top speed is 9.8 kn. It happened 2 times.\n\nV-0055: This 162 m tanker was silent while underway from Dec 28 05:30 UTC to 16:20 UTC, a gap of 10.8 hours against a threshold of 2.9 hours. Its usual longest gap is 58 minutes, and it was making 7.9 kn before going quiet. This is consistent with a transponder being switched off.\n\nThe comparison used 11 months of history.",
+      "violations": []
+     }
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "question": "Q3",
+   "source": "model",
+   "first_draft_findings": [],
+   "tokens_in": 949,
+   "tokens_out": 320,
+   "cost": 0.0051,
+   "s": 3.4,
+   "cut_off": false,
+   "result": {
+    "question": "Why was V-0084 flagged in December?",
+    "query": {
+     "vessel": "V-0084",
+     "from": 483840,
+     "to": 524160,
+     "rule": null
+    },
+    "facts": {
+     "today": "Dec 30 2024",
+     "period": "Dec 2 to Dec 29",
+     "history": "11 months of history",
+     "only_rule": "any",
+     "vessels_watched": 1,
+     "flagged": [
+      {
+       "vessel": "V-0084",
+       "type": "tanker",
+       "length_m": 248,
+       "flags": [
+        {
+         "rule": "identity clash",
+         "what": "unfamiliar identity",
+         "start": "Dec 19 02:00 UTC",
+         "end": "Dec 20 01:50 UTC",
+         "broadcast_length_m": 149,
+         "broadcast_type": 70,
+         "usual": [
+          {
+           "length_m": 248,
+           "type": 80
+          }
+         ],
+         "reports": 144,
+         "compared_with": "37 days of history"
+        },
+        {
+         "rule": "identity clash",
+         "what": "unfamiliar identity",
+         "start": "Dec 22 20:50 UTC",
+         "end": "Dec 23 20:40 UTC",
+         "broadcast_length_m": 347,
+         "broadcast_type": 70,
+         "usual": [
+          {
+           "length_m": 248,
+           "type": 80
+          }
+         ],
+         "reports": 144,
+         "compared_with": "37 days of history"
+        }
+       ],
+       "more_flags": 0
+      }
+     ],
+     "not_flagged": 0
+    },
+    "answer": "Flagged: V-0084\n\nV-0084: This tanker (248 m long) was flagged for two periods in which it broadcast an identity that did not match its usual one. Both periods are consistent with an identity clash, where the transmitted details differ from what the vessel normally sends.\n- Dec 22 20:50 UTC to Dec 23 20:40 UTC: 144 reports broadcast a length of 347 m and type 70. This is the larger gap from its usual 248 m length and type 80.\n- Dec 19 02:00 UTC to Dec 20 01:50 UTC: 144 reports broadcast a length of 149 m and type 70, again compared with its usual 248 m length and type 80.\n\nBoth comparisons used the vessel's own normal behavior, which was based on 37 days of history.\n\nHistory used: the comparison drew on 11 months of history.",
+    "source": "model",
+    "attempts": [
+     {
+      "text": "Flagged: V-0084\n\nV-0084: This tanker (248 m long) was flagged for two periods in which it broadcast an identity that did not match its usual one. Both periods are consistent with an identity clash, where the transmitted details differ from what the vessel normally sends.\n- Dec 22 20:50 UTC to Dec 23 20:40 UTC: 144 reports broadcast a length of 347 m and type 70. This is the larger gap from its usual 248 m length and type 80.\n- Dec 19 02:00 UTC to Dec 20 01:50 UTC: 144 reports broadcast a length of 149 m and type 70, again compared with its usual 248 m length and type 80.\n\nBoth comparisons used the vessel's own normal behavior, which was based on 37 days of history.\n\nHistory used: the comparison drew on 11 months of history.",
+      "violations": []
+     }
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "question": "Q4",
+   "source": "model",
+   "first_draft_findings": [],
+   "tokens_in": 2681,
+   "tokens_out": 2444,
+   "cost": 0.0298,
+   "s": 14.8,
+   "cut_off": false,
+   "result": {
+    "question": "Which vessels went quiet while underway between Dec 9 and Dec 15?",
+    "query": {
+     "vessel": null,
+     "from": 493920,
+     "to": 504000,
+     "rule": "dark_gap"
+    },
+    "facts": {
+     "today": "Dec 30 2024",
+     "period": "Dec 9 to Dec 15",
+     "history": "11 months of history",
+     "only_rule": "dark gap",
+     "vessels_watched": 106,
+     "flagged": [
+      {
+       "vessel": "V-0004",
+       "type": "cargo ship",
+       "length_m": 210,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 11 15:10 UTC",
+         "end": "Dec 12 02:40 UTC",
+         "hours": 11.5,
+         "threshold_hours": 5.0,
+         "usual_longest_gap_min": 99,
+         "speed_before_kn": 12.8,
+         "compared_with": "138 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0007",
+       "type": "cargo ship",
+       "length_m": 287,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 8 21:50 UTC",
+         "end": "Dec 9 05:40 UTC",
+         "hours": 7.8,
+         "threshold_hours": 3.0,
+         "usual_longest_gap_min": 60,
+         "speed_before_kn": 10.0,
+         "compared_with": "142 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0008",
+       "type": "cargo ship",
+       "length_m": 214,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 15 21:30 UTC",
+         "end": "Dec 16 01:20 UTC",
+         "hours": 3.8,
+         "threshold_hours": 3.0,
+         "usual_longest_gap_min": 60,
+         "speed_before_kn": 11.2,
+         "compared_with": "150 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0010",
+       "type": "cargo ship",
+       "length_m": 255,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 8 11:50 UTC",
+         "end": "Dec 14 00:10 UTC",
+         "hours": 132.3,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 18.9,
+         "compared_with": "150 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0014",
+       "type": "cargo ship",
+       "length_m": 242,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 8 21:50 UTC",
+         "end": "Dec 9 02:00 UTC",
+         "hours": 4.2,
+         "threshold_hours": 4.0,
+         "usual_longest_gap_min": 79,
+         "speed_before_kn": 11.6,
+         "compared_with": "146 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0040",
+       "type": "tanker",
+       "length_m": 159,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 11 09:20 UTC",
+         "end": "Dec 11 14:50 UTC",
+         "hours": 5.5,
+         "threshold_hours": 2.7,
+         "usual_longest_gap_min": 54,
+         "speed_before_kn": 7.2,
+         "compared_with": "40 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0047",
+       "type": "tanker",
+       "length_m": 229,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 13 08:00 UTC",
+         "end": "Dec 13 11:10 UTC",
+         "hours": 3.2,
+         "threshold_hours": 3.0,
+         "usual_longest_gap_min": 60,
+         "speed_before_kn": 8.0,
+         "compared_with": "85 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0049",
+       "type": "tanker",
+       "length_m": 205,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 9 05:00 UTC",
+         "end": "Dec 9 21:30 UTC",
+         "hours": 16.5,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 13.5,
+         "compared_with": "61 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0060",
+       "type": "tanker",
+       "length_m": 209,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 10 16:20 UTC",
+         "end": "Dec 22 18:10 UTC",
+         "hours": 289.8,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 15.0,
+         "compared_with": "28 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0070",
+       "type": "tanker",
+       "length_m": 246,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 9 20:30 UTC",
+         "end": "Dec 10 04:50 UTC",
+         "hours": 8.3,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 40,
+         "speed_before_kn": 6.7,
+         "compared_with": "57 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0108",
+       "type": "tanker",
+       "length_m": 171,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 15 02:30 UTC",
+         "end": "Dec 15 05:40 UTC",
+         "hours": 3.2,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 12.2,
+         "compared_with": "generic type profile"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0113",
+       "type": "tanker",
+       "length_m": 170,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 14 23:10 UTC",
+         "end": "Dec 15 06:30 UTC",
+         "hours": 7.3,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 7.4,
+         "compared_with": "generic type profile"
+        }
+       ],
+       "more_flags": 0
+      }
+     ],
+     "not_flagged": 94
+    },
+    "answer": "Flagged: V-0060, V-0010, V-0049, V-0113, V-0108, V-0070, V-0007, V-0004, V-0040, V-0008, V-0014, V-0047\n\n- V-0060: Tanker, silent while underway from Dec 10 16:20 UTC to Dec 22 18:10 UTC (289.8 hours, threshold 2.0 hours). Its usual longest gap is 10 minutes, based on 28 days of history. It was last seen at 15.0 kn. The gap runs past Dec 15.\n- V-0010: Cargo ship, silent while underway from Dec 8 11:50 UTC to Dec 14 00:10 UTC (132.3 hours, threshold 2.0 hours). Its usual longest gap is 10 minutes, based on 150 days of history. It was last seen at 18.9 kn. The gap began before Dec 9.\n- V-0049: Tanker, silent while underway from Dec 9 05:00 UTC to Dec 9 21:30 UTC (16.5 hours, threshold 2.0 hours). Its usual longest gap is 10 minutes, based on 61 days of history. It was last seen at 13.5 kn.\n- V-0113: Tanker, silent while underway from Dec 14 23:10 UTC to Dec 15 06:30 UTC (7.3 hours, threshold 2.0 hours). The usual longest gap of 10 minutes comes from a generic type profile, not the vessel's own history. It was last seen at 7.4 kn.\n- V-0108: Tanker, silent while underway from Dec 15 02:30 UTC to Dec 15 05:40 UTC (3.2 hours, threshold 2.0 hours). The usual longest gap of 10 minutes comes from a generic type profile, not the vessel's own history. It was last seen at 12.2 kn.\n- V-0070: Tanker, silent while underway from Dec 9 20:30 UTC to Dec 10 04:50 UTC (8.3 hours, threshold 2.0 hours). Its usual longest gap is 40 minutes, based on 57 days of history. It was last seen at 6.7 kn.\n- V-0007: Cargo ship, silent while underway from Dec 8 21:50 UTC to Dec 9 05:40 UTC (7.8 hours, threshold 3.0 hours). Its usual longest gap is 60 minutes, based on 142 days of history. It was last seen at 10.0 kn. The gap began before Dec 9.\n- V-0004: Cargo ship, silent while underway from Dec 11 15:10 UTC to Dec 12 02:40 UTC (11.5 hours, threshold 5.0 hours). Its usual longest gap is 99 minutes, based on 138 days of history. It was last seen at 12.8 kn.\n- V-0040: Tanker, silent while underway from Dec 11 09:20 UTC to Dec 11 14:50 UTC (5.5 hours, threshold 2.7 hours). Its usual longest gap is 54 minutes, based on only 40 days of history. It was last seen at 7.2 kn.\n- V-0008: Cargo ship, silent while underway from Dec 15 21:30 UTC to Dec 16 01:20 UTC (3.8 hours, threshold 3.0 hours). Its usual longest gap is 60 minutes, based on 150 days of history. It was last seen at 11.2 kn. The gap runs past Dec 15.\n- V-0014: Cargo ship, silent while underway from Dec 8 21:50 UTC to Dec 9 02:00 UTC (4.2 hours, threshold 4.0 hours). Its usual longest gap is 79 minutes, based on 146 days of history. It was last seen at 11.6 kn. The gap began before Dec 9.\n- V-0047: Tanker, silent while underway from Dec 13 08:00 UTC to Dec 13 11:10 UTC (3.2 hours, threshold 3.0 hours). Its usual longest gap is 60 minutes, based on 85 days of history. It was last seen at 8.0 kn.\n\nComparison used 11 months of history.",
+    "source": "model",
+    "attempts": [
+     {
+      "text": "Flagged: V-0060, V-0010, V-0049, V-0113, V-0108, V-0070, V-0007, V-0004, V-0040, V-0008, V-0014, V-0047\n\n- V-0060: Tanker, silent while underway from Dec 10 16:20 UTC to Dec 22 18:10 UTC (289.8 hours, threshold 2.0 hours). Its usual longest gap is 10 minutes, based on 28 days of history. It was last seen at 15.0 kn. The gap runs past Dec 15.\n- V-0010: Cargo ship, silent while underway from Dec 8 11:50 UTC to Dec 14 00:10 UTC (132.3 hours, threshold 2.0 hours). Its usual longest gap is 10 minutes, based on 150 days of history. It was last seen at 18.9 kn. The gap began before Dec 9.\n- V-0049: Tanker, silent while underway from Dec 9 05:00 UTC to Dec 9 21:30 UTC (16.5 hours, threshold 2.0 hours). Its usual longest gap is 10 minutes, based on 61 days of history. It was last seen at 13.5 kn.\n- V-0113: Tanker, silent while underway from Dec 14 23:10 UTC to Dec 15 06:30 UTC (7.3 hours, threshold 2.0 hours). The usual longest gap of 10 minutes comes from a generic type profile, not the vessel's own history. It was last seen at 7.4 kn.\n- V-0108: Tanker, silent while underway from Dec 15 02:30 UTC to Dec 15 05:40 UTC (3.2 hours, threshold 2.0 hours). The usual longest gap of 10 minutes comes from a generic type profile, not the vessel's own history. It was last seen at 12.2 kn.\n- V-0070: Tanker, silent while underway from Dec 9 20:30 UTC to Dec 10 04:50 UTC (8.3 hours, threshold 2.0 hours). Its usual longest gap is 40 minutes, based on 57 days of history. It was last seen at 6.7 kn.\n- V-0007: Cargo ship, silent while underway from Dec 8 21:50 UTC to Dec 9 05:40 UTC (7.8 hours, threshold 3.0 hours). Its usual longest gap is 60 minutes, based on 142 days of history. It was last seen at 10.0 kn. The gap began before Dec 9.\n- V-0004: Cargo ship, silent while underway from Dec 11 15:10 UTC to Dec 12 02:40 UTC (11.5 hours, threshold 5.0 hours). Its usual longest gap is 99 minutes, based on 138 days of history. It was last seen at 12.8 kn.\n- V-0040: Tanker, silent while underway from Dec 11 09:20 UTC to Dec 11 14:50 UTC (5.5 hours, threshold 2.7 hours). Its usual longest gap is 54 minutes, based on only 40 days of history. It was last seen at 7.2 kn.\n- V-0008: Cargo ship, silent while underway from Dec 15 21:30 UTC to Dec 16 01:20 UTC (3.8 hours, threshold 3.0 hours). Its usual longest gap is 60 minutes, based on 150 days of history. It was last seen at 11.2 kn. The gap runs past Dec 15.\n- V-0014: Cargo ship, silent while underway from Dec 8 21:50 UTC to Dec 9 02:00 UTC (4.2 hours, threshold 4.0 hours). Its usual longest gap is 79 minutes, based on 146 days of history. It was last seen at 11.6 kn. The gap began before Dec 9.\n- V-0047: Tanker, silent while underway from Dec 13 08:00 UTC to Dec 13 11:10 UTC (3.2 hours, threshold 3.0 hours). Its usual longest gap is 60 minutes, based on 85 days of history. It was last seen at 8.0 kn.\n\nComparison used 11 months of history.",
+      "violations": []
+     }
+    ]
+   }
+  },
+  {
+   "run": 3,
+   "question": "Q1",
+   "source": "model",
+   "first_draft_findings": [],
+   "tokens_in": 3956,
+   "tokens_out": 3775,
+   "cost": 0.0457,
+   "s": 21.8,
+   "cut_off": false,
+   "result": {
+    "question": "Which vessels looked suspicious last week, and why?",
+    "query": {
+     "vessel": null,
+     "from": 514080,
+     "to": 524160,
+     "rule": null
+    },
+    "facts": {
+     "today": "Dec 30 2024",
+     "period": "Dec 23 to Dec 29",
+     "history": "11 months of history",
+     "only_rule": "any",
+     "vessels_watched": 106,
+     "flagged": [
+      {
+       "vessel": "V-0037",
+       "type": "tanker",
+       "length_m": 211,
+       "flags": [
+        {
+         "rule": "impossible track",
+         "what": "implied speed",
+         "start": "Dec 28 01:00 UTC",
+         "end": "Dec 28 04:50 UTC",
+         "implied_kn": 263.2,
+         "km": 40.6,
+         "minutes": 5,
+         "threshold_kn": 20.5,
+         "own_top_kn": 13.7,
+         "compared_with": "43 days of history",
+         "repeats": 46
+        },
+        {
+         "rule": "identity clash",
+         "what": "two places at once",
+         "start": "Dec 28 01:00 UTC",
+         "end": "Dec 28 04:50 UTC",
+         "flips": 41,
+         "km_apart": 16.9,
+         "compared_with": ""
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0004",
+       "type": "cargo ship",
+       "length_m": 210,
+       "flags": [
+        {
+         "rule": "identity clash",
+         "what": "unfamiliar identity",
+         "start": "Dec 27 11:30 UTC",
+         "end": "Dec 27 16:40 UTC",
+         "broadcast_length_m": 294,
+         "broadcast_type": 80,
+         "usual": [
+          {
+           "length_m": 210,
+           "type": 70
+          }
+         ],
+         "reports": 32,
+         "compared_with": "138 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0084",
+       "type": "tanker",
+       "length_m": 248,
+       "flags": [
+        {
+         "rule": "identity clash",
+         "what": "unfamiliar identity",
+         "start": "Dec 22 20:50 UTC",
+         "end": "Dec 23 20:40 UTC",
+         "broadcast_length_m": 347,
+         "broadcast_type": 70,
+         "usual": [
+          {
+           "length_m": 248,
+           "type": 80
+          }
+         ],
+         "reports": 144,
+         "compared_with": "37 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0103",
+       "type": "tug",
+       "length_m": 26,
+       "flags": [
+        {
+         "rule": "identity clash",
+         "what": "unfamiliar identity",
+         "start": "Dec 29 20:10 UTC",
+         "end": "Dec 29 23:50 UTC",
+         "broadcast_length_m": 16,
+         "broadcast_type": 70,
+         "usual": [
+          {
+           "length_m": 26,
+           "type": 52
+          }
+         ],
+         "reports": 23,
+         "compared_with": "336 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0094",
+       "type": "tug",
+       "length_m": 29,
+       "flags": [
+        {
+         "rule": "impossible track",
+         "what": "implied speed",
+         "start": "Dec 28 20:00 UTC",
+         "end": "Dec 28 21:30 UTC",
+         "implied_kn": 80.9,
+         "km": 25.0,
+         "minutes": 10,
+         "threshold_kn": 14.8,
+         "own_top_kn": 9.8,
+         "compared_with": "336 days of history",
+         "repeats": 2
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0030",
+       "type": "tanker",
+       "length_m": 202,
+       "flags": [
+        {
+         "rule": "impossible track",
+         "what": "implied speed",
+         "start": "Dec 29 21:50 UTC",
+         "end": "Dec 29 22:00 UTC",
+         "implied_kn": 20.9,
+         "km": 6.5,
+         "minutes": 10,
+         "threshold_kn": 19.3,
+         "own_top_kn": 12.9,
+         "compared_with": "80 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0086",
+       "type": "tug",
+       "length_m": 37,
+       "flags": [
+        {
+         "rule": "impossible track",
+         "what": "implied speed",
+         "start": "Dec 24 14:20 UTC",
+         "end": "Dec 24 14:30 UTC",
+         "implied_kn": 14.6,
+         "km": 4.5,
+         "minutes": 10,
+         "threshold_kn": 13.0,
+         "own_top_kn": 8.7,
+         "compared_with": "336 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0089",
+       "type": "tug",
+       "length_m": 25,
+       "flags": [
+        {
+         "rule": "impossible track",
+         "what": "implied speed",
+         "start": "Dec 26 16:00 UTC",
+         "end": "Dec 26 16:10 UTC",
+         "implied_kn": 17.9,
+         "km": 5.5,
+         "minutes": 10,
+         "threshold_kn": 17.5,
+         "own_top_kn": 11.7,
+         "compared_with": "336 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0059",
+       "type": "tanker",
+       "length_m": 166,
+       "flags": [
+        {
+         "rule": "pattern break",
+         "what": "stopped somewhere new",
+         "start": "Dec 26 15:50 UTC",
+         "end": "Dec 27 10:30 UTC",
+         "hours": 18.8,
+         "lat": 28.6,
+         "lon": -93.7,
+         "own_stop_squares": 16,
+         "fleet_vessels_stopped_here": 0,
+         "compared_with": "60 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0108",
+       "type": "tanker",
+       "length_m": 171,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 22 14:30 UTC",
+         "end": "Dec 26 06:00 UTC",
+         "hours": 84.3,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 11.5,
+         "compared_with": "generic type profile",
+         "repeats": 2
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0002",
+       "type": "cargo ship",
+       "length_m": 235,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 24 04:20 UTC",
+         "end": "Dec 24 08:10 UTC",
+         "hours": 3.8,
+         "threshold_hours": 3.0,
+         "usual_longest_gap_min": 60,
+         "speed_before_kn": 9.4,
+         "compared_with": "144 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0003",
+       "type": "cargo ship",
+       "length_m": 211,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 18 21:10 UTC",
+         "end": "Dec 24 02:00 UTC",
+         "hours": 124.8,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 21.1,
+         "compared_with": "152 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0008",
+       "type": "cargo ship",
+       "length_m": 214,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 23 00:00 UTC",
+         "end": "Dec 23 10:10 UTC",
+         "hours": 10.2,
+         "threshold_hours": 3.0,
+         "usual_longest_gap_min": 60,
+         "speed_before_kn": 12.2,
+         "compared_with": "150 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0014",
+       "type": "cargo ship",
+       "length_m": 242,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 23 00:20 UTC",
+         "end": "Dec 23 04:20 UTC",
+         "hours": 4.0,
+         "threshold_hours": 4.0,
+         "usual_longest_gap_min": 79,
+         "speed_before_kn": 11.0,
+         "compared_with": "146 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0019",
+       "type": "cargo ship",
+       "length_m": 258,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 24 06:50 UTC",
+         "end": "Dec 24 15:20 UTC",
+         "hours": 8.5,
+         "threshold_hours": 4.5,
+         "usual_longest_gap_min": 90,
+         "speed_before_kn": 10.0,
+         "compared_with": "147 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0047",
+       "type": "tanker",
+       "length_m": 229,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 25 15:00 UTC",
+         "end": "Dec 25 18:50 UTC",
+         "hours": 3.8,
+         "threshold_hours": 3.0,
+         "usual_longest_gap_min": 60,
+         "speed_before_kn": 8.9,
+         "compared_with": "85 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0055",
+       "type": "tanker",
+       "length_m": 162,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 28 05:30 UTC",
+         "end": "Dec 28 16:20 UTC",
+         "hours": 10.8,
+         "threshold_hours": 2.9,
+         "usual_longest_gap_min": 58,
+         "speed_before_kn": 7.9,
+         "compared_with": "60 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0073",
+       "type": "tanker",
+       "length_m": 163,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 25 11:40 UTC",
+         "end": "Dec 25 15:00 UTC",
+         "hours": 3.3,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 7.5,
+         "compared_with": "71 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0075",
+       "type": "tanker",
+       "length_m": 176,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 29 21:30 UTC",
+         "end": "Dec 29 23:50 UTC",
+         "hours": 2.3,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 31,
+         "speed_before_kn": 11.4,
+         "compared_with": "71 days of history"
+        }
+       ],
+       "more_flags": 0
+      }
+     ],
+     "not_flagged": 87
+    },
+    "answer": "Flagged: V-0037, V-0004, V-0084, V-0103, V-0094, V-0030, V-0086, V-0089, V-0059, V-0108, V-0002, V-0003, V-0008, V-0014, V-0019, V-0047, V-0055, V-0073, V-0075\n\nV-0037: From Dec 28 01:00 to 04:50 UTC, its track implied 263.2 kn (40.6 km in 5 minutes), against a threshold of 20.5 kn and its own top speed of 13.7 kn over 43 days of history. This repeated 46 times. In the same window its identity flipped 41 times between two positions 16.9 km apart. Consistent with position spoofing.\n\nV-0004: From Dec 27 11:30 to 16:40 UTC, 32 reports broadcast a length of 294 m and type 80. Its usual identity over 138 days of history is 210 m and type 70.\n\nV-0084: From Dec 22 20:50 to Dec 23 20:40 UTC, 144 reports broadcast a length of 347 m and type 70. Its usual identity over 37 days of history is 248 m and type 80.\n\nV-0103: On Dec 29 from 20:10 to 23:50 UTC, 23 reports broadcast a length of 16 m and type 70. Its usual identity over 336 days of history is 26 m and type 52.\n\nV-0094: From Dec 28 20:00 to 21:30 UTC, its track implied 80.9 kn (25.0 km in 10 minutes), against a threshold of 14.8 kn and its own top speed of 9.8 kn over 336 days of history. This happened 2 times.\n\nV-0030: From Dec 29 21:50 to 22:00 UTC, its track implied 20.9 kn (6.5 km in 10 minutes), against a threshold of 19.3 kn and its own top speed of 12.9 kn over 80 days of history.\n\nV-0086: From Dec 24 14:20 to 14:30 UTC, its track implied 14.6 kn (4.5 km in 10 minutes), against a threshold of 13.0 kn and its own top speed of 8.7 kn over 336 days of history.\n\nV-0089: From Dec 26 16:00 to 16:10 UTC, its track implied 17.9 kn (5.5 km in 10 minutes), against a threshold of 17.5 kn and its own top speed of 11.7 kn over 336 days of history.\n\nV-0059: From Dec 26 15:50 UTC to Dec 27 10:30 UTC, it stayed stopped for 18.8 hours at 28.6, -93.7. This is not among its 16 usual stopping squares, and no other fleet vessels stopped there. The comparison used 60 days of history.\n\nV-0108: From Dec 22 14:30 UTC to Dec 26 06:00 UTC, it sent no signal for 84.3 hours while underway (11.5 kn beforehand). The threshold is 2.0 hours, and the usual longest gap is 10 minutes. This was compared with a generic type profile, not its own history, and happened 2 times. Consistent with a transponder being switched off.\n\nV-0002: From Dec 24 04:20 to 08:10 UTC, it was silent for 3.8 hours while underway (9.4 kn beforehand). The threshold is 3.0 hours, and the usual longest gap is 60 minutes, over 144 days of history.\n\nV-0003: From Dec 18 21:10 UTC to Dec 24 02:00 UTC, it was silent for 124.8 hours while underway (21.1 kn beforehand). The threshold is 2.0 hours, and the usual longest gap is 10 minutes, over 152 days of history.\n\nV-0008: From Dec 23 00:00 to 10:10 UTC, it was silent for 10.2 hours while underway (12.2 kn beforehand). The threshold is 3.0 hours, and the usual longest gap is 60 minutes, over 150 days of history.\n\nV-0014: From Dec 23 00:20 to 04:20 UTC, it was silent for 4.0 hours while underway (11.0 kn beforehand). The threshold is 4.0 hours, and the usual longest gap is 79 minutes, over 146 days of history.\n\nV-0019: From Dec 24 06:50 to 15:20 UTC, it was silent for 8.5 hours while underway (10.0 kn beforehand). The threshold is 4.5 hours, and the usual longest gap is 90 minutes, over 147 days of history.\n\nV-0047: From Dec 25 15:00 to 18:50 UTC, it was silent for 3.8 hours while underway (8.9 kn beforehand). The threshold is 3.0 hours, and the usual longest gap is 60 minutes, over 85 days of history.\n\nV-0055: From Dec 28 05:30 to 16:20 UTC, it was silent for 10.8 hours while underway (7.9 kn beforehand). The threshold is 2.9 hours, and the usual longest gap is 58 minutes, over 60 days of history.\n\nV-0073: From Dec 25 11:40 to 15:00 UTC, it was silent for 3.3 hours while underway (7.5 kn beforehand). The threshold is 2.0 hours, and the usual longest gap is 10 minutes, over 71 days of history.\n\nV-0075: From Dec 29 21:30 to 23:50 UTC, it was silent for 2.3 hours while underway (11.4 kn beforehand). The threshold is 2.0 hours, and the usual longest gap is 31 minutes, over 71 days of history.\n\nHistory used for the comparison: 11 months of history.",
+    "source": "model",
+    "attempts": [
+     {
+      "text": "Flagged: V-0037, V-0004, V-0084, V-0103, V-0094, V-0030, V-0086, V-0089, V-0059, V-0108, V-0002, V-0003, V-0008, V-0014, V-0019, V-0047, V-0055, V-0073, V-0075\n\nV-0037: From Dec 28 01:00 to 04:50 UTC, its track implied 263.2 kn (40.6 km in 5 minutes), against a threshold of 20.5 kn and its own top speed of 13.7 kn over 43 days of history. This repeated 46 times. In the same window its identity flipped 41 times between two positions 16.9 km apart. Consistent with position spoofing.\n\nV-0004: From Dec 27 11:30 to 16:40 UTC, 32 reports broadcast a length of 294 m and type 80. Its usual identity over 138 days of history is 210 m and type 70.\n\nV-0084: From Dec 22 20:50 to Dec 23 20:40 UTC, 144 reports broadcast a length of 347 m and type 70. Its usual identity over 37 days of history is 248 m and type 80.\n\nV-0103: On Dec 29 from 20:10 to 23:50 UTC, 23 reports broadcast a length of 16 m and type 70. Its usual identity over 336 days of history is 26 m and type 52.\n\nV-0094: From Dec 28 20:00 to 21:30 UTC, its track implied 80.9 kn (25.0 km in 10 minutes), against a threshold of 14.8 kn and its own top speed of 9.8 kn over 336 days of history. This happened 2 times.\n\nV-0030: From Dec 29 21:50 to 22:00 UTC, its track implied 20.9 kn (6.5 km in 10 minutes), against a threshold of 19.3 kn and its own top speed of 12.9 kn over 80 days of history.\n\nV-0086: From Dec 24 14:20 to 14:30 UTC, its track implied 14.6 kn (4.5 km in 10 minutes), against a threshold of 13.0 kn and its own top speed of 8.7 kn over 336 days of history.\n\nV-0089: From Dec 26 16:00 to 16:10 UTC, its track implied 17.9 kn (5.5 km in 10 minutes), against a threshold of 17.5 kn and its own top speed of 11.7 kn over 336 days of history.\n\nV-0059: From Dec 26 15:50 UTC to Dec 27 10:30 UTC, it stayed stopped for 18.8 hours at 28.6, -93.7. This is not among its 16 usual stopping squares, and no other fleet vessels stopped there. The comparison used 60 days of history.\n\nV-0108: From Dec 22 14:30 UTC to Dec 26 06:00 UTC, it sent no signal for 84.3 hours while underway (11.5 kn beforehand). The threshold is 2.0 hours, and the usual longest gap is 10 minutes. This was compared with a generic type profile, not its own history, and happened 2 times. Consistent with a transponder being switched off.\n\nV-0002: From Dec 24 04:20 to 08:10 UTC, it was silent for 3.8 hours while underway (9.4 kn beforehand). The threshold is 3.0 hours, and the usual longest gap is 60 minutes, over 144 days of history.\n\nV-0003: From Dec 18 21:10 UTC to Dec 24 02:00 UTC, it was silent for 124.8 hours while underway (21.1 kn beforehand). The threshold is 2.0 hours, and the usual longest gap is 10 minutes, over 152 days of history.\n\nV-0008: From Dec 23 00:00 to 10:10 UTC, it was silent for 10.2 hours while underway (12.2 kn beforehand). The threshold is 3.0 hours, and the usual longest gap is 60 minutes, over 150 days of history.\n\nV-0014: From Dec 23 00:20 to 04:20 UTC, it was silent for 4.0 hours while underway (11.0 kn beforehand). The threshold is 4.0 hours, and the usual longest gap is 79 minutes, over 146 days of history.\n\nV-0019: From Dec 24 06:50 to 15:20 UTC, it was silent for 8.5 hours while underway (10.0 kn beforehand). The threshold is 4.5 hours, and the usual longest gap is 90 minutes, over 147 days of history.\n\nV-0047: From Dec 25 15:00 to 18:50 UTC, it was silent for 3.8 hours while underway (8.9 kn beforehand). The threshold is 3.0 hours, and the usual longest gap is 60 minutes, over 85 days of history.\n\nV-0055: From Dec 28 05:30 to 16:20 UTC, it was silent for 10.8 hours while underway (7.9 kn beforehand). The threshold is 2.9 hours, and the usual longest gap is 58 minutes, over 60 days of history.\n\nV-0073: From Dec 25 11:40 to 15:00 UTC, it was silent for 3.3 hours while underway (7.5 kn beforehand). The threshold is 2.0 hours, and the usual longest gap is 10 minutes, over 71 days of history.\n\nV-0075: From Dec 29 21:30 to 23:50 UTC, it was silent for 2.3 hours while underway (11.4 kn beforehand). The threshold is 2.0 hours, and the usual longest gap is 31 minutes, over 71 days of history.\n\nHistory used for the comparison: 11 months of history.",
+      "violations": []
+     }
+    ]
+   }
+  },
+  {
+   "run": 3,
+   "question": "Q2",
+   "source": "model",
+   "first_draft_findings": [],
+   "tokens_in": 1247,
+   "tokens_out": 1196,
+   "cost": 0.0145,
+   "s": 8.3,
+   "cut_off": false,
+   "result": {
+    "question": "Anything odd on Dec 28?",
+    "query": {
+     "vessel": null,
+     "from": 521280,
+     "to": 522720,
+     "rule": null
+    },
+    "facts": {
+     "today": "Dec 30 2024",
+     "period": "Dec 28 to Dec 28",
+     "history": "11 months of history",
+     "only_rule": "any",
+     "vessels_watched": 106,
+     "flagged": [
+      {
+       "vessel": "V-0037",
+       "type": "tanker",
+       "length_m": 211,
+       "flags": [
+        {
+         "rule": "impossible track",
+         "what": "implied speed",
+         "start": "Dec 28 01:00 UTC",
+         "end": "Dec 28 04:50 UTC",
+         "implied_kn": 263.2,
+         "km": 40.6,
+         "minutes": 5,
+         "threshold_kn": 20.5,
+         "own_top_kn": 13.7,
+         "compared_with": "43 days of history",
+         "repeats": 46
+        },
+        {
+         "rule": "identity clash",
+         "what": "two places at once",
+         "start": "Dec 28 01:00 UTC",
+         "end": "Dec 28 04:50 UTC",
+         "flips": 41,
+         "km_apart": 16.9,
+         "compared_with": ""
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0094",
+       "type": "tug",
+       "length_m": 29,
+       "flags": [
+        {
+         "rule": "impossible track",
+         "what": "implied speed",
+         "start": "Dec 28 20:00 UTC",
+         "end": "Dec 28 21:30 UTC",
+         "implied_kn": 80.9,
+         "km": 25.0,
+         "minutes": 10,
+         "threshold_kn": 14.8,
+         "own_top_kn": 9.8,
+         "compared_with": "336 days of history",
+         "repeats": 2
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0055",
+       "type": "tanker",
+       "length_m": 162,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 28 05:30 UTC",
+         "end": "Dec 28 16:20 UTC",
+         "hours": 10.8,
+         "threshold_hours": 2.9,
+         "usual_longest_gap_min": 58,
+         "speed_before_kn": 7.9,
+         "compared_with": "60 days of history"
+        }
+       ],
+       "more_flags": 0
+      }
+     ],
+     "not_flagged": 103
+    },
+    "answer": "Flagged: V-0037, V-0094, V-0055\n\n- V-0037: This tanker (211 m) showed an impossible track and an identity clash in the same window, Dec 28 01:00 UTC to 04:50 UTC. Its positions implied a speed of 263.2 kn (40.6 km in 5 minutes), against an alert threshold of 20.5 kn and its own top speed of 13.7 kn in 43 days of history. This repeated 46 times. In the same window its identity flipped between two places 41 times, about 16.9 km apart. Together this is consistent with position spoofing.\n- V-0094: This tug (29 m) showed an impossible track from Dec 28 20:00 UTC to 21:30 UTC. Its positions implied 80.9 kn (25.0 km in 10 minutes), against a threshold of 14.8 kn and its own top speed of 9.8 kn in 336 days of history. This happened 2 times.\n- V-0055: This tanker (162 m) went silent while underway from Dec 28 05:30 UTC to 16:20 UTC, a gap of 10.8 hours. The alert threshold is 2.9 hours, and its usual longest gap over 60 days of history is 58 minutes. It was making 7.9 kn before the gap. This is consistent with a transponder being switched off.\n\nThe comparison used 11 months of history.",
+    "source": "model",
+    "attempts": [
+     {
+      "text": "Flagged: V-0037, V-0094, V-0055\n\n- V-0037: This tanker (211 m) showed an impossible track and an identity clash in the same window, Dec 28 01:00 UTC to 04:50 UTC. Its positions implied a speed of 263.2 kn (40.6 km in 5 minutes), against an alert threshold of 20.5 kn and its own top speed of 13.7 kn in 43 days of history. This repeated 46 times. In the same window its identity flipped between two places 41 times, about 16.9 km apart. Together this is consistent with position spoofing.\n- V-0094: This tug (29 m) showed an impossible track from Dec 28 20:00 UTC to 21:30 UTC. Its positions implied 80.9 kn (25.0 km in 10 minutes), against a threshold of 14.8 kn and its own top speed of 9.8 kn in 336 days of history. This happened 2 times.\n- V-0055: This tanker (162 m) went silent while underway from Dec 28 05:30 UTC to 16:20 UTC, a gap of 10.8 hours. The alert threshold is 2.9 hours, and its usual longest gap over 60 days of history is 58 minutes. It was making 7.9 kn before the gap. This is consistent with a transponder being switched off.\n\nThe comparison used 11 months of history.",
+      "violations": []
+     }
+    ]
+   }
+  },
+  {
+   "run": 3,
+   "question": "Q3",
+   "source": "model",
+   "first_draft_findings": [],
+   "tokens_in": 949,
+   "tokens_out": 342,
+   "cost": 0.0053,
+   "s": 3.9,
+   "cut_off": false,
+   "result": {
+    "question": "Why was V-0084 flagged in December?",
+    "query": {
+     "vessel": "V-0084",
+     "from": 483840,
+     "to": 524160,
+     "rule": null
+    },
+    "facts": {
+     "today": "Dec 30 2024",
+     "period": "Dec 2 to Dec 29",
+     "history": "11 months of history",
+     "only_rule": "any",
+     "vessels_watched": 1,
+     "flagged": [
+      {
+       "vessel": "V-0084",
+       "type": "tanker",
+       "length_m": 248,
+       "flags": [
+        {
+         "rule": "identity clash",
+         "what": "unfamiliar identity",
+         "start": "Dec 19 02:00 UTC",
+         "end": "Dec 20 01:50 UTC",
+         "broadcast_length_m": 149,
+         "broadcast_type": 70,
+         "usual": [
+          {
+           "length_m": 248,
+           "type": 80
+          }
+         ],
+         "reports": 144,
+         "compared_with": "37 days of history"
+        },
+        {
+         "rule": "identity clash",
+         "what": "unfamiliar identity",
+         "start": "Dec 22 20:50 UTC",
+         "end": "Dec 23 20:40 UTC",
+         "broadcast_length_m": 347,
+         "broadcast_type": 70,
+         "usual": [
+          {
+           "length_m": 248,
+           "type": 80
+          }
+         ],
+         "reports": 144,
+         "compared_with": "37 days of history"
+        }
+       ],
+       "more_flags": 0
+      }
+     ],
+     "not_flagged": 0
+    },
+    "answer": "Flagged: V-0084\n\nV-0084: This tanker (248 m long) was flagged twice in December for broadcasting an identity that did not match its usual one. Both flags are under the identity clash rule (\"unfamiliar identity\").\n- Dec 22 20:50 UTC to Dec 23 20:40 UTC: it broadcast a length of 347 m and type 70 across 144 reports. This is the larger mismatch with its usual length.\n- Dec 19 02:00 UTC to Dec 20 01:50 UTC: it broadcast a length of 149 m and type 70 across 144 reports.\n\nIts own usual identity, in the comparison, is a length of 248 m and type 80. Both episodes differ from that on length and type. This is consistent with incorrect or altered transponder settings, though the facts do not show the cause.\n\nComparison used: 37 days of history for these flags, within the 11 months of history available.",
+    "source": "model",
+    "attempts": [
+     {
+      "text": "Flagged: V-0084\n\nV-0084: This tanker (248 m long) was flagged twice in December for broadcasting an identity that did not match its usual one. Both flags are under the identity clash rule (\"unfamiliar identity\").\n- Dec 22 20:50 UTC to Dec 23 20:40 UTC: it broadcast a length of 347 m and type 70 across 144 reports. This is the larger mismatch with its usual length.\n- Dec 19 02:00 UTC to Dec 20 01:50 UTC: it broadcast a length of 149 m and type 70 across 144 reports.\n\nIts own usual identity, in the comparison, is a length of 248 m and type 80. Both episodes differ from that on length and type. This is consistent with incorrect or altered transponder settings, though the facts do not show the cause.\n\nComparison used: 37 days of history for these flags, within the 11 months of history available.",
+      "violations": []
+     }
+    ]
+   }
+  },
+  {
+   "run": 3,
+   "question": "Q4",
+   "source": "model",
+   "first_draft_findings": [],
+   "tokens_in": 2681,
+   "tokens_out": 2351,
+   "cost": 0.0289,
+   "s": 14.4,
+   "cut_off": false,
+   "result": {
+    "question": "Which vessels went quiet while underway between Dec 9 and Dec 15?",
+    "query": {
+     "vessel": null,
+     "from": 493920,
+     "to": 504000,
+     "rule": "dark_gap"
+    },
+    "facts": {
+     "today": "Dec 30 2024",
+     "period": "Dec 9 to Dec 15",
+     "history": "11 months of history",
+     "only_rule": "dark gap",
+     "vessels_watched": 106,
+     "flagged": [
+      {
+       "vessel": "V-0004",
+       "type": "cargo ship",
+       "length_m": 210,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 11 15:10 UTC",
+         "end": "Dec 12 02:40 UTC",
+         "hours": 11.5,
+         "threshold_hours": 5.0,
+         "usual_longest_gap_min": 99,
+         "speed_before_kn": 12.8,
+         "compared_with": "138 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0007",
+       "type": "cargo ship",
+       "length_m": 287,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 8 21:50 UTC",
+         "end": "Dec 9 05:40 UTC",
+         "hours": 7.8,
+         "threshold_hours": 3.0,
+         "usual_longest_gap_min": 60,
+         "speed_before_kn": 10.0,
+         "compared_with": "142 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0008",
+       "type": "cargo ship",
+       "length_m": 214,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 15 21:30 UTC",
+         "end": "Dec 16 01:20 UTC",
+         "hours": 3.8,
+         "threshold_hours": 3.0,
+         "usual_longest_gap_min": 60,
+         "speed_before_kn": 11.2,
+         "compared_with": "150 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0010",
+       "type": "cargo ship",
+       "length_m": 255,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 8 11:50 UTC",
+         "end": "Dec 14 00:10 UTC",
+         "hours": 132.3,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 18.9,
+         "compared_with": "150 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0014",
+       "type": "cargo ship",
+       "length_m": 242,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 8 21:50 UTC",
+         "end": "Dec 9 02:00 UTC",
+         "hours": 4.2,
+         "threshold_hours": 4.0,
+         "usual_longest_gap_min": 79,
+         "speed_before_kn": 11.6,
+         "compared_with": "146 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0040",
+       "type": "tanker",
+       "length_m": 159,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 11 09:20 UTC",
+         "end": "Dec 11 14:50 UTC",
+         "hours": 5.5,
+         "threshold_hours": 2.7,
+         "usual_longest_gap_min": 54,
+         "speed_before_kn": 7.2,
+         "compared_with": "40 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0047",
+       "type": "tanker",
+       "length_m": 229,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 13 08:00 UTC",
+         "end": "Dec 13 11:10 UTC",
+         "hours": 3.2,
+         "threshold_hours": 3.0,
+         "usual_longest_gap_min": 60,
+         "speed_before_kn": 8.0,
+         "compared_with": "85 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0049",
+       "type": "tanker",
+       "length_m": 205,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 9 05:00 UTC",
+         "end": "Dec 9 21:30 UTC",
+         "hours": 16.5,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 13.5,
+         "compared_with": "61 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0060",
+       "type": "tanker",
+       "length_m": 209,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 10 16:20 UTC",
+         "end": "Dec 22 18:10 UTC",
+         "hours": 289.8,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 15.0,
+         "compared_with": "28 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0070",
+       "type": "tanker",
+       "length_m": 246,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 9 20:30 UTC",
+         "end": "Dec 10 04:50 UTC",
+         "hours": 8.3,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 40,
+         "speed_before_kn": 6.7,
+         "compared_with": "57 days of history"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0108",
+       "type": "tanker",
+       "length_m": 171,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 15 02:30 UTC",
+         "end": "Dec 15 05:40 UTC",
+         "hours": 3.2,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 12.2,
+         "compared_with": "generic type profile"
+        }
+       ],
+       "more_flags": 0
+      },
+      {
+       "vessel": "V-0113",
+       "type": "tanker",
+       "length_m": 170,
+       "flags": [
+        {
+         "rule": "dark gap",
+         "what": "silent while underway",
+         "start": "Dec 14 23:10 UTC",
+         "end": "Dec 15 06:30 UTC",
+         "hours": 7.3,
+         "threshold_hours": 2.0,
+         "usual_longest_gap_min": 10,
+         "speed_before_kn": 7.4,
+         "compared_with": "generic type profile"
+        }
+       ],
+       "more_flags": 0
+      }
+     ],
+     "not_flagged": 94
+    },
+    "answer": "Flagged: V-0060, V-0010, V-0049, V-0004, V-0070, V-0007, V-0113, V-0040, V-0014, V-0008, V-0047, V-0108\n\nV-0060: Tanker, silent while underway from Dec 10 16:20 UTC to Dec 22 18:10 UTC (289.8 hours), after moving at 15.0 kn. Its threshold was 2.0 hours and its usual longest gap is 10 minutes (compared with 28 days of its own history, the shortest baseline here). The gap is consistent with a transponder being switched off.\nV-0010: Cargo ship, silent while underway from Dec 8 11:50 UTC to Dec 14 00:10 UTC (132.3 hours), after moving at 18.9 kn. Its threshold was 2.0 hours and its usual longest gap is 10 minutes (compared with 150 days of its own history). The gap began before the period.\nV-0049: Tanker, silent while underway from Dec 9 05:00 UTC to Dec 9 21:30 UTC (16.5 hours), after moving at 13.5 kn. Its threshold was 2.0 hours and its usual longest gap is 10 minutes (compared with 61 days of its own history).\nV-0004: Cargo ship, silent while underway from Dec 11 15:10 UTC to Dec 12 02:40 UTC (11.5 hours), after moving at 12.8 kn. Its threshold was 5.0 hours and its usual longest gap is 99 minutes (compared with 138 days of its own history).\nV-0070: Tanker, silent while underway from Dec 9 20:30 UTC to Dec 10 04:50 UTC (8.3 hours), after moving at 6.7 kn. Its threshold was 2.0 hours and its usual longest gap is 40 minutes (compared with 57 days of its own history).\nV-0007: Cargo ship, silent while underway from Dec 8 21:50 UTC to Dec 9 05:40 UTC (7.8 hours), after moving at 10.0 kn. Its threshold was 3.0 hours and its usual longest gap is 60 minutes (compared with 142 days of its own history). The gap began before the period.\nV-0113: Tanker, silent while underway from Dec 14 23:10 UTC to Dec 15 06:30 UTC (7.3 hours), after moving at 7.4 kn. Its threshold was 2.0 hours and the usual longest gap of 10 minutes comes from a generic type profile, not the vessel's own history.\nV-0040: Tanker, silent while underway from Dec 11 09:20 UTC to Dec 11 14:50 UTC (5.5 hours), after moving at 7.2 kn. Its threshold was 2.7 hours and its usual longest gap is 54 minutes (compared with 40 days of its own history).\nV-0014: Cargo ship, silent while underway from Dec 8 21:50 UTC to Dec 9 02:00 UTC (4.2 hours), after moving at 11.6 kn. Its threshold was 4.0 hours and its usual longest gap is 79 minutes (compared with 146 days of its own history). The gap began before the period.\nV-0008: Cargo ship, silent while underway from Dec 15 21:30 UTC to Dec 16 01:20 UTC (3.8 hours), after moving at 11.2 kn. Its threshold was 3.0 hours and its usual longest gap is 60 minutes (compared with 150 days of its own history). The gap ended after the period.\nV-0047: Tanker, silent while underway from Dec 13 08:00 UTC to Dec 13 11:10 UTC (3.2 hours), after moving at 8.0 kn. Its threshold was 3.0 hours and its usual longest gap is 60 minutes (compared with 85 days of its own history).\nV-0108: Tanker, silent while underway from Dec 15 02:30 UTC to Dec 15 05:40 UTC (3.2 hours), after moving at 12.2 kn. Its threshold was 2.0 hours and the usual longest gap of 10 minutes comes from a generic type profile, not the vessel's own history.\n\nThe comparison used 11 months of history (the per-vessel baselines above range from 28 days to 150 days, and two vessels used a generic type profile).",
+    "source": "model",
+    "attempts": [
+     {
+      "text": "Flagged: V-0060, V-0010, V-0049, V-0004, V-0070, V-0007, V-0113, V-0040, V-0014, V-0008, V-0047, V-0108\n\nV-0060: Tanker, silent while underway from Dec 10 16:20 UTC to Dec 22 18:10 UTC (289.8 hours), after moving at 15.0 kn. Its threshold was 2.0 hours and its usual longest gap is 10 minutes (compared with 28 days of its own history, the shortest baseline here). The gap is consistent with a transponder being switched off.\nV-0010: Cargo ship, silent while underway from Dec 8 11:50 UTC to Dec 14 00:10 UTC (132.3 hours), after moving at 18.9 kn. Its threshold was 2.0 hours and its usual longest gap is 10 minutes (compared with 150 days of its own history). The gap began before the period.\nV-0049: Tanker, silent while underway from Dec 9 05:00 UTC to Dec 9 21:30 UTC (16.5 hours), after moving at 13.5 kn. Its threshold was 2.0 hours and its usual longest gap is 10 minutes (compared with 61 days of its own history).\nV-0004: Cargo ship, silent while underway from Dec 11 15:10 UTC to Dec 12 02:40 UTC (11.5 hours), after moving at 12.8 kn. Its threshold was 5.0 hours and its usual longest gap is 99 minutes (compared with 138 days of its own history).\nV-0070: Tanker, silent while underway from Dec 9 20:30 UTC to Dec 10 04:50 UTC (8.3 hours), after moving at 6.7 kn. Its threshold was 2.0 hours and its usual longest gap is 40 minutes (compared with 57 days of its own history).\nV-0007: Cargo ship, silent while underway from Dec 8 21:50 UTC to Dec 9 05:40 UTC (7.8 hours), after moving at 10.0 kn. Its threshold was 3.0 hours and its usual longest gap is 60 minutes (compared with 142 days of its own history). The gap began before the period.\nV-0113: Tanker, silent while underway from Dec 14 23:10 UTC to Dec 15 06:30 UTC (7.3 hours), after moving at 7.4 kn. Its threshold was 2.0 hours and the usual longest gap of 10 minutes comes from a generic type profile, not the vessel's own history.\nV-0040: Tanker, silent while underway from Dec 11 09:20 UTC to Dec 11 14:50 UTC (5.5 hours), after moving at 7.2 kn. Its threshold was 2.7 hours and its usual longest gap is 54 minutes (compared with 40 days of its own history).\nV-0014: Cargo ship, silent while underway from Dec 8 21:50 UTC to Dec 9 02:00 UTC (4.2 hours), after moving at 11.6 kn. Its threshold was 4.0 hours and its usual longest gap is 79 minutes (compared with 146 days of its own history). The gap began before the period.\nV-0008: Cargo ship, silent while underway from Dec 15 21:30 UTC to Dec 16 01:20 UTC (3.8 hours), after moving at 11.2 kn. Its threshold was 3.0 hours and its usual longest gap is 60 minutes (compared with 150 days of its own history). The gap ended after the period.\nV-0047: Tanker, silent while underway from Dec 13 08:00 UTC to Dec 13 11:10 UTC (3.2 hours), after moving at 8.0 kn. Its threshold was 3.0 hours and its usual longest gap is 60 minutes (compared with 85 days of its own history).\nV-0108: Tanker, silent while underway from Dec 15 02:30 UTC to Dec 15 05:40 UTC (3.2 hours), after moving at 12.2 kn. Its threshold was 2.0 hours and the usual longest gap of 10 minutes comes from a generic type profile, not the vessel's own history.\n\nThe comparison used 11 months of history (the per-vessel baselines above range from 28 days to 150 days, and two vessels used a generic type profile).",
+      "violations": []
+     }
+    ]
+   }
+  }
+ ]
+}
