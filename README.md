@@ -37,6 +37,19 @@ Part of a series on AI in supply chain software. Earlier prototypes:
 
 `python -m trackrecord.experiment` (5 seeds, 200 spikes per depth). See `bench/depth-synth.json`.
 
+| History | Spikes caught | False alarms per 100 clean vessel-days | Precision |
+| --- | --- | --- | --- |
+| None (generic profile) | 69% | 3.7 | 0.63 |
+| 1 week | 88% | 25.4 | 0.26 |
+| 1 month | 92% | 18.2 | 0.34 |
+| 3 months | 98% | 15.8 | 0.39 |
+| 11 months | 98% | 7.2 | 0.58 |
+
+With no history, two of the four rules can't run, so false alarms are low and catches
+are low. A little history switches those rules on and floods the analyst with false
+alarms. Deep history keeps the catches and cuts most of the noise. Cloned identities,
+the control, are caught 100% at every depth.
+
 These numbers come from a generator I wrote, so they show the method works, not
 that the claim is true. The real test is the NOAA run below.
 
