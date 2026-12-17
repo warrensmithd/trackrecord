@@ -41,7 +41,7 @@ Part of a series on AI in supply chain software. Earlier prototypes:
 | --- | --- | --- | --- |
 | None (generic profile) | 69% | 3.7 | 0.63 |
 | 1 week | 88% | 25.4 | 0.26 |
-| 1 month | 92% | 18.2 | 0.34 |
+| 1 month | 92% | 17.9 | 0.34 |
 | 3 months | 98% | 15.8 | 0.39 |
 | 11 months | 98% | 7.2 | 0.58 |
 
@@ -52,6 +52,23 @@ the control, are caught 100% at every depth.
 
 These numbers come from a generator I wrote, so they show the method works, not
 that the claim is true. The real test is the NOAA run below.
+
+## Ask it questions
+
+Code decides which vessels are flagged. A model answers the analyst's question in plain
+English, and a gate reads the answer back: every flagged vessel listed, no vessel added,
+every number and time copied from code's facts, no claim of intent ("consistent with
+spoofing" is allowed, "is spoofing" is not), and the history depth stated. One repair,
+then code's own words.
+
+```bash
+python -m trackrecord.cases                           # bench/cases-synth.json: flags at 11 months of history
+TRACKRECORD_PROVIDER=anthropic python bench/run.py    # 4 questions x 3 runs through the gate
+TRACKRECORD_PROVIDER=anthropic python bench/history_test.py --days 60
+```
+
+`history_test.py` asks whether the model needs history too: it judges 60 vessel-days
+from their raw positions, once with no context and once with the vessel's 11-month profile.
 
 ## Run it
 
