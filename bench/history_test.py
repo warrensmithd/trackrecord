@@ -60,7 +60,7 @@ def main():
     llm = get_llm(a.provider)
     if llm.name == "mock":
         raise SystemExit("This test needs a real model: set TRACKRECORD_PROVIDER=anthropic and ANTHROPIC_API_KEY.")
-    df = pd.read_parquet(ROOT / a.data)
+    df = experiment.load(str(ROOT / a.data))
     window = df[(df.t >= experiment.TEST_START) & (df.t < experiment.TEST_END)]
     vessels = window.groupby("vessel_id").vtype.first().astype(int).to_dict()
     prof = experiment.profiles_by_depth(df, vessels)["11 months"]

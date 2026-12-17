@@ -44,8 +44,18 @@ def profiles_by_depth(df: pd.DataFrame, vessels: dict[str, int]):
     return out
 
 
-def run(data: str, seeds: int = 5, per_kind: int = 8):
-    df = pd.read_parquet(data)
+def load(data: str) -> pd.DataFrame:
+    """Read a slice and tidy what real AIS leaves blank: unknown length or type becomes 0, meaning 'not given'."""
+    df = pd.read_parquet(data, columns=["vessel_id", "t", "lat", "lon", "sog", "vtype", "length"])
+    df = df.dropna(subset=["t", "lat", "lon"])
+    df["sog"] = df.sog.fillna(0).astype("float32")
+    df["vtype"] = df.vtype.fillna(0).astype("int16")
+    df["length"] = df.length.fillna(0).round().astype("float32")
+    return df
+
+
+def run(data: str, seeds: int = 5, per_kind: int = 8, half: str = "test"):
+    df = load(data)
     window = df[(df.t >= TEST_START) & (df.t < TEST_END)]
     vessels = window.groupby("vessel_id").vtype.first().astype(int).to_dict()
     profiles = profiles_by_depth(df, vessels)
@@ -53,10 +63,10 @@ def run(data: str, seeds: int = 5, per_kind: int = 8):
     visited = {v: (p.cells or frozenset()) for v, p in full.items()}
     rows = []
     for seed in range(1, seeds + 1):
-        spiked, ledger = spikes.inject(window, visited, seed, per_kind=per_kind)
+        spiked, ledger = spikes.inject(window, visited, seed, per_kind=per_kind, half=half)
         for label in DEPTHS:
             events = detect.run(spiked, profiles[label])
-            s = evaluate.score(spiked, ledger, events)
+            s = evaluate.score(spiked, ledger, events, half)
             rows.append({"seed": seed, "depth": label, **s})
             print(f"seed {seed}  {label:>9}: caught {s['caught']}/{s['spikes']}  "
                   f"false alarms {s['false_alarms_per_100']:.1f} per 100 clean vessel-days  "
@@ -94,9 +104,12 @@ def main():
     ap.add_argument("--data", default="data/synth-2024.parquet")
     ap.add_argument("--seeds", type=int, default=5)
     ap.add_argument("--per-kind", type=int, default=8)
+    ap.add_argument("--half", choices=["dev", "test"], default="dev",
+                    help="score development vessels (for tuning) or test vessels (once, after freezing)")
     ap.add_argument("--out", default="bench/depth-synth.json")
     a = ap.parse_args()
-    rows = run(a.data, a.seeds, a.per_kind)
+    print(f"Scoring the {a.half} half of the vessels.", flush=True)
+    rows = run(a.data, a.seeds, a.per_kind, a.half)
     summary = summarize(rows)
     print()
     print(f"{'depth':>9}  {'caught':>6}  {'false alarms/100':>16}  " + "  ".join(f"{k[:12]:>12}" for k in spikes.KINDS))
@@ -104,7 +117,7 @@ def main():
         print(f"{label:>9}  {s['catch_rate']:>6.0%}  {s['false_alarms_per_100']:>16.1f}  "
               + "  ".join(f"{s['by_kind'][k]['rate']:>12.0%}" for k in spikes.KINDS))
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(a.out).write_text(json.dumps({"data": a.data, "commit": _commit(), "seeds": a.seeds,
+    Path(a.out).write_text(json.dumps({"data": a.data, "half": a.half, "commit": _commit(), "seeds": a.seeds,
                                        "summary": summary, "runs": rows}, indent=1))
     print(f"\nwrote {a.out}")
 

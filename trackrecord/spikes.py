@@ -21,6 +21,10 @@ def is_test(vessel_id: str) -> bool:
     return int(hashlib.sha256(vessel_id.encode()).hexdigest(), 16) % 2 == 1
 
 
+def in_half(vessel_id: str, half: str = "test") -> bool:
+    return is_test(vessel_id) if half == "test" else not is_test(vessel_id)
+
+
 def _jump(rng, g, others, visited):
     i = int(rng.integers(0, max(1, len(g) - 12)))
     t0, dur = int(g.t.iloc[i]), int(rng.uniform(20, 90))
@@ -122,11 +126,11 @@ MAKERS = {"position_jump": _jump, "dark_gap": _dark, "cloned_identity": _clone,
 
 
 def inject(window: pd.DataFrame, visited_full: dict[str, frozenset], seed: int, per_kind: int = 8,
-           max_per_vessel: int = 2):
-    """Return (spiked window, ledger). Spikes go on test-half vessels only."""
+           max_per_vessel: int = 2, half: str = "test"):
+    """Return (spiked window, ledger). Spikes go on one half of the vessels only (test by default)."""
     rng = np.random.default_rng(seed)
     groups = {v: g.sort_values("t", kind="stable") for v, g in window.groupby("vessel_id")}
-    test = [v for v in groups if is_test(v) and len(groups[v]) >= 36]
+    test = [v for v in groups if in_half(v, half) and len(groups[v]) >= 36]
     ledger, used = [], {v: [] for v in test}
     for kind in KINDS:
         made, tries = 0, 0

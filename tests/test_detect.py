@@ -94,3 +94,12 @@ def test_profile_falls_back_to_generic_with_thin_history():
     long = pd.concat([track(line(30), start=500_000 + d * 1440) for d in range(5)])
     p = baseline.build(long, {V: 80})[V]
     assert not p.generic and p.days == 5 and (200, 80) in p.identities
+
+
+def test_blank_length_is_not_an_unfamiliar_identity():
+    g = track(line(30))
+    g.loc[5:15, "length"] = np.nan
+    assert [e for e in detect.identity_clash(g, own()) if e["kind"] == "unfamiliar identity"] == []
+    h = pd.concat([track(line(30), start=500_000 + d * 1440) for d in range(5)])
+    h.loc[h.index[:10], "length"] = 0
+    assert baseline.build(h, {V: 80})[V].identities == frozenset({(200, 80)})

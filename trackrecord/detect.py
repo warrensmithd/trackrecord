@@ -81,9 +81,9 @@ def identity_clash(g: pd.DataFrame, p: Profile):
                 i = k + 1
             else:
                 i += 1
-    if p.identities is not None:
-        ident = list(zip(g.length.round().astype(int), g.vtype.astype(int)))
-        odd = np.flatnonzero([x not in p.identities for x in ident])
+    if p.identities:
+        ident = list(zip(g.length.fillna(0).round().astype(int), g.vtype.fillna(0).astype(int)))
+        odd = np.flatnonzero([x[0] > 0 and x[1] > 0 and x not in p.identities for x in ident])
         seen = sorted(p.identities)
         # one event per run of unfamiliar reports; a pause of 6 hours or more starts a new run
         runs = np.split(odd, np.flatnonzero(np.diff(t[odd]) > 360) + 1) if len(odd) else []

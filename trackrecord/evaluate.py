@@ -4,7 +4,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from .spikes import INTENDED, KINDS, is_test
+from .spikes import INTENDED, KINDS, in_half
 
 SLACK = 60   # an event within an hour of a spike counts as catching it
 
@@ -13,11 +13,11 @@ def _days(t0, t1):
     return range(int(t0) // 1440, int(t1) // 1440 + 1)
 
 
-def score(window: pd.DataFrame, ledger: pd.DataFrame, events: list[dict]) -> dict:
-    test = window[window.vessel_id.map(is_test)]
+def score(window: pd.DataFrame, ledger: pd.DataFrame, events: list[dict], half: str = "test") -> dict:
+    test = window[window.vessel_id.map(lambda v: in_half(v, half))]
     present = set(zip(test.vessel_id, (test.t // 1440).astype(int)))
     spike_days = {(r.vessel_id, d) for r in ledger.itertuples() for d in _days(r.t0, r.t1)}
-    ev = [e for e in events if is_test(e["vessel_id"])]
+    ev = [e for e in events if in_half(e["vessel_id"], half)]
     flagged = {(e["vessel_id"], d) for e in ev for d in _days(e["t0"], e["t1"])}
     clean = present - spike_days
     fa_days = flagged & clean
@@ -39,6 +39,8 @@ def score(window: pd.DataFrame, ledger: pd.DataFrame, events: list[dict]) -> dic
             fa_by_rule.setdefault(e["rule"], set()).update(days)
 
     n_spikes = len(ledger)
+    if ledger.empty:
+        ledger = pd.DataFrame(columns=["vessel_id", "kind", "t0", "t1"])
     return {
         "clean_days": len(clean),
         "false_alarm_days": len(fa_days),

@@ -89,7 +89,9 @@ already done, so you can stop and restart it.
 ```bash
 python -m trackrecord.ingest fetch --start 2024-01-01 --end 2024-12-31 --workers 4
 python -m trackrecord.ingest combine        # writes data/houston-2024.parquet, codes like V-0147
-python -m trackrecord.experiment --data data/houston-2024.parquet --out bench/depth-noaa.json
+python -m trackrecord.experiment --data data/houston-2024.parquet --half dev --out bench/depth-noaa-dev.json
+# only after the thresholds are frozen and committed, once:
+python -m trackrecord.experiment --data data/houston-2024.parquet --half test --out bench/depth-noaa-test.json
 ```
 
 `combine` replaces every real vessel ID with a code. The mapping stays in

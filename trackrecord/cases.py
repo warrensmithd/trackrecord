@@ -32,7 +32,7 @@ def _plain(x):
 
 
 def build(data: str, depth: str = "11 months", seed: int = 1, per_kind: int = 8) -> dict:
-    df = pd.read_parquet(data)
+    df = experiment.load(data)
     window = df[(df.t >= experiment.TEST_START) & (df.t < experiment.TEST_END)]
     vessels = window.groupby("vessel_id").vtype.first().astype(int).to_dict()
     profiles = experiment.profiles_by_depth(df, vessels)

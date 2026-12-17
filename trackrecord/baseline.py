@@ -61,7 +61,8 @@ def build(history: pd.DataFrame, vessels: dict[str, int]) -> dict[str, Profile]:
         ok = (sog[:-1] > UNDERWAY_KN) & inner[:-1] & inner[1:] & (dt > 0)
         gaps = dt[ok]
         gap = float(np.percentile(gaps, 99)) if gaps.size >= MIN_SAMPLES else GENERIC_GAP
-        ident = frozenset(zip(g.length.round().astype(int), g.vtype.astype(int)))
+        given = (g.length > 0) & (g.vtype > 0)      # real AIS often leaves length or type blank
+        ident = frozenset(zip(g.length[given].round().astype(int), g.vtype[given].astype(int)))
         out[v] = Profile(v, int(vessels[v]), days, top, gap,
                          frozenset(np.unique(geo.cell(lat, lon)).tolist()), ident, False,
                          f"{days} days of history")
