@@ -33,6 +33,7 @@ CANDIDATES = {    # our name -> names NOAA has used, matched case-insensitively
     "vtype": ["vessel_type", "vesseltype"],
     "length": ["length"],
     "cls": ["transceiver_class", "transceiverclass", "transceiver"],
+    "geom": ["geometry", "geom"],
 }
 
 
@@ -47,14 +48,42 @@ def _connect(remote: bool = True):
 def columns(con, src: str) -> dict[str, str | None]:
     have = {r[0].lower(): r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{src}')").fetchall()}
     out = {k: next((have[c] for c in names if c in have), None) for k, names in CANDIDATES.items()}
-    missing = [k for k in ("mmsi", "ts", "lat", "lon", "sog", "vtype") if out[k] is None]
+    need = ["mmsi", "ts", "sog", "vtype"] + ([] if out["geom"] and not out["lat"] else ["lat", "lon"])
+    missing = [k for k in need if out[k] is None]
     if missing:
         raise SystemExit(f"{src}: can't find columns {missing}. Columns are: {sorted(have.values())}")
     return out
 
 
+def decode_points(blobs) -> tuple:
+    """Longitude and latitude from WKB points (21 bytes each), without the spatial extension."""
+    import numpy as np
+    raw = [bytes(x) if x is not None else bytes(21) for x in blobs]
+    if any(len(x) != 21 for x in raw):
+        raise ValueError("geometry column holds something other than 2D points")
+    buf = np.frombuffer(b"".join(raw), np.uint8).reshape(-1, 21)
+    if not (buf[:, 0] == 1).all():
+        raise ValueError("expected little-endian WKB")
+    xy = buf[:, 5:21].copy().view("<f8")
+    return xy[:, 0], xy[:, 1]
+
+
+def stage_points(con, src: str, c: dict) -> dict:
+    """NOAA's 2024 files carry positions only as WKB geometry. Decode them into a table with lat and lon."""
+    keep = [c[k] for k in ("mmsi", "ts", "sog", "vtype", "length", "cls") if c[k]]
+    cols = ", ".join(f'"{k}"' for k in keep)
+    df = con.execute(f"""SELECT {cols}, "{c['geom']}" AS g FROM read_parquet('{src}')
+                         WHERE TRY_CAST("{c['vtype']}" AS INTEGER) BETWEEN 70 AND 89
+                            OR TRY_CAST("{c['vtype']}" AS INTEGER) IN (31, 32, 52)""").df()
+    lon, lat = decode_points(df.pop("g"))
+    df["lat"], df["lon"] = lat, lon
+    con.register("staged", df)
+    return {**c, "lat": "lat", "lon": "lon", "rel": "staged"}
+
+
 def slice_sql(src: str, c: dict[str, str | None]) -> str:
     b = geo.BOX
+    rel = c.get("rel") or f"read_parquet('{src}')"
     length = f'TRY_CAST("{c["length"]}" AS DOUBLE)' if c["length"] else "NULL"
     cls = f"""AND upper(CAST("{c['cls']}" AS VARCHAR)) LIKE '%A%'""" if c["cls"] else ""
     return f"""
@@ -64,7 +93,7 @@ def slice_sql(src: str, c: dict[str, str | None]) -> str:
              CAST("{c['lat']}" AS DOUBLE) AS lat, CAST("{c['lon']}" AS DOUBLE) AS lon,
              CAST("{c['sog']}" AS DOUBLE) AS sog,
              TRY_CAST("{c['vtype']}" AS INTEGER) AS vtype, {length} AS length
-      FROM read_parquet('{src}')
+      FROM {rel}
       WHERE CAST("{c['lat']}" AS DOUBLE) BETWEEN {b['lat0']} AND {b['lat1']}
         AND CAST("{c['lon']}" AS DOUBLE) BETWEEN {b['lon0']} AND {b['lon1']} {cls}
     )
@@ -88,6 +117,8 @@ def fetch_day(d: date, out_dir: Path, source: str) -> str:
         try:
             con = _connect(src.startswith("http"))
             c = columns(con, src)
+            if not c["lat"]:
+                c = stage_points(con, src, c)
             tmp = out.with_suffix(".part")
             con.execute(f"COPY ({slice_sql(src, c)}) TO '{tmp}' (FORMAT PARQUET)")
             n = con.execute(f"SELECT count(*) FROM read_parquet('{tmp}')").fetchone()[0]
