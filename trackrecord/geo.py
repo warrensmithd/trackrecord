@@ -3,7 +3,10 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:      # the browser demo runs the time helpers only, without numpy
+    np = None
 
 # Houston Ship Channel, Galveston Bay and the offshore anchorages and lightering zones.
 BOX = {"lat0": 28.0, "lat1": 30.0, "lon0": -95.6, "lon1": -93.5}

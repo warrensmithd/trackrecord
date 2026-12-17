@@ -2748,20 +2748,6 @@
    }
   },
   {
-   "vessel_id": "V-0052",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 484800,
-   "t1": 485020,
-   "facts": {
-    "hours": 3.8,
-    "lat": 28.6,
-    "lon": -95.1,
-    "squares_known": 218,
-    "baseline": "55 days of history"
-   }
-  },
-  {
    "vessel_id": "V-0019",
    "rule": "dark_gap",
    "kind": "silent while underway",
@@ -2804,20 +2790,6 @@
    }
   },
   {
-   "vessel_id": "V-0055",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 485500,
-   "t1": 485720,
-   "facts": {
-    "hours": 3.8,
-    "lat": 28.5,
-    "lon": -94.6,
-    "squares_known": 189,
-    "baseline": "60 days of history"
-   }
-  },
-  {
    "vessel_id": "V-0053",
    "rule": "dark_gap",
    "kind": "silent while underway",
@@ -2844,20 +2816,6 @@
     "threshold_kn": 14.4,
     "own_top_kn": 9.6,
     "baseline": "336 days of history"
-   }
-  },
-  {
-   "vessel_id": "V-0062",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 487680,
-   "t1": 487870,
-   "facts": {
-    "hours": 3.3,
-    "lat": 28.4,
-    "lon": -95.1,
-    "squares_known": 238,
-    "baseline": "65 days of history"
    }
   },
   {
@@ -4116,20 +4074,6 @@
    }
   },
   {
-   "vessel_id": "V-0034",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 489410,
-   "t1": 489600,
-   "facts": {
-    "hours": 3.3,
-    "lat": 28.5,
-    "lon": -95.0,
-    "squares_known": 162,
-    "baseline": "27 days of history"
-   }
-  },
-  {
    "vessel_id": "V-0052",
    "rule": "impossible_track",
    "kind": "implied speed",
@@ -4805,20 +4749,6 @@
    }
   },
   {
-   "vessel_id": "V-0038",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 490310,
-   "t1": 490580,
-   "facts": {
-    "hours": 4.7,
-    "lat": 28.6,
-    "lon": -95.1,
-    "squares_known": 177,
-    "baseline": "46 days of history"
-   }
-  },
-  {
    "vessel_id": "V-0089",
    "rule": "impossible_track",
    "kind": "implied speed",
@@ -4834,30 +4764,17 @@
    }
   },
   {
-   "vessel_id": "V-0034",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 491620,
-   "t1": 491800,
-   "facts": {
-    "hours": 3.2,
-    "lat": 28.5,
-    "lon": -95.0,
-    "squares_known": 162,
-    "baseline": "27 days of history"
-   }
-  },
-  {
    "vessel_id": "V-0079",
    "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 492050,
-   "t1": 492820,
+   "kind": "stopped somewhere new",
+   "t0": 492100,
+   "t1": 492710,
    "facts": {
-    "hours": 13.0,
+    "hours": 10.3,
     "lat": 29.4,
-    "lon": -94.7,
-    "squares_known": 201,
+    "lon": -94.6,
+    "own_stop_squares": 14,
+    "fleet_vessels_stopped_here": 0,
     "baseline": "63 days of history"
    }
   },
@@ -4892,14 +4809,15 @@
   {
    "vessel_id": "V-0058",
    "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 492340,
-   "t1": 492830,
+   "kind": "stopped somewhere new",
+   "t0": 492370,
+   "t1": 492800,
    "facts": {
-    "hours": 8.3,
+    "hours": 7.3,
     "lat": 29.0,
     "lon": -94.6,
-    "squares_known": 187,
+    "own_stop_squares": 8,
+    "fleet_vessels_stopped_here": 0,
     "baseline": "38 days of history"
    }
   },
@@ -5095,20 +5013,6 @@
    }
   },
   {
-   "vessel_id": "V-0050",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 492590,
-   "t1": 493110,
-   "facts": {
-    "hours": 8.8,
-    "lat": 29.2,
-    "lon": -94.4,
-    "squares_known": 259,
-    "baseline": "79 days of history"
-   }
-  },
-  {
    "vessel_id": "V-0097",
    "rule": "impossible_track",
    "kind": "implied speed",
@@ -5286,6 +5190,21 @@
     "threshold_kn": 16.8,
     "own_top_kn": 11.2,
     "baseline": "336 days of history"
+   }
+  },
+  {
+   "vessel_id": "V-0050",
+   "rule": "pattern_break",
+   "kind": "stopped somewhere new",
+   "t0": 492650,
+   "t1": 493060,
+   "facts": {
+    "hours": 7.0,
+    "lat": 29.2,
+    "lon": -94.4,
+    "own_stop_squares": 15,
+    "fleet_vessels_stopped_here": 0,
+    "baseline": "79 days of history"
    }
   },
   {
@@ -6189,14 +6108,15 @@
   {
    "vessel_id": "V-0011",
    "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 493450,
-   "t1": 494410,
+   "kind": "stopped somewhere new",
+   "t0": 493500,
+   "t1": 494390,
    "facts": {
-    "hours": 16.2,
+    "hours": 15.0,
     "lat": 28.6,
     "lon": -94.3,
-    "squares_known": 224,
+    "own_stop_squares": 11,
+    "fleet_vessels_stopped_here": 0,
     "baseline": "140 days of history"
    }
   },
@@ -6427,20 +6347,6 @@
    }
   },
   {
-   "vessel_id": "V-0111",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 494990,
-   "t1": 495340,
-   "facts": {
-    "hours": 6.0,
-    "lat": 28.6,
-    "lon": -94.6,
-    "squares_known": 63,
-    "baseline": "6 days of history"
-   }
-  },
-  {
    "vessel_id": "V-0070",
    "rule": "dark_gap",
    "kind": "silent while underway",
@@ -6513,20 +6419,6 @@
    }
   },
   {
-   "vessel_id": "V-0083",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 497580,
-   "t1": 497800,
-   "facts": {
-    "hours": 3.8,
-    "lat": 28.6,
-    "lon": -95.1,
-    "squares_known": 182,
-    "baseline": "70 days of history"
-   }
-  },
-  {
    "vessel_id": "V-0004",
    "rule": "dark_gap",
    "kind": "silent while underway",
@@ -6543,14 +6435,15 @@
   {
    "vessel_id": "V-0103",
    "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 499330,
-   "t1": 500040,
+   "kind": "stopped somewhere new",
+   "t0": 499370,
+   "t1": 500010,
    "facts": {
-    "hours": 12.0,
+    "hours": 10.8,
     "lat": 29.0,
     "lon": -94.7,
-    "squares_known": 141,
+    "own_stop_squares": 25,
+    "fleet_vessels_stopped_here": 0,
     "baseline": "336 days of history"
    }
   },
@@ -6689,20 +6582,6 @@
    }
   },
   {
-   "vessel_id": "V-0045",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 501700,
-   "t1": 507980,
-   "facts": {
-    "hours": 104.8,
-    "lat": 28.9,
-    "lon": -95.3,
-    "squares_known": 211,
-    "baseline": "47 days of history"
-   }
-  },
-  {
    "vessel_id": "V-0104",
    "rule": "impossible_track",
    "kind": "implied speed",
@@ -6766,20 +6645,6 @@
   },
   {
    "vessel_id": "V-0068",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 503250,
-   "t1": 503570,
-   "facts": {
-    "hours": 5.5,
-    "lat": 28.9,
-    "lon": -94.4,
-    "squares_known": 228,
-    "baseline": "42 days of history"
-   }
-  },
-  {
-   "vessel_id": "V-0068",
    "rule": "impossible_track",
    "kind": "implied speed",
    "t0": 503570,
@@ -6805,20 +6670,6 @@
     "minutes": 10,
     "threshold_kn": 19.7,
     "own_top_kn": 13.1,
-    "baseline": "42 days of history"
-   }
-  },
-  {
-   "vessel_id": "V-0068",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 503610,
-   "t1": 506060,
-   "facts": {
-    "hours": 41.0,
-    "lat": 28.9,
-    "lon": -94.4,
-    "squares_known": 228,
     "baseline": "42 days of history"
    }
   },
@@ -7098,20 +6949,6 @@
     "minutes": 5,
     "threshold_kn": 26.4,
     "own_top_kn": 17.6,
-    "baseline": "142 days of history"
-   }
-  },
-  {
-   "vessel_id": "V-0007",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 504485,
-   "t1": 504695,
-   "facts": {
-    "hours": 3.7,
-    "lat": 29.4,
-    "lon": -94.9,
-    "squares_known": 245,
     "baseline": "142 days of history"
    }
   },
@@ -8101,20 +7938,6 @@
    }
   },
   {
-   "vessel_id": "V-0091",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 506450,
-   "t1": 506680,
-   "facts": {
-    "hours": 4.0,
-    "lat": 29.1,
-    "lon": -95.1,
-    "squares_known": 111,
-    "baseline": "336 days of history"
-   }
-  },
-  {
    "vessel_id": "V-0104",
    "rule": "impossible_track",
    "kind": "implied speed",
@@ -8141,20 +7964,6 @@
     "usual_longest_gap_min": 10,
     "speed_before_kn": 7.8,
     "baseline": "42 days of history"
-   }
-  },
-  {
-   "vessel_id": "V-0084",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 507020,
-   "t1": 507210,
-   "facts": {
-    "hours": 3.3,
-    "lat": 28.6,
-    "lon": -94.5,
-    "squares_known": 141,
-    "baseline": "37 days of history"
    }
   },
   {
@@ -8256,14 +8065,15 @@
   {
    "vessel_id": "V-0031",
    "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 508590,
-   "t1": 509660,
+   "kind": "stopped somewhere new",
+   "t0": 508640,
+   "t1": 509600,
    "facts": {
-    "hours": 18.0,
-    "lat": 28.9,
+    "hours": 16.2,
+    "lat": 28.8,
     "lon": -94.5,
-    "squares_known": 275,
+    "own_stop_squares": 18,
+    "fleet_vessels_stopped_here": 0,
     "baseline": "51 days of history"
    }
   },
@@ -8295,20 +8105,6 @@
     "threshold_kn": 19.3,
     "own_top_kn": 12.9,
     "baseline": "51 days of history"
-   }
-  },
-  {
-   "vessel_id": "V-0040",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 509610,
-   "t1": 509780,
-   "facts": {
-    "hours": 3.0,
-    "lat": 28.6,
-    "lon": -94.5,
-    "squares_known": 187,
-    "baseline": "40 days of history"
    }
   },
   {
@@ -8387,20 +8183,6 @@
    }
   },
   {
-   "vessel_id": "V-0112",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 509850,
-   "t1": 510170,
-   "facts": {
-    "hours": 5.5,
-    "lat": 28.7,
-    "lon": -95.0,
-    "squares_known": 74,
-    "baseline": "5 days of history"
-   }
-  },
-  {
    "vessel_id": "V-0035",
    "rule": "dark_gap",
    "kind": "silent while underway",
@@ -8473,34 +8255,6 @@
    }
   },
   {
-   "vessel_id": "V-0041",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 511090,
-   "t1": 511370,
-   "facts": {
-    "hours": 4.8,
-    "lat": 28.7,
-    "lon": -95.1,
-    "squares_known": 274,
-    "baseline": "87 days of history"
-   }
-  },
-  {
-   "vessel_id": "V-0062",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 511140,
-   "t1": 511330,
-   "facts": {
-    "hours": 3.3,
-    "lat": 28.3,
-    "lon": -95.1,
-    "squares_known": 238,
-    "baseline": "65 days of history"
-   }
-  },
-  {
    "vessel_id": "V-0001",
    "rule": "dark_gap",
    "kind": "silent while underway",
@@ -8512,34 +8266,6 @@
     "usual_longest_gap_min": 10,
     "speed_before_kn": 19.0,
     "baseline": "139 days of history"
-   }
-  },
-  {
-   "vessel_id": "V-0112",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 512830,
-   "t1": 516350,
-   "facts": {
-    "hours": 58.8,
-    "lat": 29.7,
-    "lon": -95.3,
-    "squares_known": 74,
-    "baseline": "5 days of history"
-   }
-  },
-  {
-   "vessel_id": "V-0091",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 513380,
-   "t1": 513610,
-   "facts": {
-    "hours": 4.0,
-    "lat": 29.1,
-    "lon": -95.1,
-    "squares_known": 111,
-    "baseline": "336 days of history"
    }
   },
   {
@@ -8662,34 +8388,6 @@
    }
   },
   {
-   "vessel_id": "V-0112",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 516690,
-   "t1": 517060,
-   "facts": {
-    "hours": 6.3,
-    "lat": 28.6,
-    "lon": -94.6,
-    "squares_known": 74,
-    "baseline": "5 days of history"
-   }
-  },
-  {
-   "vessel_id": "V-0084",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 517550,
-   "t1": 517760,
-   "facts": {
-    "hours": 3.7,
-    "lat": 28.8,
-    "lon": -94.2,
-    "squares_known": 141,
-    "baseline": "37 days of history"
-   }
-  },
-  {
    "vessel_id": "V-0073",
    "rule": "dark_gap",
    "kind": "silent while underway",
@@ -8734,14 +8432,15 @@
   {
    "vessel_id": "V-0059",
    "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 519300,
-   "t1": 520520,
+   "kind": "stopped somewhere new",
+   "t0": 519350,
+   "t1": 520470,
    "facts": {
-    "hours": 20.5,
+    "hours": 18.8,
     "lat": 28.6,
     "lon": -93.7,
-    "squares_known": 307,
+    "own_stop_squares": 16,
+    "fleet_vessels_stopped_here": 0,
     "baseline": "60 days of history"
    }
   },
@@ -9495,34 +9194,6 @@
    }
   },
   {
-   "vessel_id": "V-0013",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 521950,
-   "t1": 523480,
-   "facts": {
-    "hours": 25.7,
-    "lat": 29.7,
-    "lon": -95.3,
-    "squares_known": 200,
-    "baseline": "143 days of history"
-   }
-  },
-  {
-   "vessel_id": "V-0076",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 521980,
-   "t1": 522200,
-   "facts": {
-    "hours": 3.8,
-    "lat": 28.8,
-    "lon": -95.0,
-    "squares_known": 217,
-    "baseline": "41 days of history"
-   }
-  },
-  {
    "vessel_id": "V-0094",
    "rule": "impossible_track",
    "kind": "implied speed",
@@ -9550,20 +9221,6 @@
     "threshold_kn": 14.8,
     "own_top_kn": 9.8,
     "baseline": "336 days of history"
-   }
-  },
-  {
-   "vessel_id": "V-0079",
-   "rule": "pattern_break",
-   "kind": "somewhere new",
-   "t0": 522640,
-   "t1": 524150,
-   "facts": {
-    "hours": 25.3,
-    "lat": 28.9,
-    "lon": -94.4,
-    "squares_known": 201,
-    "baseline": "63 days of history"
    }
   },
   {
