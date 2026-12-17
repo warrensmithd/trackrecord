@@ -114,6 +114,7 @@ def fetch_day(d: date, out_dir: Path, source: str) -> str:
         return f"{d} already done"
     src = source.format(d=d.isoformat())
     for attempt in range(3):
+        con = None
         try:
             con = _connect(src.startswith("http"))
             c = columns(con, src)
@@ -128,20 +129,41 @@ def fetch_day(d: date, out_dir: Path, source: str) -> str:
             raise
         except Exception as e:              # network hiccups: wait and retry
             if attempt == 2:
-                return f"{d} FAILED: {e}"
+                return f"{d} FAILED: {str(e).splitlines()[0][:160]}"
             time.sleep(10 * (attempt + 1))
+        finally:
+            if con is not None:             # every connection holds network sockets; close it or they pile up
+                con.close()
     return f"{d} FAILED"
+
+
+def _raise_file_limit(want: int = 8192):
+    """macOS allows 256 open files by default; remote Parquet reads need more."""
+    try:
+        import resource
+        soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
+        if soft < want:
+            resource.setrlimit(resource.RLIMIT_NOFILE, (min(want, hard), hard))
+    except (ImportError, ValueError, OSError):
+        pass
 
 
 def fetch(start: date, end: date, out_dir: Path, workers: int, source: str):
     out_dir.mkdir(parents=True, exist_ok=True)
     days = [start + timedelta(n) for n in range((end - start).days + 1)]
     t0 = time.time()
+    _raise_file_limit()
+    failed = 0
     with ThreadPoolExecutor(workers) as ex:
         futs = {ex.submit(fetch_day, d, out_dir, source): d for d in days}
         for i, f in enumerate(as_completed(futs), 1):
             mins = (time.time() - t0) / 60
-            print(f"[{i}/{len(days)}, {mins:.0f} min] {f.result()}", flush=True)
+            msg = f.result()
+            failed += "FAILED" in msg
+            print(f"[{i}/{len(days)}, {mins:.0f} min] {msg}", flush=True)
+    done = len(list(out_dir.glob("*.parquet")))
+    print(f"\n{done} days saved, {failed} failed this run." + (" Run the same command again to retry the failed days."
+                                                               if failed else ""))
 
 
 def combine(in_dir: Path, out: Path, private: Path):
@@ -183,7 +205,7 @@ def main():
     f.add_argument("--start", default="2024-01-01")
     f.add_argument("--end", default="2024-12-31")
     f.add_argument("--out", default="data/noaa-days")
-    f.add_argument("--workers", type=int, default=4)
+    f.add_argument("--workers", type=int, default=3)
     f.add_argument("--source", default=BASE, help="URL or path pattern with {d} for the date")
     c = sub.add_parser("combine", help="combine days and replace vessel IDs with codes")
     c.add_argument("--days", default="data/noaa-days")
