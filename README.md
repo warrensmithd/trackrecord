@@ -33,25 +33,51 @@ Part of a series on AI in supply chain software. Earlier prototypes:
 | Identity swap | Claims a different length and type for a day | Yes |
 | Fabricated loiter | Real track replaced by a plausible one somewhere it has never been | Yes |
 
-## Results on synthetic data
+## Results on real ships
 
-`python -m trackrecord.experiment` (5 seeds, 200 spikes per depth). See `bench/depth-synth.json`.
+NOAA's 2024 AIS positions for Houston–Galveston: 35.3 million positions, 5,619 vessels.
+Test window Dec 2–29, test-half vessels only, 5 seeds x 40 spiked samples per depth.
+Thresholds frozen in commit `30b558c` before the test half was scored; scored once at `d64e32c`.
+See `bench/depth-noaa-test.json`.
 
 | History | Spikes caught | False alarms per 100 clean vessel-days | Precision |
 | --- | --- | --- | --- |
-| None (generic profile) | 69% | 3.7 | 0.63 |
-| 1 week | 88% | 25.4 | 0.26 |
-| 1 month | 92% | 17.9 | 0.34 |
-| 3 months | 98% | 15.8 | 0.39 |
-| 11 months | 98% | 7.2 | 0.58 |
+| None (generic profile) | 62% | 0.9 | 0.27 |
+| 1 week | 76% | 3.2 | 0.12 |
+| 1 month | 84% | 1.6 | 0.23 |
+| 3 months | 90% | 0.9 | 0.35 |
+| 11 months | 90% | 0.8 | 0.39 |
 
-With no history, two of the four rules can't run, so false alarms are low and catches
-are low. A little history switches those rules on and floods the analyst with false
-alarms. Deep history keeps the catches and cuts most of the noise. Cloned identities,
-the control, are caught 100% at every depth.
+| Spiked sample | None | 1 week | 11 months |
+| --- | --- | --- | --- |
+| Position jump | 80% | 82% | 88% |
+| Dark gap | 100% | 100% | 100% |
+| Cloned identity (control) | 100% | 100% | 100% |
+| Identity swap | 0% | 35% | 92% |
+| Fabricated loiter | 32% | 60% | 72% |
 
-These numbers come from a generator I wrote, so they show the method works, not
-that the claim is true. The real test is the NOAA run below.
+What it shows:
+
+- Almost a year of history catches 90% of spiked samples against 62% with none, at no
+  more false alarms (0.8 vs 0.9 per 100 clean vessel-days, about 6 alerts a day across the port).
+- A little history is worse than none: one week triples the false alarms.
+- With history, dark-gap false alarms fall by more than half (398 to 174 vessel-days),
+  because each ship is judged against its own reporting rhythm.
+- The control, cloned identity, is caught 100% at every depth.
+
+How we got there, including the misses: the first development run flagged ships for passing
+through squares they had never crossed (5,211 of 5,390 false-alarm days). The pattern-break
+rule was changed to count only stops where neither the ship nor the fleet normally stops.
+The fleet threshold was then chosen on development vessels (`bench/tune.py`): catch as much
+as possible without more false alarms than the no-history baseline. That criterion was stated
+after seeing the sweep, and the commit says so. On development vessels 11 months halved false
+alarms; on test vessels it only matched them. We report the test result.
+
+## Results on synthetic data
+
+`python -m trackrecord.experiment --half test` (5 seeds). See `bench/depth-synth.json`. These
+come from a generator written alongside the detectors, so they show the method runs, not that
+the claim is true.
 
 ## Ask it questions
 
