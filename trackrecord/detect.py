@@ -22,7 +22,7 @@ CLONE_JUMPS = 4             # ...flip-flopping at least 4 times...
 CLONE_WINDOW = 120          # ...within 2 hours
 SWAP_MIN_ROWS = 3           # an unfamiliar identity broadcast at least 3 times
 NEW_PLACE_MIN = 180         # at least 3 hours stopped or loitering...
-FLEET_MIN = 3               # ...in squares where fewer than 3 vessels in the fleet's history have stopped
+FLEET_MIN = 10              # ...in squares where fewer than 10 vessels in the fleet's history have stopped
 
 RULES = ("impossible_track", "dark_gap", "identity_clash", "pattern_break")
 
