@@ -88,7 +88,7 @@ def test_pattern_break_needs_three_hours_stopped_somewhere_new():
     assert detect.pattern_break(far.iloc[:15], own()) == []                 # under 3 hours
     assert detect.pattern_break(far.assign(sog=np.float32(12)), own()) == []  # passing through is ordinary
     assert detect.pattern_break(far, baseline.generic(V, 80)) == []          # no history, rule off
-    busy = {int(c): 5 for c in geo.cell(far.lat, far.lon)}
+    busy = {int(c): detect.FLEET_MIN for c in geo.cell(far.lat, far.lon)}
     assert detect.pattern_break(far, own(fleet_stops=busy)) == []            # where the fleet often stops
 
 
