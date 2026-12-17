@@ -19,6 +19,7 @@ MIN_SAMPLES = 30         # underway reports needed before a vessel's own speed o
 GENERIC_TOP = {70: 22.0, 80: 16.0, 52: 14.0}
 GENERIC_GAP = 10.0          # Class A transponders report every few minutes when underway
 UNDERWAY_KN = 3.0
+SLOW_KN = 3.0               # stopped, anchored, drifting or loitering
 
 
 @dataclass
@@ -32,6 +33,8 @@ class Profile:
     identities: frozenset | None = None
     generic: bool = False
     note: str = ""
+    stops: frozenset | None = None        # squares where this vessel has stopped or moved slowly
+    fleet_stops: dict | None = None       # square -> how many vessels in the fleet stopped there (shared)
 
 
 def generic(vessel_id: str, vtype: int, days: int = 0) -> Profile:
@@ -44,6 +47,11 @@ def build(history: pd.DataFrame, vessels: dict[str, int]) -> dict[str, Profile]:
     out = {v: generic(v, vt) for v, vt in vessels.items()}
     if history.empty:
         return out
+    # Fleet history: how many different vessels have stopped or moved slowly in each square.
+    slow_all = history[history.sog < SLOW_KN]
+    fleet = (pd.Series(geo.cell(slow_all.lat.to_numpy(), slow_all.lon.to_numpy()), index=slow_all.index)
+             .groupby(slow_all.vessel_id.to_numpy()).unique().explode().value_counts().to_dict()
+             if len(slow_all) else {})
     h = history[history.vessel_id.isin(vessels)].sort_values(["vessel_id", "t"], kind="stable")
     for v, g in h.groupby("vessel_id", sort=False):
         t = g.t.to_numpy()
@@ -63,7 +71,7 @@ def build(history: pd.DataFrame, vessels: dict[str, int]) -> dict[str, Profile]:
         gap = float(np.percentile(gaps, 99)) if gaps.size >= MIN_SAMPLES else GENERIC_GAP
         given = (g.length > 0) & (g.vtype > 0)      # real AIS often leaves length or type blank
         ident = frozenset(zip(g.length[given].round().astype(int), g.vtype[given].astype(int)))
-        out[v] = Profile(v, int(vessels[v]), days, top, gap,
-                         frozenset(np.unique(geo.cell(lat, lon)).tolist()), ident, False,
-                         f"{days} days of history")
+        cells = geo.cell(lat, lon)
+        out[v] = Profile(v, int(vessels[v]), days, top, gap, frozenset(np.unique(cells).tolist()), ident, False,
+                         f"{days} days of history", frozenset(np.unique(cells[sog < SLOW_KN]).tolist()), fleet)
     return out

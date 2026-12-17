@@ -1,6 +1,7 @@
 {
  "data": "data/synth-2024.parquet",
- "commit": "8c13f0a",
+ "half": "test",
+ "commit": "0d8bb58",
  "seeds": 5,
  "summary": {
   "none": {
@@ -40,8 +41,8 @@
   },
   "1 week": {
    "catch_rate": 0.875,
-   "false_alarms_per_100": 25.4,
-   "precision": 0.26,
+   "false_alarms_per_100": 5.52,
+   "precision": 0.615,
    "by_kind": {
     "position_jump": {
      "n": 40,
@@ -72,13 +73,13 @@
    "false_alarm_days_by_rule": {
     "dark_gap": 106,
     "impossible_track": 23,
-    "pattern_break": 623
+    "pattern_break": 28
    }
   },
   "1 month": {
    "catch_rate": 0.92,
-   "false_alarms_per_100": 17.91,
-   "precision": 0.345,
+   "false_alarms_per_100": 4.75,
+   "precision": 0.665,
    "by_kind": {
     "position_jump": {
      "n": 40,
@@ -109,14 +110,13 @@
    "false_alarm_days_by_rule": {
     "dark_gap": 92,
     "identity_clash": 15,
-    "impossible_track": 28,
-    "pattern_break": 400
+    "impossible_track": 28
    }
   },
   "3 months": {
    "catch_rate": 0.975,
-   "false_alarms_per_100": 15.76,
-   "precision": 0.39,
+   "false_alarms_per_100": 4.05,
+   "precision": 0.712,
    "by_kind": {
     "position_jump": {
      "n": 40,
@@ -146,14 +146,13 @@
    },
    "false_alarm_days_by_rule": {
     "dark_gap": 87,
-    "impossible_track": 28,
-    "pattern_break": 333
+    "impossible_track": 28
    }
   },
   "11 months": {
    "catch_rate": 0.975,
-   "false_alarms_per_100": 7.18,
-   "precision": 0.582,
+   "false_alarms_per_100": 4.05,
+   "precision": 0.712,
    "by_kind": {
     "position_jump": {
      "n": 40,
@@ -183,8 +182,7 @@
    },
    "false_alarm_days_by_rule": {
     "dark_gap": 87,
-    "impossible_track": 28,
-    "pattern_break": 89
+    "impossible_track": 28
    }
   }
  },
@@ -234,9 +232,9 @@
    "seed": 1,
    "depth": "1 week",
    "clean_days": 571,
-   "false_alarm_days": 151,
-   "false_alarms_per_100": 26.444833625218916,
-   "precision": 0.22959183673469388,
+   "false_alarm_days": 34,
+   "false_alarms_per_100": 5.954465849387041,
+   "precision": 0.569620253164557,
    "spikes": 40,
    "caught": 33,
    "catch_rate": 0.825,
@@ -270,16 +268,16 @@
    "false_alarm_days_by_rule": {
     "dark_gap": 23,
     "impossible_track": 5,
-    "pattern_break": 129
+    "pattern_break": 6
    }
   },
   {
    "seed": 1,
    "depth": "1 month",
    "clean_days": 571,
-   "false_alarm_days": 102,
-   "false_alarms_per_100": 17.86339754816112,
-   "precision": 0.33766233766233766,
+   "false_alarm_days": 29,
+   "false_alarms_per_100": 5.078809106830122,
+   "precision": 0.6419753086419753,
    "spikes": 40,
    "caught": 37,
    "catch_rate": 0.925,
@@ -313,17 +311,16 @@
    "false_alarm_days_by_rule": {
     "dark_gap": 20,
     "identity_clash": 3,
-    "impossible_track": 6,
-    "pattern_break": 79
+    "impossible_track": 6
    }
   },
   {
    "seed": 1,
    "depth": "3 months",
    "clean_days": 571,
-   "false_alarm_days": 87,
-   "false_alarms_per_100": 15.236427320490368,
-   "precision": 0.3916083916083916,
+   "false_alarm_days": 25,
+   "false_alarms_per_100": 4.378283712784588,
+   "precision": 0.691358024691358,
    "spikes": 40,
    "caught": 39,
    "catch_rate": 0.975,
@@ -356,17 +353,16 @@
    },
    "false_alarm_days_by_rule": {
     "dark_gap": 19,
-    "impossible_track": 6,
-    "pattern_break": 62
+    "impossible_track": 6
    }
   },
   {
    "seed": 1,
    "depth": "11 months",
    "clean_days": 571,
-   "false_alarm_days": 42,
-   "false_alarms_per_100": 7.355516637478108,
-   "precision": 0.5714285714285714,
+   "false_alarm_days": 25,
+   "false_alarms_per_100": 4.378283712784588,
+   "precision": 0.691358024691358,
    "spikes": 40,
    "caught": 39,
    "catch_rate": 0.975,
@@ -399,8 +395,7 @@
    },
    "false_alarm_days_by_rule": {
     "dark_gap": 19,
-    "impossible_track": 6,
-    "pattern_break": 17
+    "impossible_track": 6
    }
   },
   {
@@ -448,9 +443,9 @@
    "seed": 2,
    "depth": "1 week",
    "clean_days": 565,
-   "false_alarm_days": 139,
-   "false_alarms_per_100": 24.601769911504423,
-   "precision": 0.27225130890052357,
+   "false_alarm_days": 28,
+   "false_alarms_per_100": 4.95575221238938,
+   "precision": 0.65,
    "spikes": 40,
    "caught": 35,
    "catch_rate": 0.875,
@@ -484,16 +479,16 @@
    "false_alarm_days_by_rule": {
     "dark_gap": 19,
     "impossible_track": 3,
-    "pattern_break": 122
+    "pattern_break": 6
    }
   },
   {
    "seed": 2,
    "depth": "1 month",
    "clean_days": 565,
-   "false_alarm_days": 99,
-   "false_alarms_per_100": 17.52212389380531,
-   "precision": 0.35714285714285715,
+   "false_alarm_days": 24,
+   "false_alarms_per_100": 4.247787610619469,
+   "precision": 0.6962025316455697,
    "spikes": 40,
    "caught": 37,
    "catch_rate": 0.925,
@@ -527,17 +522,16 @@
    "false_alarm_days_by_rule": {
     "dark_gap": 17,
     "identity_clash": 3,
-    "impossible_track": 4,
-    "pattern_break": 79
+    "impossible_track": 4
    }
   },
   {
    "seed": 2,
    "depth": "3 months",
    "clean_days": 565,
-   "false_alarm_days": 87,
-   "false_alarms_per_100": 15.398230088495575,
-   "precision": 0.4041095890410959,
+   "false_alarm_days": 20,
+   "false_alarms_per_100": 3.5398230088495577,
+   "precision": 0.7435897435897436,
    "spikes": 40,
    "caught": 39,
    "catch_rate": 0.975,
@@ -570,17 +564,16 @@
    },
    "false_alarm_days_by_rule": {
     "dark_gap": 16,
-    "impossible_track": 4,
-    "pattern_break": 67
+    "impossible_track": 4
    }
   },
   {
    "seed": 2,
    "depth": "11 months",
    "clean_days": 565,
-   "false_alarm_days": 39,
-   "false_alarms_per_100": 6.902654867256637,
-   "precision": 0.5979381443298969,
+   "false_alarm_days": 20,
+   "false_alarms_per_100": 3.5398230088495577,
+   "precision": 0.7435897435897436,
    "spikes": 40,
    "caught": 39,
    "catch_rate": 0.975,
@@ -613,8 +606,7 @@
    },
    "false_alarm_days_by_rule": {
     "dark_gap": 16,
-    "impossible_track": 4,
-    "pattern_break": 19
+    "impossible_track": 4
    }
   },
   {
@@ -662,9 +654,9 @@
    "seed": 3,
    "depth": "1 week",
    "clean_days": 569,
-   "false_alarm_days": 145,
-   "false_alarms_per_100": 25.483304042179263,
-   "precision": 0.275,
+   "false_alarm_days": 33,
+   "false_alarms_per_100": 5.799648506151143,
+   "precision": 0.6206896551724138,
    "spikes": 40,
    "caught": 36,
    "catch_rate": 0.9,
@@ -698,16 +690,16 @@
    "false_alarm_days_by_rule": {
     "dark_gap": 22,
     "impossible_track": 5,
-    "pattern_break": 124
+    "pattern_break": 6
    }
   },
   {
    "seed": 3,
    "depth": "1 month",
    "clean_days": 569,
-   "false_alarm_days": 104,
-   "false_alarms_per_100": 18.27768014059754,
-   "precision": 0.35403726708074534,
+   "false_alarm_days": 28,
+   "false_alarms_per_100": 4.92091388400703,
+   "precision": 0.6666666666666666,
    "spikes": 40,
    "caught": 37,
    "catch_rate": 0.925,
@@ -735,23 +727,22 @@
     "fabricated_loiter": {
      "n": 8,
      "caught": 7,
-     "caught_by_intended_rule": 6
+     "caught_by_intended_rule": 5
     }
    },
    "false_alarm_days_by_rule": {
     "dark_gap": 19,
     "identity_clash": 3,
-    "impossible_track": 6,
-    "pattern_break": 81
+    "impossible_track": 6
    }
   },
   {
    "seed": 3,
    "depth": "3 months",
    "clean_days": 569,
-   "false_alarm_days": 93,
-   "false_alarms_per_100": 16.344463971880494,
-   "precision": 0.3841059602649007,
+   "false_alarm_days": 24,
+   "false_alarms_per_100": 4.21792618629174,
+   "precision": 0.7073170731707317,
    "spikes": 40,
    "caught": 39,
    "catch_rate": 0.975,
@@ -779,22 +770,21 @@
     "fabricated_loiter": {
      "n": 8,
      "caught": 8,
-     "caught_by_intended_rule": 8
+     "caught_by_intended_rule": 7
     }
    },
    "false_alarm_days_by_rule": {
     "dark_gap": 18,
-    "impossible_track": 6,
-    "pattern_break": 69
+    "impossible_track": 6
    }
   },
   {
    "seed": 3,
    "depth": "11 months",
    "clean_days": 569,
-   "false_alarm_days": 41,
-   "false_alarms_per_100": 7.205623901581722,
-   "precision": 0.5858585858585859,
+   "false_alarm_days": 24,
+   "false_alarms_per_100": 4.21792618629174,
+   "precision": 0.7073170731707317,
    "spikes": 40,
    "caught": 39,
    "catch_rate": 0.975,
@@ -822,13 +812,12 @@
     "fabricated_loiter": {
      "n": 8,
      "caught": 8,
-     "caught_by_intended_rule": 8
+     "caught_by_intended_rule": 7
     }
    },
    "false_alarm_days_by_rule": {
     "dark_gap": 18,
-    "impossible_track": 6,
-    "pattern_break": 17
+    "impossible_track": 6
    }
   },
   {
@@ -876,9 +865,9 @@
    "seed": 4,
    "depth": "1 week",
    "clean_days": 566,
-   "false_alarm_days": 142,
-   "false_alarms_per_100": 25.08833922261484,
-   "precision": 0.2828282828282828,
+   "false_alarm_days": 32,
+   "false_alarms_per_100": 5.6537102473498235,
+   "precision": 0.6363636363636364,
    "spikes": 40,
    "caught": 37,
    "catch_rate": 0.925,
@@ -912,16 +901,16 @@
    "false_alarm_days_by_rule": {
     "dark_gap": 22,
     "impossible_track": 5,
-    "pattern_break": 121
+    "pattern_break": 5
    }
   },
   {
    "seed": 4,
    "depth": "1 month",
    "clean_days": 566,
-   "false_alarm_days": 100,
-   "false_alarms_per_100": 17.6678445229682,
-   "precision": 0.3670886075949367,
+   "false_alarm_days": 28,
+   "false_alarms_per_100": 4.946996466431095,
+   "precision": 0.6744186046511628,
    "spikes": 40,
    "caught": 38,
    "catch_rate": 0.95,
@@ -955,17 +944,16 @@
    "false_alarm_days_by_rule": {
     "dark_gap": 19,
     "identity_clash": 3,
-    "impossible_track": 6,
-    "pattern_break": 78
+    "impossible_track": 6
    }
   },
   {
    "seed": 4,
    "depth": "3 months",
    "clean_days": 566,
-   "false_alarm_days": 91,
-   "false_alarms_per_100": 16.07773851590106,
-   "precision": 0.40522875816993464,
+   "false_alarm_days": 24,
+   "false_alarms_per_100": 4.240282685512367,
+   "precision": 0.7209302325581395,
    "spikes": 40,
    "caught": 40,
    "catch_rate": 1.0,
@@ -998,17 +986,16 @@
    },
    "false_alarm_days_by_rule": {
     "dark_gap": 18,
-    "impossible_track": 6,
-    "pattern_break": 67
+    "impossible_track": 6
    }
   },
   {
    "seed": 4,
    "depth": "11 months",
    "clean_days": 566,
-   "false_alarm_days": 41,
-   "false_alarms_per_100": 7.243816254416961,
-   "precision": 0.6019417475728155,
+   "false_alarm_days": 24,
+   "false_alarms_per_100": 4.240282685512367,
+   "precision": 0.7209302325581395,
    "spikes": 40,
    "caught": 40,
    "catch_rate": 1.0,
@@ -1041,8 +1028,7 @@
    },
    "false_alarm_days_by_rule": {
     "dark_gap": 18,
-    "impossible_track": 6,
-    "pattern_break": 17
+    "impossible_track": 6
    }
   },
   {
@@ -1090,9 +1076,9 @@
    "seed": 5,
    "depth": "1 week",
    "clean_days": 571,
-   "false_alarm_days": 145,
-   "false_alarms_per_100": 25.394045534150614,
-   "precision": 0.24083769633507854,
+   "false_alarm_days": 30,
+   "false_alarms_per_100": 5.253940455341506,
+   "precision": 0.6,
    "spikes": 40,
    "caught": 34,
    "catch_rate": 0.85,
@@ -1126,16 +1112,16 @@
    "false_alarm_days_by_rule": {
     "dark_gap": 20,
     "impossible_track": 5,
-    "pattern_break": 127
+    "pattern_break": 5
    }
   },
   {
    "seed": 5,
    "depth": "1 month",
    "clean_days": 571,
-   "false_alarm_days": 104,
-   "false_alarms_per_100": 18.21366024518389,
-   "precision": 0.31125827814569534,
+   "false_alarm_days": 26,
+   "false_alarms_per_100": 4.553415061295972,
+   "precision": 0.6438356164383562,
    "spikes": 40,
    "caught": 35,
    "catch_rate": 0.875,
@@ -1169,17 +1155,16 @@
    "false_alarm_days_by_rule": {
     "dark_gap": 17,
     "identity_clash": 3,
-    "impossible_track": 6,
-    "pattern_break": 83
+    "impossible_track": 6
    }
   },
   {
    "seed": 5,
    "depth": "3 months",
    "clean_days": 571,
-   "false_alarm_days": 90,
-   "false_alarms_per_100": 15.761821366024519,
-   "precision": 0.36619718309859156,
+   "false_alarm_days": 22,
+   "false_alarms_per_100": 3.852889667250438,
+   "precision": 0.6986301369863014,
    "spikes": 40,
    "caught": 38,
    "catch_rate": 0.95,
@@ -1212,17 +1197,16 @@
    },
    "false_alarm_days_by_rule": {
     "dark_gap": 16,
-    "impossible_track": 6,
-    "pattern_break": 68
+    "impossible_track": 6
    }
   },
   {
    "seed": 5,
    "depth": "11 months",
    "clean_days": 571,
-   "false_alarm_days": 41,
-   "false_alarms_per_100": 7.1803852889667255,
-   "precision": 0.5543478260869565,
+   "false_alarm_days": 22,
+   "false_alarms_per_100": 3.852889667250438,
+   "precision": 0.6986301369863014,
    "spikes": 40,
    "caught": 38,
    "catch_rate": 0.95,
@@ -1255,8 +1239,7 @@
    },
    "false_alarm_days_by_rule": {
     "dark_gap": 16,
-    "impossible_track": 6,
-    "pattern_break": 19
+    "impossible_track": 6
    }
   }
  ]

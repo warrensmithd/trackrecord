@@ -161,8 +161,8 @@ def _sentence(f: dict) -> str:
         body = (f"{s} to {e}: broadcast {f['broadcast_length_m']} m type {f['broadcast_type']} in {f['reports']} "
                 f"reports; it normally broadcasts {usual}")
     else:
-        body = (f"{s} to {e}: {f['hours']} hours in grid squares it had never visited, out of "
-                f"{f['squares_known']} it knows")
+        body = (f"{s} to {e}: stopped or loitered for {f['hours']} hours where it has never stopped before and "
+                f"where {f['fleet_vessels_stopped_here']} other vessels in the fleet's history have stopped")
     if f.get("repeats"):
         body += f", repeated {f['repeats']} times until {e}"
     return f"{body} ({r})"

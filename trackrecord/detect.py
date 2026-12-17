@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 from . import geo
-from .baseline import Profile, UNDERWAY_KN
+from .baseline import Profile, SLOW_KN, UNDERWAY_KN
 
 # Frozen thresholds. Change these only on development data, and record the commit.
 JUMP_FACTOR = 1.5           # implied speed above 1.5x the vessel's own top speed...
@@ -21,7 +21,8 @@ CLONE_KM = 5.0              # two places more than 5 km apart...
 CLONE_JUMPS = 4             # ...flip-flopping at least 4 times...
 CLONE_WINDOW = 120          # ...within 2 hours
 SWAP_MIN_ROWS = 3           # an unfamiliar identity broadcast at least 3 times
-NEW_PLACE_MIN = 180         # at least 3 hours in grid squares never visited before
+NEW_PLACE_MIN = 180         # at least 3 hours stopped or loitering...
+FLEET_MIN = 3               # ...in squares where fewer than 3 vessels in the fleet's history have stopped
 
 RULES = ("impossible_track", "dark_gap", "identity_clash", "pattern_break")
 
@@ -97,10 +98,19 @@ def identity_clash(g: pd.DataFrame, p: Profile):
 
 
 def pattern_break(g: pd.DataFrame, p: Profile):
-    if p.cells is None or len(g) < 2:
+    """Hours spent stopped or loitering where neither this vessel nor the fleet normally stops.
+
+    A ship passing through a square it hasn't crossed before is ordinary. A ship
+    stopping somewhere it has never stopped, and where few other ships stop, is not.
+    """
+    if p.stops is None or len(g) < 2:
         return []
     t = g.t.to_numpy()
-    new = ~np.isin(geo.cell(g.lat.to_numpy(), g.lon.to_numpy()), np.fromiter(p.cells, np.int64))
+    cells = geo.cell(g.lat.to_numpy(), g.lon.to_numpy())
+    fleet = p.fleet_stops or {}
+    fleet_n = np.array([fleet.get(int(c), 0) for c in cells])
+    new = ((g.sog.to_numpy() < SLOW_KN) & ~np.isin(cells, np.fromiter(p.stops, np.int64, len(p.stops)))
+           & (fleet_n < FLEET_MIN))
     out, i = [], 0
     while i < len(t):
         if not new[i]:
@@ -111,10 +121,11 @@ def pattern_break(g: pd.DataFrame, p: Profile):
             j += 1
         dur = t[j] - t[i] + geo.SLOT_MIN
         if dur >= NEW_PLACE_MIN:
-            out.append(_ev(p.vessel_id, "pattern_break", "somewhere new", t[i], t[j],
+            out.append(_ev(p.vessel_id, "pattern_break", "stopped somewhere new", t[i], t[j],
                            hours=round(dur / 60, 1), lat=round(float(g.lat.iloc[i:j + 1].mean()), 3),
                            lon=round(float(g.lon.iloc[i:j + 1].mean()), 3),
-                           squares_known=len(p.cells), baseline=p.note))
+                           own_stop_squares=len(p.stops), fleet_vessels_stopped_here=int(fleet_n[i:j + 1].max()),
+                           baseline=p.note))
         i = j + 1
     return out
 

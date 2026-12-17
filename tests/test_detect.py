@@ -19,7 +19,8 @@ def line(n, lat0=29.0, lon0=-94.8, dlat=0.02):
 
 def own(**kw):
     p = baseline.Profile(V, 80, 100, 13.0, 10.0, frozenset(geo.cell(*zip(*line(30))).tolist()),
-                         frozenset({(200, 80)}), False, "100 days of history")
+                         frozenset({(200, 80)}), False, "100 days of history",
+                         frozenset(geo.cell(*zip(*line(30))).tolist()), {})
     for k, v in kw.items():
         setattr(p, k, v)
     return p
@@ -81,11 +82,14 @@ def test_unfamiliar_identity_needs_history():
     assert detect.identity_clash(g, baseline.generic(V, 80)) == []
 
 
-def test_pattern_break_needs_three_hours_somewhere_new():
-    far = track(line(30, lat0=28.4, lon0=-94.0, dlat=0.0005))
+def test_pattern_break_needs_three_hours_stopped_somewhere_new():
+    far = track(line(30, lat0=28.4, lon0=-94.0, dlat=0.0005), sog=1.0)
     assert detect.pattern_break(far, own())
-    assert detect.pattern_break(far.iloc[:15], own()) == []
-    assert detect.pattern_break(far, baseline.generic(V, 80)) == []
+    assert detect.pattern_break(far.iloc[:15], own()) == []                 # under 3 hours
+    assert detect.pattern_break(far.assign(sog=np.float32(12)), own()) == []  # passing through is ordinary
+    assert detect.pattern_break(far, baseline.generic(V, 80)) == []          # no history, rule off
+    busy = {int(c): 5 for c in geo.cell(far.lat, far.lon)}
+    assert detect.pattern_break(far, own(fleet_stops=busy)) == []            # where the fleet often stops
 
 
 def test_profile_falls_back_to_generic_with_thin_history():
