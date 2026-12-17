@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+data/*.parquet
+data/noaa-days/
+data/private/
+*.part
+.DS_Store
