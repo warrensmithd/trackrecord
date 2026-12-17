@@ -38,27 +38,27 @@ Part of a series on AI in supply chain software. Earlier prototypes:
 NOAA's 2024 AIS positions for Houston–Galveston: 35.3 million positions, 5,619 vessels.
 Test window Dec 2–29, test-half vessels only, 5 seeds x 40 spiked samples per depth.
 Thresholds frozen in commit `30b558c` before the test half was scored; scored once at `d64e32c`.
-See `bench/depth-noaa-test.json`.
+See `bench/depth-noaa-test.json`. Percentages are of 200 spiked samples per depth, rounded half up.
 
 | History | Spikes caught | False alarms per 100 clean vessel-days | Precision |
 | --- | --- | --- | --- |
-| None (generic profile) | 62% | 0.9 | 0.27 |
+| None (generic profile) | 63% | 0.9 | 0.27 |
 | 1 week | 76% | 3.2 | 0.12 |
 | 1 month | 84% | 1.6 | 0.23 |
 | 3 months | 90% | 0.9 | 0.35 |
-| 11 months | 90% | 0.8 | 0.39 |
+| 11 months | 91% | 0.8 | 0.39 |
 
 | Spiked sample | None | 1 week | 11 months |
 | --- | --- | --- | --- |
 | Position jump | 80% | 82% | 88% |
 | Dark gap | 100% | 100% | 100% |
 | Cloned identity (control) | 100% | 100% | 100% |
-| Identity swap | 0% | 35% | 92% |
-| Fabricated loiter | 32% | 60% | 72% |
+| Identity swap | 0% | 35% | 93% |
+| Fabricated loiter | 33% | 60% | 73% |
 
 What it shows:
 
-- Almost a year of history catches 90% of spiked samples against 62% with none, at no
+- Almost a year of history catches 91% of spiked samples against 63% with none, at no
   more false alarms (0.8 vs 0.9 per 100 clean vessel-days, about 6 alerts a day across the port).
 - A little history is worse than none: one week triples the false alarms.
 - With history, dark-gap false alarms fall by more than half (398 to 174 vessel-days),

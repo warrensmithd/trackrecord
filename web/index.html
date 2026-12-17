@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trackrecord</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#22272c);--ink:light-dark(#0b0c0d,#eef1f3);--soft:light-dark(#4a5258,#a9b2b9);--line:light-dark(#b9c1c8,#3a4148);--red:#e8251a;--sea:light-dark(#eef1f3,#1c2024);--fleet:light-dark(#0b0c0d,#eef1f3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.small{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--panel);padding:28px 0 22px}
+header h1{font-size:clamp(28px,4.2vw,46px);max-width:24ch}
+header p{max-width:70ch;margin:12px 0 0}
+</style>
+<header><div class="wrap">
+<h1>Same four rules. More of a ship's past. More fakes caught.</h1>
+<p>Each rule asks one question: is this unusual <em>for this ship</em>? Pick a ship and slide its history from none to 11 months. The rules don't change. What they can see does.</p>
+</div></header>
+
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;padding:24px 0}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
+.mapbox{background:var(--sea);border:1px solid var(--line)}
+#map{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:8px 12px;border-top:1px solid var(--line)}
+.legend span::before{content:"";display:inline-block;width:14px;height:4px;margin-right:6px;vertical-align:middle;background:var(--c)}
+.depths{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--ink)}
+.depths button{min-height:44px;border:0;border-left:1px solid var(--ink);background:var(--bg);cursor:pointer;font-weight:500;padding:4px}
+.depths button:first-child{border-left:0}
+.depths button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ships{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ships button{min-height:44px;border:1px solid var(--line);background:var(--bg);padding:6px 12px;cursor:pointer;text-align:left}
+.ships button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.ships b{display:block;font-weight:600}
+.card{background:var(--panel);padding:16px}
+.card h2{font-size:26px}
+.verdict{font-size:20px;font-weight:600;margin:10px 0 4px}
+.verdict.hit{color:var(--red)}
+ol.flags{margin:10px 0 0;padding-left:22px}
+ol.flags li{margin:6px 0}
+ol.flags .rule{font-weight:600}
+label.key{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+label.key input{width:20px;height:20px;accent-color:var(--red)}
+</style>
+<main class="wrap tool">
+<div>
+<div class="mapbox">
+<svg id="map" viewBox="0 0 552 600" role="img" aria-label="Map of the Houston and Galveston area drawn from where the fleet sailed, with the chosen ship's track"></svg>
+<div class="legend small" id="legend">
+<span style="--c:var(--fleet);opacity:.5">where the fleet went in 2024</span>
+<span style="--c:#7d8a96">this ship's past, within the history chosen</span>
+<span style="--c:var(--ink)">this ship in December</span>
+<span style="--c:var(--red)">flagged by the rules</span>
+</div>
+</div>
+<p class="small">A synthetic fleet of 115 ships shaped like Houston–Galveston traffic, with faked behavior planted in December. Nothing here is a real ship.</p>
+</div>
+<div>
+<div class="depths" id="depths" role="group" aria-label="How much history the rules can see"></div>
+<div class="ships" id="ships" role="group" aria-label="Ship"></div>
+<div class="card" id="card"></div>
+<label class="key"><input type="checkbox" id="key"> Show what was actually faked (the answer key)</label>
+</div>
+</main>
+
+<style>
+.ask{background:var(--panel);padding:28px 0}
+.ask h2{font-size:30px;margin-bottom:6px}
+.askrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;margin-top:14px}
+@media(max-width:760px){.askrow{grid-template-columns:minmax(0,1fr)}}
+.askrow input,.askrow select{min-height:44px;padding:8px 10px;border:1px solid var(--ink);background:var(--bg)}
+.askrow button{min-height:44px;padding:8px 18px;border:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+.askrow button:disabled{opacity:.5;cursor:wait}
+#answer{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);padding:14px;margin-top:12px;font-size:15px;max-height:520px;overflow:auto}
+.badge{display:inline-block;font-weight:600;padding:2px 10px;margin-top:12px;background:var(--ink);color:var(--bg)}
+.badge.warn{background:var(--red);color:#fff}
+#findings{margin:8px 0 0;padding-left:20px}
+</style>
+<section class="ask"><div class="wrap">
+<h2>Ask about the flags</h2>
+<p style="max-width:70ch;margin:0">Code decides which ships are flagged. Claude explains them. A gate then checks the answer: every flagged ship named, none added, every number and time copied from code's facts, the history depth stated, and no accusation. "Consistent with spoofing" passes; "is spoofing" doesn't. Force a mistake to watch the gate catch it.</p>
+<form class="askrow" id="askform">
+<input id="q" aria-label="Question" value="Which vessels looked suspicious last week, and why?">
+<select id="sim" aria-label="Model mistake to force">
+<option value="">Let Claude answer</option>
+<option value="accuse">Force: says a ship is spoofing</option>
+<option value="drop">Force: leaves out a flagged ship</option>
+<option value="invent">Force: adds a ship nobody flagged</option>
+<option value="number">Force: changes a number</option>
+<option value="nodepth">Force: hides the history used</option>
+</select>
+<button id="go" type="submit">Ask</button>
+</form>
+<p class="small" id="askstatus">Uses the history chosen above. The model is Claude on your account; the code is the repo's own Python, running in your browser.</p>
+<div id="out" hidden>
+<span class="badge" id="badge"></span>
+<ul id="findings" class="small"></ul>
+<div id="answer"></div>
+</div>
+</div></section>
+
+<style>
+.real{padding:32px 0 40px}
+.real h2{font-size:30px;max-width:28ch}
+.bars{margin-top:18px;display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}
+.bar .t{height:26px;background:var(--panel);position:relative}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bar .t.fa i{background:var(--red)}
+.bar .t em{position:absolute;left:8px;top:2px;font-style:normal;font-weight:600;color:#fff}
+.bar .t:not(.fa) em{color:var(--bg)}
+.bar.head{font-size:13px;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:18px 0 40px}
+</style>
+<section class="real"><div class="wrap">
+<h2>On real ships, 11 months of history caught 91% of fakes. No history caught 63%.</h2>
+<p style="max-width:70ch">NOAA's 2024 AIS positions for Houston–Galveston: 35.3 million positions from 5,619 ships, real IDs replaced with codes. The rules were tuned on half the ships, frozen, then scored once on the other half. One week of history is worse than none: the rules switch on before they have enough to go on.</p>
+<div class="bars" id="bars"></div>
+<p class="small" id="commit"></p>
+</div></section>
+
+<footer><div class="wrap small">
+<a href="https://github.com/warrensmithd/trackrecord">github.com/warrensmithd/trackrecord</a>. Data: NOAA Office for Coastal Management, Nationwide AIS 2024, CC0. "Flagged" means unusual for that ship, never proof of wrongdoing.
+</div></footer>
+
+<!--DATA-->
+<script>
+{
+const D = JSON.parse(document.getElementById("tr-data").textContent);
+const DEPTHS = ["none", "1 week", "1 month", "3 months", "11 months"];
+const LABEL = {"none": "None", "1 week": "1 week", "1 month": "1 month", "3 months": "3 months", "11 months": "11 months"};
+const START = {"none": null, "1 week": D.test_start - 7 * 1440, "1 month": D.test_start - 31 * 1440,
+               "3 months": D.test_start - 92 * 1440, "11 months": 0};
+const RULE = {impossible_track: "Impossible track", dark_gap: "Dark gap", identity_clash: "Identity clash", pattern_break: "Pattern break"};
+const KIND = {position_jump: "position jump", dark_gap: "dark gap", cloned_identity: "cloned identity",
+              identity_swap: "identity swap", fabricated_loiter: "fabricated loiter"};
+const st = {v: 0, depth: "11 months", key: false};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmt = m => { const d = new Date(Date.UTC(2024, 0, 1) + m * 60000);
+  return `${MON[d.getUTCMonth()]} ${d.getUTCDate()} ${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`; };
+
+const B = D.box, W = 552, H = 600;
+const X = lon => (lon - B.lon0) / (B.lon1 - B.lon0) * W;
+const Y = lat => (B.lat1 - lat) / (B.lat1 - B.lat0) * H;
+
+// background drawn once: the fleet's year draws the channel, the bay and the shipping lanes
+const fleetSvg = (() => {
+  const max = Math.log(Math.max(...D.fleet.map(f => f[2])));
+  const w = D.fine / (B.lon1 - B.lon0) * W, h = D.fine / (B.lat1 - B.lat0) * H;
+  return D.fleet.map(([r, c, n]) => `<rect x="${(c * w).toFixed(1)}" y="${(H - (r + 1) * h).toFixed(1)}" width="${(w + .3).toFixed(1)}" height="${(h + .3).toFixed(1)}" opacity="${(0.08 + 0.42 * Math.log(n) / max).toFixed(2)}"/>`).join("");
+})();
+
+const PLACES = [["Houston", 29.76, -95.36], ["Galveston entrance", 29.33, -94.66], ["Texas City", 29.40, -95.12],
+  ["Freeport", 28.97, -95.56], ["Gulf of Mexico", 28.2, -95.2], ["offshore anchorage", 29.07, -94.50]]
+  .map(([n, la, lo]) => `<text class="place" x="${X(lo).toFixed(1)}" y="${Y(la).toFixed(1)}">${n}</text>`).join("");
+
+function episodes(flags) {
+  const out = [];
+  for (const e of [...flags].sort((a, b) => a.t0 - b.t0)) {
+    const last = [...out].reverse().find(x => x.rule === e.rule && x.kind === e.kind);
+    if (last && e.t0 - last.t1 <= 120) { last.t1 = Math.max(last.t1, e.t1); last.n++; continue; }
+    out.push({...e, n: 1});
+  }
+  return out;
+}
+
+function sentence(e) {
+  const f = e.facts, s = fmt(e.t0), t = fmt(e.t1);
+  let b;
+  if (e.rule === "impossible_track") b = `${s}: moved ${f.km} km in ${f.minutes} minutes, an implied ${f.implied_kn} knots. Its limit is ${f.threshold_kn} knots.`;
+  else if (e.rule === "dark_gap") b = `${s} to ${t}: silent for ${f.hours} hours while underway. Its limit is ${f.threshold_hours} hours, from a usual longest gap of ${f.usual_longest_gap_min} minutes.`;
+  else if (e.kind === "two places at once") b = `${s} to ${t}: two positions about ${f.km_apart} km apart, switching ${f.flips} times.`;
+  else if (e.rule === "identity_clash") b = `${s} to ${t}: claimed ${f.broadcast_length_m} m and type ${f.broadcast_type}; it normally claims ${f.usual.map(u => u.length_m + " m type " + u.type).join(", ")}.`;
+  else b = `${s} to ${t}: stopped for ${f.hours} hours where it has never stopped and only ${f.fleet_vessels_stopped_here} other ships have.`;
+  return b + (e.n > 1 ? ` Repeated ${e.n} times.` : "");
+}
+
+function line(pts, cls, extra = "") {
+  return pts.length > 1 ? `<polyline class="${cls}" ${extra} points="${pts.map(p => X(p[1]).toFixed(1) + "," + Y(p[0]).toFixed(1)).join(" ")}"/>` : "";
+}
+
+function runs(T, la, lo, keep, gap) {
+  const out = []; let cur = [];
+  for (let i = 0; i < T.length; i++) {
+    if (!keep(T[i])) { if (cur.length) out.push(cur); cur = []; continue; }
+    if (cur.length && T[i] - T[i - 1] > gap) { out.push(cur); cur = []; }
+    cur.push([la[i], lo[i], T[i]]);
+  }
+  if (cur.length) out.push(cur);
+  return out;
+}
+
+function draw() {
+  const v = D.vessels[st.v], dep = v.depths[st.depth];
+  const cw = D.cell / (B.lon1 - B.lon0) * W, ch = D.cell / (B.lat1 - B.lat0) * H;
+  const squares = dep.squares.map(k => { const r = Math.floor(k / 1000), c = k % 1000;
+    return `<rect x="${(c * cw).toFixed(1)}" y="${(H - (r + 1) * ch).toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}"/>`; }).join("");
+  const s0 = START[st.depth];
+  const past = s0 === null ? "" : runs(v.past.t, v.past.lat, v.past.lon, t => t >= s0, 180).map(p => line(p, "past")).join("");
+  const T = v.track.t, la = v.track.lat, lo = v.track.lon;
+  const dec = runs(T, la, lo, () => true, 60).map(p => line(p, "dec")).join("");
+  const eps = episodes(dep.flags);
+  let hits = "", marks = "";
+  const placed = [];
+  eps.forEach((e, i) => {
+    const idx = T.map((t, j) => t >= e.t0 && t <= e.t1 ? j : -1).filter(j => j >= 0);
+    const pts = idx.map(j => [la[j], lo[j]]);
+    if (e.rule === "dark_gap" || pts.length < 2) {
+      const a = T.findIndex(t => t >= e.t0), b = T.findIndex(t => t >= e.t1);
+      if (a >= 0 && b >= 0) hits += line([[la[a], lo[a]], [la[b], lo[b]]], "hit", 'stroke-dasharray="6 5"');
+    } else hits += line(pts, "hit");
+    const j = idx[0] ?? T.findIndex(t => t >= e.t0);
+    if (j >= 0 && i < 9) {
+      let mx = X(lo[j]), my = Y(la[j]);
+      while (placed.some(([a, b]) => Math.hypot(a - mx, b - my) < 20)) mx += 22;   // don't stack markers
+      placed.push([mx, my]);
+      marks += `<g class="mark"><circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="10"/><text x="${mx.toFixed(1)}" y="${(my + 4).toFixed(1)}">${i + 1}</text></g>`;
+    }
+  });
+  let key = "";
+  if (st.key) v.answer_key.forEach(k => {
+    const idx = T.map((t, j) => t >= k.t0 - 10 && t <= k.t1 + 10 ? j : -1).filter(j => j >= 0);
+    if (!idx.length) return;
+    const xs = idx.map(j => X(lo[j])), ys = idx.map(j => Y(la[j]));
+    const x0 = Math.min(...xs) - 14, y0 = Math.min(...ys) - 14;
+    key += `<rect class="key" x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${(Math.max(...xs) - x0 + 14).toFixed(1)}" height="${(Math.max(...ys) - y0 + 14).toFixed(1)}"/><text class="keyt" x="${x0.toFixed(1)}" y="${(y0 - 4).toFixed(1)}">faked: ${KIND[k.kind]}</text>`;
+  });
+  $("map").innerHTML = `<style>
+    .fl rect{fill:var(--fleet)} .sq rect{fill:#7d8a96;opacity:.22}
+    .past{fill:none;stroke:#7d8a96;stroke-width:1.2;opacity:.8} .dec{fill:none;stroke:var(--ink);stroke-width:1.8}
+    .hit{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round} .mark circle{fill:var(--red)}
+    .mark text{fill:#fff;font:600 12px Inter,sans-serif;text-anchor:middle}
+    .key{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3} .keyt{fill:var(--ink);font:600 12px Inter,sans-serif}
+    .place{fill:var(--soft);font:500 13px Inter,sans-serif}
+  </style><g class="fl">${fleetSvg}</g>${PLACES}<g class="sq">${squares}</g>${past}${dec}${hits}${marks}${key}`;
+
+  const hit = eps.length > 0, faked = v.answer_key.length > 0;
+  const verdict = hit ? `Flagged: ${eps.length} episode${eps.length > 1 ? "s" : ""}` : "Not flagged";
+  const truth = faked ? `Answer key: ${v.answer_key.map(k => KIND[k.kind]).join(", ")} planted. ${hit ? "Caught." : "Missed."}`
+                      : `Answer key: nothing planted. ${hit ? "A false alarm." : "Correctly left alone."}`;
+  $("card").innerHTML = `<h2>${esc(v.vessel)}</h2>
+    <div class="small">${esc(v.type)}, ${v.length_m} m. ${esc(v.why)}.</div>
+    <div class="small" style="margin-top:6px">Compared with: ${dep.generic ? (st.depth === "none" ? "no history, a generic profile for its type. Two of the four rules can't run." : `only ${dep.days} days of history, too little, so a generic profile. Two rules can't run.`) : esc(dep.note) + "."}</div>
+    <div class="verdict ${hit ? "hit" : ""}">${verdict}</div>
+    <div class="small">${st.key ? esc(truth) : "Tick the answer key below to see whether this was right."}</div>
+    <ol class="flags">${eps.slice(0, 9).map(e => `<li><span class="rule">${RULE[e.rule]}.</span> ${esc(sentence(e))}</li>`).join("")}</ol>
+    ${eps.length > 9 ? `<p class="small">Plus ${eps.length - 9} more.</p>` : ""}`;
+}
+
+$("depths").innerHTML = DEPTHS.map(d => `<button type="button" data-d="${d}" aria-pressed="${d === st.depth}">${LABEL[d]}</button>`).join("");
+$("ships").innerHTML = D.vessels.map((v, i) => `<button type="button" data-i="${i}" aria-pressed="${i === st.v}"><b>${esc(v.vessel)}</b><span class="small">${esc(v.why)}</span></button>`).join("");
+$("depths").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  st.depth = b.dataset.d; for (const x of $("depths").children) x.setAttribute("aria-pressed", x === b); draw(); });
+$("ships").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  st.v = +b.dataset.i; for (const x of $("ships").children) x.setAttribute("aria-pressed", x === b); draw(); });
+$("key").addEventListener("change", e => { st.key = e.target.checked; draw(); });
+draw();
+
+// real-ship results
+const rows = D.noaa.rows;
+const maxFa = Math.max(...rows.map(r => r.false_alarms));
+$("bars").innerHTML = `<div class="bar head"><span>History</span><span>Fakes caught</span><span>False alarms per 100 ship-days</span></div>` +
+  rows.map(r => `<div class="bar"><span>${LABEL[r.depth]}</span>
+    <div class="t"><i style="width:${(r.caught * 100).toFixed(0)}%"></i><em>${(r.caught * 100).toFixed(0)}%</em></div>
+    <div class="t fa"><i style="width:${(r.false_alarms / maxFa * 100).toFixed(0)}%"></i><em>${r.false_alarms.toFixed(1)}</em></div></div>`).join("");
+$("commit").textContent = `Test half scored once with rules frozen at commit ${D.noaa.commit}. Cloned identities, which need no history, were caught 100% at every depth: the control held.`;
+
+// the question box: the repo's pipeline and gate in Pyodide, Claude through the sample capability
+let samplePromise = null;
+const getSample = () => samplePromise ??= (window.claude && claude.use ? claude.use("sample").catch(() => null) : Promise.resolve(null));
+let pyReady = null;
+const loadPy = () => pyReady ??= (async () => {
+  const py = await loadPyodide();
+  await py.loadPackage(["numpy"]);
+  const src = JSON.parse($("tr-src").textContent);
+  for (const [path, text] of Object.entries(src)) {
+    const full = "/home/pyodide/tr/" + path;
+    py.FS.mkdirTree(full.slice(0, full.lastIndexOf("/")));
+    py.FS.writeFile(full, text);
+  }
+  py.runPython(JSON.parse($("tr-glue").textContent));
+  return py;
+})();
+async function complete(system, user) {
+  const sample = await getSample();
+  if (!sample) return null;
+  try { return (await sample(system + "\n\n" + user, {modelTier: "default", cache: false})).text; }
+  catch (e) {
+    if (e && e.code === "not_granted") return null;
+    throw new Error(e && e.code === "rate_limited" ? "Claude is rate limited right now. Try again in a minute." : (e && e.message) || "Claude did not answer.");
+  }
+}
+const SOURCE = {model: ["Passed the gate on the first try", ""], repair: ["Gate caught it; fixed on the second try", "warn"],
+                facts: ["Gate caught it twice; sent code's own words instead", "warn"], no_query: ["Couldn't read the question", "warn"]};
+$("askform").addEventListener("submit", async e => {
+  e.preventDefault();
+  const go = $("go"); go.disabled = true;
+  $("askstatus").textContent = pyReady ? "Asking Claude..." : "Loading Python in your browser (about 10 MB, once)...";
+  try {
+    const py = await loadPy();
+    $("askstatus").textContent = "Asking Claude...";
+    const cases = JSON.stringify(D.cases[st.depth]);
+    const out = JSON.parse(await py.globals.get("ask")($("q").value, st.depth, $("sim").value, cases, complete));
+    const [label, cls] = SOURCE[out.source] || [out.source, ""];
+    $("badge").textContent = label; $("badge").className = "badge " + cls;
+    const first = (out.attempts[0] || {}).violations || [];
+    $("findings").innerHTML = first.map(v => `<li>First draft: ${esc(v.detail)}</li>`).join("");
+    $("answer").textContent = out.answer;
+    $("out").hidden = false;
+    $("askstatus").textContent = (out.provider === "mock" ? "Claude isn't available on this view, so code answered in its own words. " : "") +
+      `History used: ${LABEL[st.depth]}.` + ($("sim").value ? " The first draft was a forced mistake; the second came from Claude." : "");
+  } catch (err) { $("askstatus").textContent = String(err.message || err); }
+  go.disabled = false;
+});
+setTimeout(() => { if (window.loadPyodide) loadPy().catch(() => {}); }, 2500);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
