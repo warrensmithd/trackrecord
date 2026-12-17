@@ -1,0 +1,1264 @@
+{
+ "data": "data/houston-2024.parquet",
+ "half": "test",
+ "commit": "d64e32c",
+ "seeds": 5,
+ "summary": {
+  "none": {
+   "catch_rate": 0.625,
+   "false_alarms_per_100": 0.9,
+   "precision": 0.272,
+   "by_kind": {
+    "position_jump": {
+     "n": 40,
+     "caught": 32,
+     "rate": 0.8
+    },
+    "dark_gap": {
+     "n": 40,
+     "caught": 40,
+     "rate": 1.0
+    },
+    "cloned_identity": {
+     "n": 40,
+     "caught": 40,
+     "rate": 1.0
+    },
+    "identity_swap": {
+     "n": 40,
+     "caught": 0,
+     "rate": 0.0
+    },
+    "fabricated_loiter": {
+     "n": 40,
+     "caught": 13,
+     "rate": 0.325
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 398,
+    "impossible_track": 65
+   }
+  },
+  "1 week": {
+   "catch_rate": 0.755,
+   "false_alarms_per_100": 3.22,
+   "precision": 0.118,
+   "by_kind": {
+    "position_jump": {
+     "n": 40,
+     "caught": 33,
+     "rate": 0.825
+    },
+    "dark_gap": {
+     "n": 40,
+     "caught": 40,
+     "rate": 1.0
+    },
+    "cloned_identity": {
+     "n": 40,
+     "caught": 40,
+     "rate": 1.0
+    },
+    "identity_swap": {
+     "n": 40,
+     "caught": 14,
+     "rate": 0.35
+    },
+    "fabricated_loiter": {
+     "n": 40,
+     "caught": 24,
+     "rate": 0.6
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 313,
+    "impossible_track": 80,
+    "pattern_break": 1259
+   }
+  },
+  "1 month": {
+   "catch_rate": 0.835,
+   "false_alarms_per_100": 1.61,
+   "precision": 0.23,
+   "by_kind": {
+    "position_jump": {
+     "n": 40,
+     "caught": 34,
+     "rate": 0.85
+    },
+    "dark_gap": {
+     "n": 40,
+     "caught": 40,
+     "rate": 1.0
+    },
+    "cloned_identity": {
+     "n": 40,
+     "caught": 40,
+     "rate": 1.0
+    },
+    "identity_swap": {
+     "n": 40,
+     "caught": 24,
+     "rate": 0.6
+    },
+    "fabricated_loiter": {
+     "n": 40,
+     "caught": 29,
+     "rate": 0.725
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 248,
+    "impossible_track": 75,
+    "pattern_break": 509
+   }
+  },
+  "3 months": {
+   "catch_rate": 0.9,
+   "false_alarms_per_100": 0.95,
+   "precision": 0.354,
+   "by_kind": {
+    "position_jump": {
+     "n": 40,
+     "caught": 35,
+     "rate": 0.875
+    },
+    "dark_gap": {
+     "n": 40,
+     "caught": 40,
+     "rate": 1.0
+    },
+    "cloned_identity": {
+     "n": 40,
+     "caught": 40,
+     "rate": 1.0
+    },
+    "identity_swap": {
+     "n": 40,
+     "caught": 36,
+     "rate": 0.9
+    },
+    "fabricated_loiter": {
+     "n": 40,
+     "caught": 29,
+     "rate": 0.725
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 174,
+    "impossible_track": 80,
+    "pattern_break": 239
+   }
+  },
+  "11 months": {
+   "catch_rate": 0.905,
+   "false_alarms_per_100": 0.82,
+   "precision": 0.388,
+   "by_kind": {
+    "position_jump": {
+     "n": 40,
+     "caught": 35,
+     "rate": 0.875
+    },
+    "dark_gap": {
+     "n": 40,
+     "caught": 40,
+     "rate": 1.0
+    },
+    "cloned_identity": {
+     "n": 40,
+     "caught": 40,
+     "rate": 1.0
+    },
+    "identity_swap": {
+     "n": 40,
+     "caught": 37,
+     "rate": 0.925
+    },
+    "fabricated_loiter": {
+     "n": 40,
+     "caught": 29,
+     "rate": 0.725
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 174,
+    "impossible_track": 80,
+    "pattern_break": 168
+   }
+  }
+ },
+ "runs": [
+  {
+   "seed": 1,
+   "depth": "none",
+   "clean_days": 10172,
+   "false_alarm_days": 92,
+   "false_alarms_per_100": 0.9044435705859222,
+   "precision": 0.28125,
+   "spikes": 40,
+   "caught": 25,
+   "catch_rate": 0.625,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 6,
+     "caught_by_intended_rule": 6
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 0,
+     "caught_by_intended_rule": 0
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 3,
+     "caught_by_intended_rule": 0
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 80,
+    "impossible_track": 13
+   }
+  },
+  {
+   "seed": 1,
+   "depth": "1 week",
+   "clean_days": 10172,
+   "false_alarm_days": 329,
+   "false_alarms_per_100": 3.234368855682265,
+   "precision": 0.11081081081081082,
+   "spikes": 40,
+   "caught": 28,
+   "catch_rate": 0.7,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 6,
+     "caught_by_intended_rule": 6
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 1,
+     "caught_by_intended_rule": 1
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 5,
+     "caught_by_intended_rule": 2
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 63,
+    "impossible_track": 16,
+    "pattern_break": 253
+   }
+  },
+  {
+   "seed": 1,
+   "depth": "1 month",
+   "clean_days": 10172,
+   "false_alarm_days": 165,
+   "false_alarms_per_100": 1.6220998820290995,
+   "precision": 0.21800947867298578,
+   "spikes": 40,
+   "caught": 32,
+   "catch_rate": 0.8,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 7
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 2,
+     "caught_by_intended_rule": 2
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 5
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 50,
+    "impossible_track": 15,
+    "pattern_break": 103
+   }
+  },
+  {
+   "seed": 1,
+   "depth": "3 months",
+   "clean_days": 10172,
+   "false_alarm_days": 98,
+   "false_alarms_per_100": 0.9634290208415257,
+   "precision": 0.35947712418300654,
+   "spikes": 40,
+   "caught": 38,
+   "catch_rate": 0.95,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 7
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 5
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 35,
+    "impossible_track": 16,
+    "pattern_break": 49
+   }
+  },
+  {
+   "seed": 1,
+   "depth": "11 months",
+   "clean_days": 10172,
+   "false_alarm_days": 84,
+   "false_alarms_per_100": 0.8257963035784507,
+   "precision": 0.391304347826087,
+   "spikes": 40,
+   "caught": 37,
+   "catch_rate": 0.925,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 7
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 6,
+     "caught_by_intended_rule": 3
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 35,
+    "impossible_track": 16,
+    "pattern_break": 34
+   }
+  },
+  {
+   "seed": 2,
+   "depth": "none",
+   "clean_days": 10170,
+   "false_alarm_days": 92,
+   "false_alarms_per_100": 0.904621435594887,
+   "precision": 0.25203252032520324,
+   "spikes": 40,
+   "caught": 23,
+   "catch_rate": 0.575,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 6,
+     "caught_by_intended_rule": 6
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 0,
+     "caught_by_intended_rule": 0
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 1,
+     "caught_by_intended_rule": 0
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 79,
+    "impossible_track": 14
+   }
+  },
+  {
+   "seed": 2,
+   "depth": "1 week",
+   "clean_days": 10170,
+   "false_alarm_days": 327,
+   "false_alarms_per_100": 3.215339233038348,
+   "precision": 0.11141304347826086,
+   "spikes": 40,
+   "caught": 28,
+   "catch_rate": 0.7,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 6,
+     "caught_by_intended_rule": 6
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 3,
+     "caught_by_intended_rule": 3
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 3,
+     "caught_by_intended_rule": 3
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 62,
+    "impossible_track": 17,
+    "pattern_break": 251
+   }
+  },
+  {
+   "seed": 2,
+   "depth": "1 month",
+   "clean_days": 10170,
+   "false_alarm_days": 162,
+   "false_alarms_per_100": 1.592920353982301,
+   "precision": 0.22857142857142856,
+   "spikes": 40,
+   "caught": 32,
+   "catch_rate": 0.8,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 6,
+     "caught_by_intended_rule": 6
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 6,
+     "caught_by_intended_rule": 6
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 4,
+     "caught_by_intended_rule": 4
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 49,
+    "impossible_track": 16,
+    "pattern_break": 100
+   }
+  },
+  {
+   "seed": 2,
+   "depth": "3 months",
+   "clean_days": 10170,
+   "false_alarm_days": 99,
+   "false_alarms_per_100": 0.9734513274336283,
+   "precision": 0.34,
+   "spikes": 40,
+   "caught": 35,
+   "catch_rate": 0.875,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 7
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 4,
+     "caught_by_intended_rule": 3
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 35,
+    "impossible_track": 17,
+    "pattern_break": 49
+   }
+  },
+  {
+   "seed": 2,
+   "depth": "11 months",
+   "clean_days": 10170,
+   "false_alarm_days": 85,
+   "false_alarms_per_100": 0.8357915437561455,
+   "precision": 0.3795620437956204,
+   "spikes": 40,
+   "caught": 36,
+   "catch_rate": 0.9,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 7
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 5,
+     "caught_by_intended_rule": 3
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 35,
+    "impossible_track": 17,
+    "pattern_break": 34
+   }
+  },
+  {
+   "seed": 3,
+   "depth": "none",
+   "clean_days": 10168,
+   "false_alarm_days": 92,
+   "false_alarms_per_100": 0.9047993705743509,
+   "precision": 0.264,
+   "spikes": 40,
+   "caught": 26,
+   "catch_rate": 0.65,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 7
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 0,
+     "caught_by_intended_rule": 0
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 3,
+     "caught_by_intended_rule": 0
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 80,
+    "impossible_track": 13
+   }
+  },
+  {
+   "seed": 3,
+   "depth": "1 week",
+   "clean_days": 10168,
+   "false_alarm_days": 327,
+   "false_alarms_per_100": 3.2159716758457906,
+   "precision": 0.12332439678284182,
+   "spikes": 40,
+   "caught": 33,
+   "catch_rate": 0.825,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 7
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 4,
+     "caught_by_intended_rule": 4
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 6,
+     "caught_by_intended_rule": 3
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 63,
+    "impossible_track": 16,
+    "pattern_break": 251
+   }
+  },
+  {
+   "seed": 3,
+   "depth": "1 month",
+   "clean_days": 10168,
+   "false_alarm_days": 164,
+   "false_alarms_per_100": 1.6129032258064515,
+   "precision": 0.24074074074074073,
+   "spikes": 40,
+   "caught": 36,
+   "catch_rate": 0.9,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 7
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 7
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 6,
+     "caught_by_intended_rule": 3
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 50,
+    "impossible_track": 15,
+    "pattern_break": 102
+   }
+  },
+  {
+   "seed": 3,
+   "depth": "3 months",
+   "clean_days": 10168,
+   "false_alarm_days": 96,
+   "false_alarms_per_100": 0.9441384736428009,
+   "precision": 0.3684210526315789,
+   "spikes": 40,
+   "caught": 38,
+   "catch_rate": 0.95,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 7
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 4
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 35,
+    "impossible_track": 16,
+    "pattern_break": 47
+   }
+  },
+  {
+   "seed": 3,
+   "depth": "11 months",
+   "clean_days": 10168,
+   "false_alarm_days": 84,
+   "false_alarms_per_100": 0.8261211644374509,
+   "precision": 0.4,
+   "spikes": 40,
+   "caught": 38,
+   "catch_rate": 0.95,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 7
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 4
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 35,
+    "impossible_track": 16,
+    "pattern_break": 34
+   }
+  },
+  {
+   "seed": 4,
+   "depth": "none",
+   "clean_days": 10171,
+   "false_alarm_days": 92,
+   "false_alarms_per_100": 0.9045324943466719,
+   "precision": 0.28125,
+   "spikes": 40,
+   "caught": 27,
+   "catch_rate": 0.675,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 7
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 0,
+     "caught_by_intended_rule": 0
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 4,
+     "caught_by_intended_rule": 0
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 80,
+    "impossible_track": 13
+   }
+  },
+  {
+   "seed": 4,
+   "depth": "1 week",
+   "clean_days": 10171,
+   "false_alarm_days": 327,
+   "false_alarms_per_100": 3.2150231049061055,
+   "precision": 0.12566844919786097,
+   "spikes": 40,
+   "caught": 33,
+   "catch_rate": 0.825,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 7
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 4,
+     "caught_by_intended_rule": 4
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 6,
+     "caught_by_intended_rule": 2
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 63,
+    "impossible_track": 16,
+    "pattern_break": 251
+   }
+  },
+  {
+   "seed": 4,
+   "depth": "1 month",
+   "clean_days": 10171,
+   "false_alarm_days": 163,
+   "false_alarms_per_100": 1.6025956149837775,
+   "precision": 0.2383177570093458,
+   "spikes": 40,
+   "caught": 35,
+   "catch_rate": 0.875,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 7
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 6,
+     "caught_by_intended_rule": 6
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 6,
+     "caught_by_intended_rule": 4
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 50,
+    "impossible_track": 15,
+    "pattern_break": 101
+   }
+  },
+  {
+   "seed": 4,
+   "depth": "3 months",
+   "clean_days": 10171,
+   "false_alarm_days": 96,
+   "false_alarms_per_100": 0.9438599941008751,
+   "precision": 0.35570469798657717,
+   "spikes": 40,
+   "caught": 36,
+   "catch_rate": 0.9,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 7
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 7
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 6,
+     "caught_by_intended_rule": 4
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 35,
+    "impossible_track": 16,
+    "pattern_break": 47
+   }
+  },
+  {
+   "seed": 4,
+   "depth": "11 months",
+   "clean_days": 10171,
+   "false_alarm_days": 84,
+   "false_alarms_per_100": 0.8258774948382657,
+   "precision": 0.373134328358209,
+   "spikes": 40,
+   "caught": 36,
+   "catch_rate": 0.9,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 7
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 7
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 6,
+     "caught_by_intended_rule": 2
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 35,
+    "impossible_track": 16,
+    "pattern_break": 34
+   }
+  },
+  {
+   "seed": 5,
+   "depth": "none",
+   "clean_days": 10168,
+   "false_alarm_days": 90,
+   "false_alarms_per_100": 0.8851298190401259,
+   "precision": 0.28,
+   "spikes": 40,
+   "caught": 24,
+   "catch_rate": 0.6,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 6,
+     "caught_by_intended_rule": 6
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 0,
+     "caught_by_intended_rule": 0
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 2,
+     "caught_by_intended_rule": 0
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 79,
+    "impossible_track": 12
+   }
+  },
+  {
+   "seed": 5,
+   "depth": "1 week",
+   "clean_days": 10168,
+   "false_alarm_days": 327,
+   "false_alarms_per_100": 3.2159716758457906,
+   "precision": 0.11859838274932614,
+   "spikes": 40,
+   "caught": 29,
+   "catch_rate": 0.725,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 7
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 2,
+     "caught_by_intended_rule": 2
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 4,
+     "caught_by_intended_rule": 2
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 62,
+    "impossible_track": 15,
+    "pattern_break": 253
+   }
+  },
+  {
+   "seed": 5,
+   "depth": "1 month",
+   "clean_days": 10168,
+   "false_alarm_days": 163,
+   "false_alarms_per_100": 1.603068450039339,
+   "precision": 0.22380952380952382,
+   "spikes": 40,
+   "caught": 32,
+   "catch_rate": 0.8,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 7
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 3,
+     "caught_by_intended_rule": 3
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 6,
+     "caught_by_intended_rule": 5
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 49,
+    "impossible_track": 14,
+    "pattern_break": 103
+   }
+  },
+  {
+   "seed": 5,
+   "depth": "3 months",
+   "clean_days": 10168,
+   "false_alarm_days": 94,
+   "false_alarms_per_100": 0.9244689221085759,
+   "precision": 0.3472222222222222,
+   "spikes": 40,
+   "caught": 33,
+   "catch_rate": 0.825,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 7
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 5,
+     "caught_by_intended_rule": 5
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 5,
+     "caught_by_intended_rule": 4
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 34,
+    "impossible_track": 15,
+    "pattern_break": 47
+   }
+  },
+  {
+   "seed": 5,
+   "depth": "11 months",
+   "clean_days": 10168,
+   "false_alarm_days": 80,
+   "false_alarms_per_100": 0.7867820613690008,
+   "precision": 0.3939393939393939,
+   "spikes": 40,
+   "caught": 34,
+   "catch_rate": 0.85,
+   "by_kind": {
+    "position_jump": {
+     "n": 8,
+     "caught": 7,
+     "caught_by_intended_rule": 7
+    },
+    "dark_gap": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "cloned_identity": {
+     "n": 8,
+     "caught": 8,
+     "caught_by_intended_rule": 8
+    },
+    "identity_swap": {
+     "n": 8,
+     "caught": 6,
+     "caught_by_intended_rule": 6
+    },
+    "fabricated_loiter": {
+     "n": 8,
+     "caught": 5,
+     "caught_by_intended_rule": 4
+    }
+   },
+   "false_alarm_days_by_rule": {
+    "dark_gap": 34,
+    "impossible_track": 15,
+    "pattern_break": 32
+   }
+  }
+ ]
+}
