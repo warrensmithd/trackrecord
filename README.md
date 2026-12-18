@@ -135,3 +135,7 @@ false alarms will be lower than in a raw feed.
 - Detectors read positions only. Only the evaluator reads the ledger.
 - Cloned identity needs no history, so its catch rate should not change with depth.
   A test enforces that on synthetic data.
+
+## License
+
+Code: MIT. See [LICENSE](LICENSE). The NOAA AIS data is public domain (CC0); real vessel IDs are never committed.
